@@ -33,6 +33,12 @@ Rules (stated, ours):
 - Partial MW: the requests left out of the plain subset are scaled one at a time, largest first, each on top of the
   admitted set plus the partial MW already granted, by bisection to 1% of the request (each step a full AC check
   under CapacityStudy.secure). Sequential, so the final combination is secure by construction (and re-checked).
+- Screened mode (OptionsStudy(..., screen=True), for large grids; off by default): every exact check runs its cases
+  most-at-risk first (recent failures, then the DC ranking of CapacityStudy.dc_rank) in growing chunks and stops at
+  the first failing chunk; a set is accepted only after every case has passed, so the searches give the same answers.
+  Partial MW bisects on the screened cases and checks each answer against the full set (widening the screen if it
+  fails). Re-checks: options that change the rule or the topology re-run on their own code path as above; the plain
+  subset, partial MW, and options that end up equal to the plain subset reuse the full-set pass that accepted them.
 """
 from __future__ import annotations
 
@@ -42,7 +48,7 @@ import networkx as nx
 import numpy as np
 from power_grid_model import ComponentType, DatasetType, PowerGridModel, initialize_array
 
-from .capacity import CapacityStudy
+from .capacity import CapacityStudy, Screen
 
 
 def _key(requests):
@@ -50,14 +56,15 @@ def _key(requests):
 
 
 class OptionsStudy:
-    def __init__(self, engine, requests, conts):
+    def __init__(self, engine, requests, conts, screen=False):
         """engine: gridengine.Engine; requests: list of dict(bus, mw, kind); conts: the contingency set (tuples of
-        indices into engine.branches) the plain best subset is judged on."""
+        indices into engine.branches) the plain best subset is judged on. screen: screened mode (see module doc)."""
         self.eng = engine
         self.requests = [dict(bus=int(r["bus"]), mw=float(r["mw"]), kind=str(r["kind"])) for r in requests]
         self.conts = [tuple(int(i) for i in c) for c in conts]
         self.buses = sorted({r["bus"] for r in self.requests})
-        self.cs = CapacityStudy(engine, self.buses)
+        self.cs = CapacityStudy(engine, self.buses, share_baseline=bool(screen))
+        self.screen = Screen(self.cs.dc_rank(self.requests, self.conts)) if screen else None
         self._plain = {}
         self._sw = {}
         self.sw_solves = 0
@@ -66,7 +73,7 @@ class OptionsStudy:
     def plain_subset(self, requests, conts):
         k = (_key(requests), tuple(conts))
         if k not in self._plain:
-            self._plain[k] = self.cs.best_subset(requests, conts)
+            self._plain[k] = self.cs.best_subset(requests, conts, screen=self.screen)
         return self._plain[k]
 
     @property
@@ -128,6 +135,8 @@ class OptionsStudy:
     def _passes(self, cs, requests, a, keepvec, conts, hot):
         """Exact check with a screen: the cases that failed recently (`hot`, a list kept by the caller) are tried
         first; a subset is accepted only after the full set passes."""
+        if self.screen is not None:
+            return self._passes_screened(cs, requests, a, keepvec, conts, hot)
         if hot:
             ok = self._ok_rows(cs, requests, a, keepvec, conts, idx=hot)
             if not ok.all():
@@ -140,6 +149,34 @@ class OptionsStudy:
                 hot.insert(0, int(i))
         del hot[12:]
         return False
+
+    def _passes_screened(self, cs, requests, a, keepvec, conts, hot, sizes=(16, 64, 256, 1024)):
+        """Same verdict as _passes: every case runs (hot first, then the screen order) unless a chunk fails first."""
+        n = len(conts) + 1
+        hs = set(hot)
+        order = list(hot) + [i for i in self.screen.order(n) if i not in hs]
+        b, bounds = 0, [0]
+        for sz in sizes:
+            if b >= n:
+                break
+            b = min(n, b + sz); bounds.append(b)
+        while b < n:
+            b = min(n, b + sizes[-1]); bounds.append(b)
+        for lo, hi in zip(bounds[:-1], bounds[1:]):
+            idx = np.array(order[lo:hi], dtype=int)
+            ok = self._ok_rows(cs, requests, a, keepvec, conts, idx=idx)
+            if not ok.all():
+                bad = [int(i) for i in idx[~ok]]
+                for i in bad[:4]:
+                    if i in hot:
+                        hot.remove(i)
+                    hot.insert(0, i)
+                del hot[12:]
+                return False
+        return True
+
+    def _hot0(self):
+        return list(self.screen.hot) if self.screen is not None else []
 
     # ------------------------------------------------------------------ exact search above a floor
     @staticmethod
@@ -183,7 +220,7 @@ class OptionsStudy:
         keepvec = np.ones(len(requests))
         keepvec[flexible] = float(keep)
         plain = self.plain_subset(requests, conts)
-        hot = []
+        hot = self._hot0()
         ok = lambda a: self._passes(self.cs, requests, a, keepvec, conts, hot)
         if relax:
             ex = self._search(requests, ok, plain["mw"], max_k=max_k)
@@ -331,7 +368,7 @@ class OptionsStudy:
                 res["candidates"].append(row)
                 continue
             cs2 = self.switched(k)
-            hot = []
+            hot = self._hot0()
             ok = lambda s, cs2=cs2, hot=hot: self._passes(cs2, self.requests, s, ones, self.conts, hot)
             ex = self._search(self.requests, ok, best_mw, max_k=max_k)
             row.update(checks=int(ex["checks"]), mw=ex["mw"])
@@ -358,6 +395,8 @@ class OptionsStudy:
         sc = self._vec(plain["admitted"], k)
         excluded = sorted((j for j in range(k) if j not in set(plain["admitted"])), key=lambda j: -self.requests[j]["mw"])
         recs = []
+        if self.screen is not None:
+            return self._partial_screened(plain, sc, excluded, tol)
         for j in excluded:
             def ok(s):
                 x = sc.copy(); x[j] = s
@@ -380,7 +419,45 @@ class OptionsStudy:
         return dict(rule="partial", mw=float(plain["mw"] + extra), gain_mw=extra, admitted=list(plain["admitted"]),
                     per_request=recs, scale=sc.tolist(), option_used=extra > 0, tol=float(tol))
 
+    def _partial_screened(self, plain, sc, excluded, tol, n_screen=64):
+        """partial_mw with bisection on the screened cases and a full-set check of each answer (screen widened and
+        bisection continued below it if the full set fails), so every granted step passes the full set."""
+        cs, reqs, conts = self.cs, self.requests, self.conts
+        allc = self._allc(conts)
+        z = cs._baseline(allc)
+        base_bad = set(int(i) for i in np.nonzero(~z["secure"])[0]) | {0}
+        recs = []
+        for j in excluded:
+            def x(s):
+                v = sc.copy(); v[j] = s
+                return v
+            if cs.secure_screened(reqs, x(1.0), conts, self.screen):
+                t = 1.0
+            else:
+                idx = sorted(set(self.screen.order(len(allc))[:n_screen]) | base_bad | set(self.screen.hot))
+                lo, hi = 0.0, 1.0
+                while True:
+                    while hi - lo > tol:
+                        mid = 0.5 * (lo + hi)
+                        if cs._check(reqs, x(mid), allc, np.array(idx))[0].all():
+                            lo = mid
+                        else:
+                            hi = mid
+                    if lo <= 0.0 or cs.secure_screened(reqs, x(lo), conts, self.screen):
+                        break
+                    idx = sorted(set(idx) | set(self.screen.hot))
+                    hi, lo = lo, 0.0
+                t = lo
+            sc[j] = t
+            r = reqs[j]
+            recs.append(dict(index=int(j), bus=r["bus"], kind=r["kind"], mw=r["mw"], t=float(t), extra_mw=float(t * r["mw"])))
+        extra = float(sum(x["extra_mw"] for x in recs))
+        return dict(rule="partial", mw=float(plain["mw"] + extra), gain_mw=extra, admitted=list(plain["admitted"]),
+                    per_request=recs, scale=sc.tolist(), option_used=extra > 0, tol=float(tol), screened=True)
+
     def recheck_partial(self, rec):
+        if self.screen is not None:
+            return bool(self.cs.secure_screened(self.requests, np.asarray(rec["scale"], float), self.conts, self.screen))
         return bool(self.cs.secure(self.requests, np.asarray(rec["scale"], float), self.conts)[0])
 
     # ------------------------------------------------------------------ everything for one cluster
@@ -392,8 +469,11 @@ class OptionsStudy:
         total = float(sum(r["mw"] for r in reqs))
         loads = [j for j, r in enumerate(reqs) if r["kind"] == "load"]
         gens = [j for j, r in enumerate(reqs) if r["kind"] == "gen"]
+        pv = self._vec(plain["admitted"], len(reqs))
+        prc = (self.cs.secure_screened(reqs, pv, conts, self.screen) if self.screen is not None
+               else self.cs.secure(reqs, pv, conts)[0])
         out = dict(plain=dict(admitted=list(plain["admitted"]), mw=float(plain["mw"]), checks=int(plain["checks"]),
-                              recheck=bool(self.cs.secure(reqs, self._vec(plain["admitted"], len(reqs)), conts)[0])),
+                              recheck=bool(prc)),
                    total_mw=total, fits=bool(plain["mw"] >= total - 1e-9), options={})
         o = out["options"]
 
@@ -411,14 +491,17 @@ class OptionsStudy:
                 o[name] = same("no request of this kind in the cluster")
                 continue
             rec = self.best_subset_flexible(reqs, conts, idx, keep, max_k=max_k)
-            rec["recheck"] = self.recheck_flexible(rec)
+            rec["recheck"] = (out["plain"]["recheck"] if self.screen is not None and not rec["option_used"]
+                              else self.recheck_flexible(rec))
             o[name] = rec
         o["storage_50"] = dict(o["flex_load_50"], note="same rule as flex_load_50 (keep 0.5 on loads after an outage)")
         sw = self.best_switch(top=top, max_k=max_k)
-        sw["recheck"] = self.recheck_switch(sw)
+        sw["recheck"] = (out["plain"]["recheck"] if self.screen is not None and not sw["option_used"]
+                         else self.recheck_switch(sw))
         o["switch"] = sw
         pt = self.partial_mw(tol=tol)
         pt["recheck"] = self.recheck_partial(pt)
         o["partial"] = pt
+        out["screened"] = self.screen is not None
         out["solves"] = int(self.cs.solves + self.sw_solves + sum(c.solves for c in self._sw.values()))
         return out

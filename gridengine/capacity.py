@@ -17,6 +17,11 @@ Conventions (stated, not any operator's):
 - Capacity: largest t in [0, 1] with t * request secure, by bisection to `tol` (fraction of the request).
 - Screening: each bisection step only runs the contingencies that were near-binding at the full request; the final
   answer is always re-checked against the full set (and the screen widened if it fails), so it is exact for the set.
+- Screened mode (optional, for large grids; the defaults above are unchanged): pass `screen=Screen(...)` to admit and
+  best_subset, or call capacity_screened / secure_screened. Cases run most-at-risk first (recent AC failures, then a
+  DC ranking from gridengine.dc.Lodf) in growing chunks and the check stops at the first failing chunk. A failure on
+  any case is a real AC failure, and a pass is only declared after every case in the set has run, so admit and
+  best_subset give the same answer as unscreened; capacity_screened's answer passes the full set like capacity's.
 """
 from __future__ import annotations
 
@@ -29,8 +34,11 @@ PROBE0 = 700000
 
 
 class CapacityStudy:
-    def __init__(self, engine, buses, balance="gens", pf=1.0):
+    def __init__(self, engine, buses, balance="gens", pf=1.0, share_baseline=False):
+        """share_baseline: reuse the no-request baseline across studies on the same Engine (zero-MW probe loads at
+        other buses add nothing, so it is the same grid); off by default."""
         self.eng = engine
+        self.share_baseline = bool(share_baseline)
         self.balance = balance
         self.buses = [int(b) for b in buses]
         self.pos = {b: k for k, b in enumerate(self.buses)}
@@ -92,10 +100,16 @@ class CapacityStudy:
     def _baseline(self, allc):
         """The grid before any request is added, on the same cases (zero injection)."""
         key = ("base",) + tuple(allc)
-        if key not in self._ucache:
-            r = self._evaluate([dict(bus=self.buses[0], mw=0.0, kind="gen")], [0.0], allc)
-            self._ucache[key] = r
-        return self._ucache[key]
+        zc = self.__dict__.setdefault("_zcache", {})
+        if key not in zc:
+            shared = self.eng.__dict__.get("_zshare") if self.share_baseline else None
+            if shared is not None and key in shared:
+                zc[key] = shared[key]
+            else:
+                zc[key] = self._evaluate([dict(bus=self.buses[0], mw=0.0, kind="gen")], [0.0], allc)
+                if self.share_baseline:
+                    self.eng.__dict__.setdefault("_zshare", {})[key] = zc[key]
+        return zc[key]
 
     def _ok(self, r, z, tol=0.005):
         """A case passes if it is secure, or if it was already insecure without the requests and they don't make it
@@ -169,20 +183,23 @@ class CapacityStudy:
     def joint(self, requests, conts, tol=0.01):
         return self.capacity(requests, conts, tol=tol)
 
-    def admit(self, requests, conts, order=None):
-        """All-or-nothing admission in a fixed order: order=None is largest first; pass a queue order for first-come."""
+    def admit(self, requests, conts, order=None, screen=None):
+        """All-or-nothing admission in a fixed order: order=None is largest first; pass a queue order for first-come.
+        screen: optional Screen (same answer, fewer AC solves; see secure_screened)."""
         k = len(requests)
         order = list(np.argsort([-r["mw"] for r in requests])) if order is None else list(order)
         a = np.zeros(k)
         for j in order:
             trial = a.copy(); trial[j] = 1.0
-            if self.secure(requests, trial, conts)[0]:
+            if (self.secure(requests, trial, conts)[0] if screen is None
+                    else self.secure_screened(requests, trial, conts, screen)):
                 a = trial
         return dict(admitted=[int(j) for j in np.nonzero(a)[0]], mw=float(sum(requests[j]["mw"] for j in np.nonzero(a)[0])))
 
-    def best_subset(self, requests, conts, max_k=10):
+    def best_subset(self, requests, conts, max_k=10, screen=None):
         """Exact cluster decision: the subset with the most MW that passes, all-or-nothing per request.
-        Subsets are tried in decreasing MW; the first that passes is optimal. Up to 2^K checks (K <= max_k)."""
+        Subsets are tried in decreasing MW; the first that passes is optimal. Up to 2^K checks (K <= max_k).
+        screen: optional Screen; same answer (tests/test_screen.py), most rejections found on a few cases."""
         k = len(requests)
         if k > max_k:
             raise ValueError("too many requests for exact search")
@@ -190,7 +207,8 @@ class CapacityStudy:
         subsets = sorted(range(1 << k), key=lambda m: -sum(mw[j] for j in range(k) if m >> j & 1))
         for n_checked, m in enumerate(subsets, 1):
             a = np.array([(m >> j) & 1 for j in range(k)], float)
-            if m == 0 or self.secure(requests, a, conts)[0]:
+            if m == 0 or (self.secure(requests, a, conts)[0] if screen is None
+                          else self.secure_screened(requests, a, conts, screen)):
                 return dict(admitted=[j for j in range(k) if m >> j & 1], mw=float(mw @ a), checks=n_checked)
 
     def bus_map(self, conts, kind="gen", mw_max=500.0, tol=0.02, buses=None):
@@ -200,3 +218,174 @@ class CapacityStudy:
             c = self.capacity([dict(bus=b, mw=mw_max, kind=kind)], conts, tol=tol)
             res[int(b)] = dict(mw=c["mw"], capped=c.get("censored", False), binding=c["binding"])
         return res
+
+
+# ------------------------------------------------------------------------------------------------- screened mode
+class Screen:
+    """Order in which to run the cases of [()] + conts: recent AC failures first (at most `keep`), then a static
+    ranking (DC overload risk from gridengine.dc.Lodf), then everything else. Only the order changes, never the set."""
+
+    def __init__(self, rank, keep=12):
+        self.rank = [int(i) for i in rank]
+        self.hot = []
+        self.keep = keep
+
+    def order(self, n):
+        seen = set(self.hot)
+        head = list(self.hot) + [i for i in self.rank if i not in seen]
+        s2 = set(head)
+        return head + [i for i in range(n) if i not in s2]
+
+    def fail(self, idx):
+        for i in list(idx)[:4]:
+            i = int(i)
+            if i in self.hot:
+                self.hot.remove(i)
+            self.hot.insert(0, i)
+        del self.hot[self.keep:]
+
+    def copy(self):
+        s = Screen(self.rank, self.keep)
+        s.hot = list(self.hot)
+        return s
+
+
+def _lodf(eng, conts):
+    from . import dc
+    cache = eng.__dict__.setdefault("_lodf", {})
+    key = tuple(tuple(c) for c in conts)
+    if key not in cache:
+        cache.clear()
+        cache[key] = dc.Lodf(eng.case, conts)
+    return cache[key]
+
+
+def _rkey(requests):
+    return tuple((int(r["bus"]), float(r["mw"]), str(r["kind"])) for r in requests)
+
+
+def _dc_rank(self, requests, conts, combos=None):
+    """Indices into [()] + conts: the base case, then the no-request AC baseline's insecure cases (the incremental
+    rule always has to look at them), then the rest by DC overload risk (incremental limit, as gridengine.dc) for the
+    requests at full size: together, each alone, and all generation / all load together, unless `combos` given."""
+    k = len(requests)
+    if combos is None:
+        combos = [np.ones(k)] + [np.eye(k)[j] for j in range(k)]
+        g = np.array([r["kind"] == "gen" for r in requests], float)
+        if 0 < g.sum() < k:
+            combos += [g, 1.0 - g]
+    L = _lodf(self.eng, conts)
+    score = L.excess(requests, combos)
+    z = self._baseline([()] + list(conts))
+    first = [int(i) for i in np.nonzero(~z["secure"])[0] if int(i) != 0]
+    fs = set(first) | {0}
+    return [0] + first + [int(i) for i in np.argsort(-score, kind="stable") if int(i) not in fs]
+
+
+def _check_ordered(self, requests, scale, allc, order, sizes=(16, 64, 256, 1024)):
+    """Full-set check in `order`, in growing chunks, stopping at the first chunk with a failing case. Returns
+    (passed, failing indices). passed is True only after every case has run and passed."""
+    order = list(order)
+    assert len(order) == len(allc) and len(set(order)) == len(allc), "order must cover every case once"
+    n = len(order)
+    bounds, b = [0], 0
+    for sz in sizes:
+        if b >= n:
+            break
+        b = min(n, b + sz); bounds.append(b)
+    while b < n:
+        b = min(n, b + sizes[-1]); bounds.append(b)
+    for a, b in zip(bounds[:-1], bounds[1:]):
+        idx = np.array(order[a:b], dtype=int)
+        ok, _ = self._check(requests, scale, allc, idx)
+        self.full_case_runs = getattr(self, "full_case_runs", 0) + len(idx)
+        if not ok.all():
+            return False, [int(i) for i in idx[~ok]]
+    return True, []
+
+
+def _secure_screened(self, requests, scale, conts, screen):
+    """Same verdict as secure(requests, scale, conts)[0]; cases run in screen order with early exit. Verdicts are
+    cached per (requests, scale, conts), so a set checked by one decision rule is free for the next."""
+    allc = [()] + list(conts)
+    a = np.asarray(scale, float)
+    key = (_rkey(requests), tuple(np.round(a, 12)), len(allc), hash(tuple(allc)))
+    vc = self.__dict__.setdefault("_verdict", {})
+    if key in vc:
+        return vc[key]
+    if not a.any():
+        z = self._baseline(allc)          # zero injection is the baseline run itself
+        v = bool(self._ok(z, z).all())
+    else:
+        v, bad = self._check_ordered(requests, a, allc, screen.order(len(allc)))
+        if not v:
+            screen.fail(bad)
+    vc[key] = v
+    return v
+
+
+def _capacity_screened(self, requests, conts, mix=None, tol=0.01, screen=None, n_screen=64):
+    """capacity() without the first full-set run: the full request is checked in screen order (early exit), then the
+    bisection runs on the screened cases (the n_screen most at risk, the baseline's insecure cases, the base case and
+    every case that has failed), then the answer is checked against the full set; if it fails there, the failing
+    cases join the screen and the bisection continues below it. The returned t always passes the full set.
+    `binding` is the worst failing case at hi among the screened cases (capacity() takes it from a full run at hi)."""
+    k = len(requests)
+    mix = np.ones(k) if mix is None else np.asarray(mix, float)
+    allc = [()] + list(conts)
+    n = len(allc)
+    total = float(sum(m * r["mw"] for m, r in zip(mix, requests)))
+    z = self._baseline(allc)
+    pre = int((~z["secure"]).sum())
+    scr = Screen(self._dc_rank(requests, conts, combos=[mix])) if screen is None else screen
+    order = scr.order(n)
+    full = 1
+    passed, bad = self._check_ordered(requests, mix, allc, order)
+    if passed:
+        return dict(t=1.0, mw=total, binding=None, censored=True, pre_existing_violations=pre, full_checks=full)
+    scr.fail(bad)
+    idx = sorted(set(order[:n_screen]) | set(int(i) for i in np.nonzero(~z["secure"])[0]) | {0} | set(bad))
+    lo, hi = 0.0, 1.0
+    while True:
+        while hi - lo > tol:
+            mid = 0.5 * (lo + hi)
+            if self._check(requests, mid * mix, allc, np.array(idx))[0].all():
+                lo = mid
+            else:
+                hi = mid
+        if lo <= 0.0:
+            passed = bool(self._ok(z, z).all())
+        else:
+            si = set(idx)
+            passed, bad = self._check_ordered(requests, lo * mix, allc, list(idx) + [i for i in scr.order(n) if i not in si])
+            full += 1
+        if passed:
+            ok_hi, r_hi = self._check(requests, hi * mix, allc, np.array(idx))
+            return dict(t=lo, mw=lo * total, binding=self._binding(r_hi, ok_hi, [allc[i] for i in idx]), censored=False,
+                        pre_existing_violations=pre, full_checks=full, binding_from="screen")
+        if lo <= 0.0:
+            return dict(t=0.0, mw=0.0, binding=None, censored=False, pre_existing_violations=pre, full_checks=full,
+                        note="the no-request grid does not converge in some case")
+        scr.fail(bad)
+        idx = sorted(set(idx) | set(bad))
+        hi, lo = lo, 0.0
+
+
+def _individual_screened(self, requests, conts, tol=0.01, screen=None):
+    """individual() through capacity_screened; each request gets its own DC ranking (plus the shared recent fails)."""
+    out = []
+    for r in requests:
+        sc = Screen(self._dc_rank([r], conts, combos=[np.ones(1)]))
+        if screen is not None:
+            sc.hot = list(screen.hot)
+        c = self.capacity_screened([r], conts, tol=tol, screen=sc)
+        out.append(dict(bus=r["bus"], kind=r["kind"], mw=r["mw"], capacity_mw=c["mw"], fits=c["t"] >= 1.0,
+                        binding=c["binding"]))
+    return out
+
+
+CapacityStudy.dc_rank = _dc_rank
+CapacityStudy._check_ordered = _check_ordered
+CapacityStudy.secure_screened = _secure_screened
+CapacityStudy.capacity_screened = _capacity_screened
+CapacityStudy.individual_screened = _individual_screened

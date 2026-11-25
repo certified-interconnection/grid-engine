@@ -127,3 +127,111 @@ def best_subset(case, requests, contingencies):
     tot = A @ mw
     best = int(np.argmax(np.where(ok, tot, -1)))
     return dict(admitted=[j for j in range(k) if A[best, j]], mw=float(tot[best]))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Fast single-outage DC via line outage distribution factors (LODF). Same model and incremental rule as above; one
+# factorization of the base B matrix serves every single-branch outage (post-outage flow f_k + LODF_kl f_l, exact in
+# DC). Multi-branch contingencies fall back to a full solve per contingency. Used for ranking contingencies (the AC
+# screen) and for the DC baselines on large grids. Agreement with capacity / best_subset above: tests/test_screen.py.
+
+class Lodf:
+    def __init__(self, case, contingencies):
+        d = _parts(case)
+        self.d = d
+        self.rate = np.where(d["rate"] > 0, d["rate"], np.inf)
+        self.allc = [()] + [tuple(int(i) for i in c) for c in contingencies]
+        nb, ref, f, t, b = d["nb"], d["ref"], d["f"], d["t"], d["b"]
+        B = sp.coo_matrix((np.r_[b, b, -b, -b], (np.r_[f, t, f, t], np.r_[f, t, t, f])), shape=(nb, nb)).tocsc()
+        self.idx = np.r_[0:ref, ref + 1:nb]
+        self.lu = spla.splu(B[self.idx][:, self.idx])
+        self.single = [k for k, c in enumerate(self.allc) if len(c) == 1]
+        self.multi = [k for k, c in enumerate(self.allc) if len(c) > 1]
+        out = np.array([self.allc[k][0] for k in self.single], dtype=int)
+        self.out = out
+        if len(out):
+            E = np.zeros((nb, len(out)))
+            np.add.at(E, (f[out], np.arange(len(out))), 1.0); np.add.at(E, (t[out], np.arange(len(out))), -1.0)
+            PT = b[:, None] * self._theta_diff(E)                                  # (n_branch, n_single)
+            den = 1.0 - PT[out, np.arange(len(out))]
+            self.L = PT / den[None, :]
+            self.L[out, np.arange(len(out))] = -1.0
+        f0 = _solve(d["p"], d, ())[:, 0]
+        self.F0 = self.post(f0[:, None], base_flows=True)[:, :, 0]               # (n_branch, n_cases) base flow per case
+        self.lim = np.maximum(self.rate[:, None], np.abs(self.F0)) + TOL * self.rate[:, None]
+
+    def _theta_diff(self, P):
+        th = np.zeros((self.d["nb"], P.shape[1]))
+        th[self.idx] = self.lu.solve(np.ascontiguousarray(P[self.idx]))
+        return th[self.d["f"]] - th[self.d["t"]]
+
+    def incr(self, V):
+        """Base-topology flows (MW) of injection changes V (n_bus, m), pu, no phase-shift term (incremental)."""
+        return self.d["b"][:, None] * self._theta_diff(V) * self.d["base"]
+
+    def post(self, F, base_flows=False):
+        """Flows F (n_branch, m) in the base topology -> flows in every case (n_branch, n_cases, m)."""
+        nbr, m = F.shape
+        out = np.empty((nbr, len(self.allc), m))
+        out[:, 0, :] = F
+        if self.single:
+            out[:, self.single, :] = F[:, None, :] + self.L[:, :, None] * F[self.out][None, :, :]
+        for k in self.multi:
+            # multi-branch cases: exact solve for the base flows; incremental flows are filled in by _incr_post
+            out[:, k, :] = _solve(self.d["p"], self.d, self.allc[k])[:, :1] if base_flows else np.nan
+        return out
+
+    def direction(self, requests, scale=None):
+        """(n_bus,) pu injection change of requests at `scale`, balanced pro rata (as _direction)."""
+        scale = np.ones(len(requests)) if scale is None else scale
+        v = np.zeros(self.d["nb"])
+        for r, s in zip(requests, scale):
+            v += s * r["mw"] * _direction(self.d, int(r["bus"]), r["kind"])
+        return v
+
+    def _incr_post(self, V):
+        res = self.post(self.incr(V))
+        if self.multi:
+            d2 = dict(self.d, shift=np.zeros_like(self.d["shift"]))     # incremental: no phase-shift term
+            for k in self.multi:
+                res[:, k, :] = _solve(V.T, d2, self.allc[k])
+        return res
+
+    def excess(self, requests, combos):
+        """Per case, the worst DC overload excess (MW over the incremental limit, / rating) over branches and over
+        the injection combos (list of scale vectors). Higher = more at risk."""
+        V = np.stack([self.direction(requests, np.asarray(s, float)) for s in combos], axis=1)
+        dF = self._incr_post(V)
+        fin = np.isfinite(self.rate)
+        tot = np.abs(self.F0[fin, :, None] + dF[fin]) - self.lim[fin, :, None]
+        return (tot / self.rate[fin, None, None]).max(axis=(0, 2))
+
+    def capacity(self, bus, kind, mw_max):
+        """Same as dc.capacity(case, bus, kind, contingencies, mw_max)."""
+        v = _direction(self.d, int(bus), kind)
+        df = self._incr_post(v[:, None])[:, :, 0]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            up = np.where(df > 1e-12, (self.lim - self.F0) / df, np.inf)
+            dn = np.where(df < -1e-12, (-self.lim - self.F0) / df, np.inf)
+        t = min(float(mw_max), float(np.min(np.minimum(up, dn))))
+        return max(t, 0.0)
+
+    def best_subset(self, requests):
+        """Same as dc.best_subset(case, requests, contingencies). Only (branch, case) pairs that some subset could
+        push past the limit are scored."""
+        k = len(requests)
+        mw = np.array([r["mw"] for r in requests])
+        V = np.stack([r["mw"] * _direction(self.d, int(r["bus"]), r["kind"]) for r in requests], axis=1)
+        dF = self._incr_post(V)                                                   # (n_branch, n_cases, k)
+        hi = self.F0 + np.clip(dF, 0, None).sum(axis=2)
+        lo = self.F0 + np.clip(dF, None, 0).sum(axis=2)
+        risky = (hi > self.lim) | (lo < -self.lim)
+        A = np.array([[(m >> j) & 1 for j in range(k)] for m in range(1 << k)], float)
+        ok = np.ones(len(A), bool)
+        if risky.any():
+            br, cc = np.nonzero(risky)
+            f = self.F0[br, cc][None, :] + A @ dF[br, cc, :].T
+            ok = (np.abs(f) <= self.lim[br, cc][None, :]).all(axis=1)
+        tot = A @ mw
+        best = int(np.argmax(np.where(ok, tot, -1)))
+        return dict(admitted=[j for j in range(k) if A[best, j]], mw=float(tot[best]))
