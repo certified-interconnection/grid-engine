@@ -1,17 +1,42 @@
 """Step 3: ways to make room. For every cluster in results/capacity_<case>.json (same requests, seasons and P1 set),
 the plain best subset and each option (gridengine/options.py): flexible loads keep 0.5 and 0.0, storage 25% and 50%
 of each load, generation on a remedial action scheme keep 0.0, the best single switch, partial MW.
-Usage: python bench/options_study.py case118 [nproc] [first] [count] -> results/options_<case>.json"""
+
+Usage: python bench/options_study.py case118 [nproc] [first] [count] -> results/options_<case>.json
+
+Optional flags (off by default, so the earlier run is unchanged):
+  --screen=1   screened mode (OptionsStudy(screen=True)): most-at-risk cases first, same answers
+  --season=S   one season only (repeatable)
+  --budget=S   stop after S seconds and write what is done, marked partial
+  --resume=1   pick up an existing results file and skip the clusters it already holds
+  --out=PATH   output file
+"""
 import json, os, sys, time, multiprocessing as mp
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from gridengine import Engine, load_case, apply_season, SEASONS, p1
 from gridengine.options import OptionsStudy
 
-CASE = sys.argv[1] if len(sys.argv) > 1 else "case118"
-NPROC = int(sys.argv[2]) if len(sys.argv) > 2 else (os.cpu_count() or 2)
-FIRST = int(sys.argv[3]) if len(sys.argv) > 3 else 0
-COUNT = int(sys.argv[4]) if len(sys.argv) > 4 else None
+POS = [a for a in sys.argv[1:] if not a.startswith("--")]
+
+
+def flag(name, default=None, cast=str):
+    for a in sys.argv[1:]:
+        if a.split("=", 1)[0] == "--" + name:
+            return cast(a.split("=", 1)[1]) if "=" in a else cast(True)
+    return default
+
+
+CASE = POS[0] if POS else "case118"
+NPROC = int(POS[1]) if len(POS) > 1 else (os.cpu_count() or 2)
+FIRST = int(POS[2]) if len(POS) > 2 else 0
+COUNT = int(POS[3]) if len(POS) > 3 else None
+SCREEN = bool(flag("screen", 0, int))
+SEASONS_RUN = flag("season", None, lambda v: v.split(","))
+BUDGET = flag("budget", None, float)
+RESUME = bool(flag("resume", 0, int))
+OUT = flag("out", f"results/options_{CASE}.json" if COUNT is None and FIRST == 0
+           else f"results/options_{CASE}_{FIRST}_{COUNT}.json")
 OPTIONS = ["flex_load_50", "flex_load_0", "storage_25", "storage_50", "ras_gen_0", "switch", "partial"]
 _E = {}
 
@@ -28,7 +53,7 @@ def engines():
 def job(c):
     t0 = time.time()
     E = engines()[c["season"]]
-    o = OptionsStudy(E, c["requests"], p1(E.branches))
+    o = OptionsStudy(E, c["requests"], p1(E.branches), screen=SCREEN)
     rec = o.record()
     rec.update(seed=c["seed"], season=c["season"], center=c["center"], requests=c["requests"],
                plain_mw_step2=float(c["P1"]["cluster"]["mw"]), seconds=time.time() - t0)
@@ -61,16 +86,35 @@ def main():
     t0 = time.time()
     cap = json.load(open(f"results/capacity_{CASE}.json"))
     clusters = cap["clusters"][FIRST:None if COUNT is None else FIRST + COUNT]
+    if SEASONS_RUN:
+        clusters = [c for c in clusters if c["season"] in SEASONS_RUN]
     E = engines()
+    out = json.load(open(OUT)) if RESUME and os.path.exists(OUT) else {}
+    done = {(c["season"], c["seed"]) for c in out.get("clusters", [])}
+    jobs = [c for c in clusters if (c["season"], c["seed"]) not in done]
+    out.update(case=CASE, contingencies="P1", ratings=E["base"].ratings, q_limits=E["base"].q_limits,
+               source=f"results/capacity_{CASE}.json", options=OPTIONS, screened=SCREEN, nproc=NPROC)
+    out.setdefault("clusters", [])
+    print(f"{len(jobs)} clusters to run ({len(done)} already done)", flush=True)
     with mp.get_context("spawn").Pool(NPROC) as p:
-        recs = p.map(job, clusters, chunksize=1)
-    out = dict(case=CASE, contingencies="P1", ratings=E["base"].ratings, q_limits=E["base"].q_limits,
-               source=f"results/capacity_{CASE}.json", options=OPTIONS, clusters=recs, summary=summarize(recs),
-               nproc=NPROC, wall_seconds=time.time() - t0)
-    os.makedirs("results", exist_ok=True)
-    name = f"results/options_{CASE}.json" if COUNT is None and FIRST == 0 else f"results/options_{CASE}_{FIRST}_{COUNT}.json"
-    json.dump(out, open(name, "w"), indent=1, default=float)
-    print("wrote", name, time.time() - t0, flush=True)
+        try:
+            for i, r in enumerate(p.imap_unordered(job, jobs, chunksize=1), 1):
+                out["clusters"].append(r)
+                out["summary"] = summarize(out["clusters"])
+                out["partial"] = True
+                out["wall_seconds"] = time.time() - t0
+                json.dump(out, open(OUT, "w"), indent=1, default=float)
+                if BUDGET is not None and time.time() - t0 > BUDGET:
+                    p.terminate()
+                    print("budget reached", flush=True)
+                    break
+        finally:
+            if out["clusters"]:
+                out["summary"] = summarize(out["clusters"])
+                out["partial"] = len(out["clusters"]) < len(clusters)
+                out["wall_seconds"] = time.time() - t0
+                json.dump(out, open(OUT, "w"), indent=1, default=float)
+    print("wrote", OUT, round(time.time() - t0), flush=True)
 
 
 if __name__ == "__main__":

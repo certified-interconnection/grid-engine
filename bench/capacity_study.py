@@ -3,17 +3,50 @@ with no outages (N-0) and under every single outage (P1); (B) clusters of nearby
 alone, the cluster scaled together, the best all-or-nothing subset (exact cluster decision), largest-first admission
 and first-come admission (random queue order). Violations that exist before any request is added are not charged
 to the requests (see CapacityStudy._ok), under P1 and under P1 + P7.
-Usage: python bench/capacity_study.py case118 [n_clusters] [nproc] -> results/capacity_<case>.json"""
+
+Usage: python bench/capacity_study.py case118 [n_clusters] [nproc] -> results/capacity_<case>.json
+
+Optional flags (every one off by default, so the earlier runs are unchanged):
+  --buses=N       sample N buses for the map instead of every bus of the grid
+  --queue=1       cluster sizes and placement from PJM's active queue (bench/queue_requests.py): MW capped and scaled,
+                  bus within a few hops of a random centre, 5 to 8 requests, about 30% loads
+  --screen=1      screened mode (gridengine.capacity.Screen): most-at-risk cases first, same decisions
+  --season=S      one season only (repeatable), for splitting a large study across machines
+  --sets=P1       contingency sets for the clusters (default P1,P1+P7)
+  --seed=N        seed for the bus sample and the clusters (default 0)
+  --budget=S      stop after S seconds and write what is done, marked partial
+  --resume=1      pick up an existing results file and skip whatever it already holds
+  --out=PATH      output file (default results/capacity_<case>.json)
+"""
 import json, os, sys, time, multiprocessing as mp
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from gridengine import Engine, load_case, apply_season, SEASONS, p1, p7
-from gridengine.capacity import CapacityStudy
+from gridengine.capacity import CapacityStudy, Screen
 import networkx as nx
+import queue_requests as qr
 
-CASE = sys.argv[1] if len(sys.argv) > 1 else "case118"
-NCL = int(sys.argv[2]) if len(sys.argv) > 2 else 30
-NPROC = int(sys.argv[3]) if len(sys.argv) > 3 else (os.cpu_count() or 2)
+
+def flag(name, default=None, cast=str):
+    for a in sys.argv[1:]:
+        if a.split("=", 1)[0] == "--" + name:
+            return cast(a.split("=", 1)[1]) if "=" in a else cast(True)
+    return default
+
+
+POS = [a for a in sys.argv[1:] if not a.startswith("--")]
+CASE = POS[0] if POS else "case118"
+NCL = int(POS[1]) if len(POS) > 1 else 30
+NPROC = int(POS[2]) if len(POS) > 2 else (os.cpu_count() or 2)
+NBUS = flag("buses", None, int)
+QUEUE = bool(flag("queue", 0, int))
+SCREEN = bool(flag("screen", 0, int))
+SEASONS_RUN = flag("season", None, lambda v: v.split(","))
+SETS = flag("sets", "P1,P1+P7", lambda v: [x for x in v.split(",") if x])
+SEED = flag("seed", 0, int)
+BUDGET = flag("budget", None, float)
+RESUME = bool(flag("resume", 0, int))
+OUT = flag("out", f"results/capacity_{CASE}.json")
 _E = {}
 
 
@@ -23,43 +56,74 @@ def engines():
         _E["base"] = base
         for s in SEASONS:
             _E[s] = Engine(apply_season(base.case, s))
+        _E["sizes"] = qr.sizes()     # PJM queue, read once per process (only used with --queue=1)
     return _E
+
+
+def sets_for(E):
+    return {"P1": p1(E.branches), "P1+P7": p1(E.branches) + p7(E.branches)}
 
 
 def map_job(a):
     season, bus, kind, mw_max = a
     E = engines()[season]
-    cs = CapacityStudy(E, [bus])
+    cs = CapacityStudy(E, [bus], share_baseline=SCREEN)
     out = {}
     for name, conts in (("N0", []), ("P1", p1(E.branches))):
-        c = cs.capacity([dict(bus=bus, mw=mw_max, kind=kind)], conts, tol=0.02)
+        req = [dict(bus=bus, mw=mw_max, kind=kind)]
+        c = (cs.capacity_screened(req, conts, tol=0.02) if SCREEN and name == "P1"
+             else cs.capacity(req, conts, tol=0.02))
         out[name] = dict(mw=c["mw"], capped=bool(c.get("censored")), binding=c["binding"])
     return dict(season=season, bus=bus, kind=kind, **out)
 
 
-def cluster_job(a):
-    seed, season = a
-    E = engines()[season]
+def cluster_requests(seed, season, total_load):
+    """The cluster's requests: PJM queue sizes and co-location with --queue=1, the lognormal draw otherwise."""
     rng = np.random.default_rng(1000 + seed)
+    E = engines()[season]
+    if QUEUE:
+        _E.setdefault("graph", qr.graph(E.branches))
+        cl = qr.cluster_requests(_E["graph"], rng, _E["sizes"], qr.scale(total_load))
+        return cl, rng
     G = nx.Graph([(b["f"], b["t"]) for b in E.branches])
     center = int(rng.choice(list(G.nodes)))
     near = sorted(nx.single_source_shortest_path_length(G, center, cutoff=2))
     K = int(rng.integers(5, 9))
     buses = rng.choice(near, size=min(K, len(near)), replace=len(near) < K)
-    total_load = E.case["bus"][:, 2].sum()
     reqs = []
     for b in buses:
         kind = "load" if rng.random() < 0.3 else "gen"     # about 30% large loads (data centers), 70% generation
         mw = float(np.clip(rng.lognormal(np.log(0.02 * total_load), 0.6), 5, 0.08 * total_load))
         reqs.append(dict(bus=int(b), mw=round(mw, 1), kind=kind))
-    cs = CapacityStudy(E, sorted(set(int(b) for b in buses)))
-    res = dict(seed=seed, season=season, center=center, requests=reqs)
-    for name, conts in (("P1", p1(E.branches)), ("P1+P7", p1(E.branches) + p7(E.branches))):
-        ind = cs.individual(reqs, conts)
-        jt = cs.joint(reqs, conts)
-        cl = cs.best_subset(reqs, conts)
-        lf = cs.admit(reqs, conts)
-        q = cs.admit(reqs, conts, order=list(rng.permutation(len(reqs))))
+    return dict(center=center, requests=reqs), rng
+
+
+def cluster_job(a):
+    seed, season = a
+    E = engines()[season]
+    total_load = E.case["bus"][:, 2].sum()
+    spec, rng = cluster_requests(seed, season, total_load)
+    reqs = spec["requests"]
+    cs = CapacityStudy(E, sorted({r["bus"] for r in reqs}), share_baseline=SCREEN)
+    res = dict(seed=seed, season=season, center=spec["center"], requests=reqs, requested_mw=float(sum(r["mw"] for r in reqs)))
+    if "sizes_pjm" in spec:
+        res["sizes_pjm"] = spec["sizes_pjm"]
+        res["max_hops"] = spec["max_hops"]
+    for name in SETS:
+        conts = sets_for(E)[name]
+        if SCREEN:
+            scr = Screen(cs.dc_rank(reqs, conts))
+            ind = cs.individual_screened(reqs, conts, screen=scr)
+            jt = cs.capacity_screened(reqs, conts, screen=scr)
+            cl = cs.best_subset(reqs, conts, screen=scr)
+            lf = cs.admit(reqs, conts, screen=scr)
+            q = cs.admit(reqs, conts, order=list(rng.permutation(len(reqs))), screen=scr)
+        else:
+            ind = cs.individual(reqs, conts)
+            jt = cs.joint(reqs, conts)
+            cl = cs.best_subset(reqs, conts)
+            lf = cs.admit(reqs, conts)
+            q = cs.admit(reqs, conts, order=list(rng.permutation(len(reqs))))
         res[name] = dict(individual=ind, joint_mw=jt["mw"], joint_t=jt["t"], joint_binding=jt["binding"],
                          cluster=cl, largest_first=lf, queue=q, sum_individual_mw=float(sum(i["capacity_mw"] for i in ind)),
                          fits_alone_mw=float(sum(r["mw"] for r, i in zip(reqs, ind) if i["fits"])))
@@ -69,20 +133,68 @@ def cluster_job(a):
 
 def main():
     t0 = time.time()
-    E = engines(); nb = E["base"].case["bus"].shape[0]
+    E = engines()
+    nb = E["base"].case["bus"].shape[0]
     total_load = E["base"].case["bus"][:, 2].sum()
     mw_max = round(0.15 * total_load, -1)
-    out = dict(case=CASE, n_bus=nb, total_load_mw=float(total_load), map_cap_mw=mw_max, ratings=E["base"].ratings, q_limits=E["base"].q_limits,
-               balance="new generation displaces existing generators pro rata; new load served pro rata")
-    jobs = [(s, b, k, mw_max) for s in SEASONS for k in ("gen", "load") for b in range(nb)]
-    with mp.get_context("spawn").Pool(NPROC) as p:
-        out["map"] = p.map(map_job, jobs, chunksize=4)
-        print("map done", time.time() - t0, flush=True)
-        out["clusters"] = p.map(cluster_job, [(i, s) for s in SEASONS for i in range(NCL)], chunksize=1)
-    out["wall_seconds"] = time.time() - t0
-    os.makedirs("results", exist_ok=True)
-    json.dump(out, open(f"results/capacity_{CASE}.json", "w"), indent=1, default=float)
-    print("wrote", time.time() - t0)
+    seasons = SEASONS_RUN or list(SEASONS)
+    rng = np.random.default_rng(SEED)
+    buses = qr.sample_buses(rng, NBUS, nb) if NBUS else list(range(nb))
+    out = dict()
+    if RESUME and os.path.exists(OUT):
+        out = json.load(open(OUT))
+    out.update(case=CASE, n_bus=nb, total_load_mw=float(total_load), map_cap_mw=mw_max, ratings=E["base"].ratings,
+               q_limits=E["base"].q_limits,
+               balance="new generation displaces existing generators pro rata; new load served pro rata",
+               seasons=list(seasons), screened=SCREEN, bus_sample=buses, seed=SEED, sets=list(SETS),
+               queue_sizes=(dict(source="data/pjm_generation_requests.csv (PJM PlanningQueues.xml), active requests",
+                                 cap_mw=qr.CAP_MW, grid_scale=qr.scale(total_load), placement="co-located, <=4 hops",
+                                 load_share=0.3, k="5 to 8") if QUEUE else None))
+    out.setdefault("map", [])
+    out.setdefault("clusters", [])
+    seen_m = {(m["season"], m["bus"], m["kind"]) for m in out["map"]}
+    seen_c = {(c["season"], c["seed"]) for c in out["clusters"]}
+
+    def write(partial=True):
+        out["partial"] = bool(partial)
+        out["wall_seconds"] = time.time() - t0
+        os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
+        json.dump(out, open(OUT, "w"), indent=1, default=float)
+
+    def enough():
+        return BUDGET is not None and time.time() - t0 > BUDGET
+
+    ctx = mp.get_context("spawn")
+    jobs_m = [(s, b, k, mw_max) for s in seasons for k in ("gen", "load") for b in buses
+              if (s, b, k) not in seen_m]
+    print(f"map jobs {len(jobs_m)}, cluster jobs {len(seasons) * NCL}", flush=True)
+    with ctx.Pool(NPROC) as p:
+        for i, r in enumerate(p.imap_unordered(map_job, jobs_m, chunksize=1), 1):
+            out["map"].append(r)
+            if i % 20 == 0:
+                write()
+                print("map", i, "/", len(jobs_m), round(time.time() - t0), "s", flush=True)
+            if enough():
+                p.terminate()
+                write()
+                print("budget reached in the map", flush=True)
+                sys.exit(0)
+        out["map"].sort(key=lambda m: (seasons.index(m["season"]), m["bus"], m["kind"]))
+        print("map done", round(time.time() - t0), "s", flush=True)
+        jobs_c = [(i, s) for s in seasons for i in range(NCL) if (s, i) not in seen_c]
+        for i, r in enumerate(p.imap_unordered(cluster_job, jobs_c, chunksize=1), 1):
+            out["clusters"].append(r)
+            print("cluster", r["season"], r["seed"], r["P1"]["cluster"]["mw"], round(r["solves"]), "solves",
+                  round(time.time() - t0), "s", flush=True)
+            write()
+            if enough():
+                p.terminate()
+                write()
+                print("budget reached in the clusters", flush=True)
+                sys.exit(0)
+    out["clusters"].sort(key=lambda c: (seasons.index(c["season"]), c["seed"]))
+    write(partial=False)
+    print("wrote", OUT, round(time.time() - t0), flush=True)
 
 
 if __name__ == "__main__":
