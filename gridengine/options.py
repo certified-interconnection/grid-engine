@@ -63,7 +63,7 @@ class OptionsStudy:
         self.requests = [dict(bus=int(r["bus"]), mw=float(r["mw"]), kind=str(r["kind"])) for r in requests]
         self.conts = [tuple(int(i) for i in c) for c in conts]
         self.buses = sorted({r["bus"] for r in self.requests})
-        self.cs = CapacityStudy(engine, self.buses, share_baseline=bool(screen))
+        self.cs = CapacityStudy(engine, self.buses, share_baseline=bool(screen), cache_cases=bool(screen))
         self.screen = Screen(self.cs.dc_rank(self.requests, self.conts)) if screen else None
         self._plain = {}
         self._sw = {}
@@ -73,7 +73,7 @@ class OptionsStudy:
     def plain_subset(self, requests, conts):
         k = (_key(requests), tuple(conts))
         if k not in self._plain:
-            self._plain[k] = self.cs.best_subset(requests, conts, screen=self.screen)
+            self._plain[k] = self.cs.best_subset(requests, conts, max_k=max(10, len(requests)), screen=self.screen)
         return self._plain[k]
 
     @property
@@ -465,6 +465,7 @@ class OptionsStudy:
         """Every option for this cluster: MW, gain over the plain best subset, and a re-check of the admitted set
         under the option's own rule (independent code path where one exists)."""
         reqs, conts = self.requests, self.conts
+        max_k = max(int(max_k), len(reqs))       # exact search for clusters above 10 requests (2^K checks at most)
         plain = self.plain
         total = float(sum(r["mw"] for r in reqs))
         loads = [j for j, r in enumerate(reqs) if r["kind"] == "load"]

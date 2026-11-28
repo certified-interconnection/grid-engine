@@ -6,9 +6,9 @@ sizes; each is capped at 1,500 MW and scaled by (grid load / 67 GW), so a grid w
 for the same share of its load. On the 2,000-bus synthetic Texas grid the cap and the scale both leave the MW as PJM
 reports them: scale = min(1, load / 67 GW) is 1.0 there (see `scale`).
 
-Placement is co-located, as in cluster-screen's experiments/e1b_queue_shaped.py: a random seed bus, then buses within
-`hops` branches of it, because in PJM's active queue most requests share a county with several others. K is drawn
-from [5, 8] and about 30% of the requests are loads (large data centres), the rest generation.
+Placement is co-located, as in cluster-screen's experiments/e1b_queue_shaped.py: a random seed bus, then the 3K
+buses nearest to it within `hops` branches, because in PJM's active queue most requests share a county with several others. K is drawn
+from [kmin, kmax] (5 to 8 by default) and about 30% of the requests are loads (large data centres), the rest generation.
 
 The functions here are used only when a study is asked for queue-shaped clusters (`--queue=1`); the default path in
 bench/capacity_study.py is unchanged.
@@ -53,14 +53,19 @@ def graph(branches):
 
 
 def cluster_requests(G, rng, mw_pool, grid_scale=1.0, kmin=5, kmax=8, hops=4, load_share=0.3):
-    """One co-located cluster: K in [kmin, kmax] buses within `hops` of a random seed bus, sizes drawn from the
-    queue pool and kinds about `load_share` loads. Returns dict(center, requests, max_hops, fuels)."""
+    """One co-located cluster, as e1b_queue_shaped.colocated_cluster: K in [kmin, kmax], a random seed bus, the
+    3K buses nearest to it within `hops` branches (the seed included) as the pool, K distinct buses from it, sizes
+    drawn from the queue pool (`mw_pool`: the MW array of sizes(), or the (mw, fuels) pair it returns) and kinds
+    about `load_share` loads. Returns dict(center, requests, sizes_pjm, max_hops)."""
+    if isinstance(mw_pool, tuple):
+        mw_pool = mw_pool[0]
+    mw_pool = np.asarray(mw_pool, float)
     nodes = sorted(G.nodes)
+    K = int(rng.integers(kmin, kmax + 1))
     center = int(rng.choice(nodes))
     dist = nx.single_source_shortest_path_length(G, center, cutoff=hops)
-    near = [int(b) for b, _ in sorted(dist.items(), key=lambda kv: kv[1]) if int(b) != center]
-    pool = near if len(near) >= kmin else nodes
-    K = int(rng.integers(kmin, kmax + 1))
+    near = [int(b) for b, _ in sorted(dist.items(), key=lambda kv: (kv[1], kv[0]))]
+    pool = near[:max(K, 3 * K)]
     buses = rng.choice(pool, size=min(K, len(pool)), replace=False)
     idx = rng.integers(0, len(mw_pool), size=len(buses))
     reqs = []

@@ -34,11 +34,15 @@ PROBE0 = 700000
 
 
 class CapacityStudy:
-    def __init__(self, engine, buses, balance="gens", pf=1.0, share_baseline=False):
+    def __init__(self, engine, buses, balance="gens", pf=1.0, share_baseline=False, cache_cases=False):
         """share_baseline: reuse the no-request baseline across studies on the same Engine (zero-MW probe loads at
-        other buses add nothing, so it is the same grid); off by default."""
+        other buses add nothing, so it is the same grid); off by default.
+        cache_cases: remember each case's AC result per (requests, scale), so a case already solved at that injection
+        is not solved again (for example the P1 part of a P1+P7 check, or a bisection point revisited). The power flow
+        is deterministic, so verdicts are unchanged; only `solves` drops. Off by default."""
         self.eng = engine
         self.share_baseline = bool(share_baseline)
+        self.cache_cases = bool(cache_cases)
         self.balance = balance
         self.buses = [int(b) for b in buses]
         self.pos = {b: k for k, b in enumerate(self.buses)}
@@ -114,12 +118,22 @@ class CapacityStudy:
     def _ok(self, r, z, tol=0.005):
         """A case passes if it is secure, or if it was already insecure without the requests and they don't make it
         worse (no new overload beyond the old loading, voltages no further outside the band). Studies charge a project
-        only for violations it causes or worsens, so pre-existing problems don't zero every project."""
+        only for violations it causes or worsens, so pre-existing problems don't zero every project.
+
+        A case that did not converge before any request was added is not charged to the requests either (it cannot be
+        measured: `max_loading` is NaN there and the comparisons are False). If it did converge before, a request that
+        makes it diverge is charged. On IEEE 118 no case diverges, so this clause changes nothing there; on IEEE 300
+        and on P7 pairs of the 2,000-bus grid it is what keeps a handful of pre-existing non-convergent outages from
+        zeroing every project on the grid (see `baseline_stats`)."""
         lo, hi = self.eng.v_band
         worse = (r["max_loading"] > np.maximum(1.0, z["max_loading"]) + tol) |                 (r["vmin"] < np.minimum(lo, z["vmin"]) - tol) | (r["vmax"] > np.maximum(hi, z["vmax"]) + tol)
-        return r["secure"] | (~z["secure"] & r["converged"] & ~worse)
+        return r["secure"] | (~z["secure"] & (r["converged"] | ~z["converged"]) & ~worse)
+
+    _FIELDS = ("converged", "secure", "max_loading", "vmin", "vmax", "n_overloaded")
 
     def _check(self, requests, scale, allc, idx=None):
+        if self.cache_cases:
+            return self._check_cached(requests, scale, allc, idx)
         cases = allc if idx is None else [allc[i] for i in idx]
         r = self._evaluate(requests, scale, cases)
         z = self._baseline(allc)
@@ -127,9 +141,50 @@ class CapacityStudy:
             z = {k: v[idx] for k, v in z.items()}
         return self._ok(r, z), r
 
+    def _ckey(self, requests, scale):
+        return (_rkey(requests), tuple(np.round(np.asarray(scale, float), 12)))
+
+    def _check_cached(self, requests, scale, allc, idx=None):
+        """_check with the per-case cache (cache_cases=True): only cases not yet solved at this injection are run."""
+        rows = list(range(len(allc))) if idx is None else [int(i) for i in idx]
+        k0 = self._ckey(requests, scale)
+        cc = self.__dict__.setdefault("_ccache", {})
+        keys = [(k0, tuple(allc[i])) for i in rows]
+        miss = [j for j, k in enumerate(keys) if k not in cc]
+        if miss:
+            mi = [rows[j] for j in miss]
+            r = self._evaluate(requests, scale, [allc[i] for i in mi])
+            z = {k: v[mi] for k, v in self._baseline(allc).items()}
+            ok = self._ok(r, z)
+            for t, j in enumerate(miss):
+                cc[keys[j]] = (bool(ok[t]),) + tuple(r[f][t] for f in self._FIELDS)
+        vals = [cc[k] for k in keys]
+        ok = np.array([v[0] for v in vals], bool)
+        r = {f: np.array([v[1 + q] for v in vals]) for q, f in enumerate(self._FIELDS)}
+        return ok, r
+
+    def _known_fail(self, requests, scale, allc, order):
+        """With cache_cases: the first case in `order` already known to fail at this injection, else None."""
+        if not self.cache_cases:
+            return None
+        cc = self.__dict__.get("_ccache", {})
+        k0 = self._ckey(requests, scale)
+        for i in order:
+            v = cc.get((k0, tuple(allc[i])))
+            if v is not None and not v[0]:
+                return int(i)
+        return None
+
     def secure(self, requests, scale, conts):
         ok, r = self._check(requests, scale, [()] + list(conts))
         return bool(ok.all()), r
+
+    def baseline_stats(self, conts):
+        """What the grid already is before any request, on [()] + conts: cases, non-converged and insecure counts.
+        Non-converged cases are not charged to a request (see _ok), so these counts are reported with every study."""
+        allc = [()] + list(conts)
+        z = self._baseline(allc)
+        return dict(cases=len(allc), diverged=int((~z["converged"]).sum()), insecure=int((~z["secure"]).sum()))
 
     # --------------------------------------------------------------- capacity along a direction
     def capacity(self, requests, conts, mix=None, tol=0.01, screen_margin=0.9):
@@ -288,6 +343,9 @@ def _check_ordered(self, requests, scale, allc, order, sizes=(16, 64, 256, 1024)
     order = list(order)
     assert len(order) == len(allc) and len(set(order)) == len(allc), "order must cover every case once"
     n = len(order)
+    kf = self._known_fail(requests, scale, allc, order)
+    if kf is not None:
+        return False, [kf]
     bounds, b = [0], 0
     for sz in sizes:
         if b >= n:
@@ -337,7 +395,7 @@ def _capacity_screened(self, requests, conts, mix=None, tol=0.01, screen=None, n
     total = float(sum(m * r["mw"] for m, r in zip(mix, requests)))
     z = self._baseline(allc)
     pre = int((~z["secure"]).sum())
-    scr = Screen(self._dc_rank(requests, conts, combos=[mix])) if screen is None else screen
+    scr = Screen(self.dc_rank(requests, conts, combos=[mix])) if screen is None else screen
     order = scr.order(n)
     full = 1
     passed, bad = self._check_ordered(requests, mix, allc, order)
@@ -375,7 +433,7 @@ def _individual_screened(self, requests, conts, tol=0.01, screen=None):
     """individual() through capacity_screened; each request gets its own DC ranking (plus the shared recent fails)."""
     out = []
     for r in requests:
-        sc = Screen(self._dc_rank([r], conts, combos=[np.ones(1)]))
+        sc = Screen(self.dc_rank([r], conts, combos=[np.ones(1)]))
         if screen is not None:
             sc.hot = list(screen.hot)
         c = self.capacity_screened([r], conts, tol=tol, screen=sc)

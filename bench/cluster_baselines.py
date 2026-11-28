@@ -11,6 +11,7 @@ Optional flags (off by default, so the earlier run is unchanged):
   --screen=1   screened mode for the AC check of the DC pick (same verdict, most-at-risk cases first)
   --season=S   one season only (repeatable)
   --out=PATH   output file
+  --src=PATH   Step 2 file to read (default results/capacity_<case>.json)
 """
 import json, os, sys, multiprocessing as mp
 import numpy as np
@@ -33,7 +34,8 @@ NPROC = int(POS[1]) if len(POS) > 1 else (os.cpu_count() or 2)
 SCREEN = bool(flag("screen", 0, int))
 SEASONS_RUN = flag("season", None, lambda v: v.split(","))
 OUT = flag("out", f"results/baselines_{CASE}.json")
-R = json.load(open(f"results/capacity_{CASE}.json"))
+SRC = flag("src", f"results/capacity_{CASE}.json")
+R = json.load(open(SRC))
 _E = {}
 
 
@@ -57,7 +59,7 @@ def cluster_job(c):
         L = dc.Lodf(E.case, cs)
         dc_ind = [L.capacity(r["bus"], r["kind"], r["mw"]) for r in reqs]
         pick = L.best_subset(reqs)
-        st = CapacityStudy(E, sorted(set(r["bus"] for r in reqs)), share_baseline=SCREEN)
+        st = CapacityStudy(E, sorted(set(r["bus"] for r in reqs)), share_baseline=SCREEN, cache_cases=SCREEN)
         a = np.zeros(len(reqs)); a[pick["admitted"]] = 1
         if not pick["admitted"]:
             ac_ok = True
@@ -88,5 +90,5 @@ if __name__ == "__main__":
     with mp.get_context("spawn").Pool(NPROC) as p:
         m = p.map(map_job, maps, chunksize=8)
         cl = p.map(cluster_job, cls, chunksize=1)
-    json.dump(dict(case=CASE, screened=SCREEN, map=m, clusters=cl), open(OUT, "w"), indent=1)
+    json.dump(dict(case=CASE, screened=SCREEN, source=SRC, map=m, clusters=cl), open(OUT, "w"), indent=1)
     print("wrote", OUT, len(m), "map rows", len(cl), "clusters")

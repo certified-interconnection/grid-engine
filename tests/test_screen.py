@@ -14,7 +14,7 @@ import os
 import numpy as np
 import pytest
 
-from gridengine import Engine, load_case, apply_season, SEASONS, p1, dc
+from gridengine import Engine, load_case, apply_season, SEASONS, p1, p7, dc
 from gridengine.capacity import CapacityStudy, Screen
 from gridengine.options import OptionsStudy
 
@@ -89,3 +89,21 @@ def test_options_screened_match(engines, req):
     pa, pb = u.partial_mw(), s.partial_mw()
     assert s.cs.secure(req, np.asarray(pb["scale"]), conts)[0]
     assert abs(pa["mw"] - pb["mw"]) <= 0.01 * sum(r["mw"] for r in req) + 1e-9
+
+
+@pytest.mark.parametrize("c", PICK[::4], ids=lambda c: f"{c['season']}-{c['seed']}")
+def test_screened_cached_best_subset_matches_p1_p7(engines, c):
+    """The configuration the large-grid runs use (Screen + share_baseline + cache_cases), under P1 and then P1+P7 on
+    the same study object, so the P1+P7 search reuses cached P1 cases: same best subset as the default path, and the
+    committed Step 2 answer."""
+    E = engines[c["season"]]
+    reqs = c["requests"]
+    a = CapacityStudy(E, sorted({r["bus"] for r in reqs}))
+    b = CapacityStudy(E, sorted({r["bus"] for r in reqs}), share_baseline=True, cache_cases=True)
+    for name, conts in (("P1", p1(E.branches)), ("P1+P7", p1(E.branches) + p7(E.branches))):
+        ua = a.best_subset(reqs, conts)
+        sa = b.best_subset(reqs, conts, screen=Screen(b.dc_rank(reqs, conts)))
+        assert (ua["admitted"], ua["mw"], ua["checks"]) == (sa["admitted"], sa["mw"], sa["checks"])
+        assert ua["mw"] == c[name]["cluster"]["mw"]
+        aa = np.zeros(len(reqs)); aa[sa["admitted"]] = 1
+        assert a.secure(reqs, aa, conts)[0]                              # the answer passes the full set, unscreened

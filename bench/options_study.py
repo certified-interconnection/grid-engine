@@ -10,6 +10,8 @@ Optional flags (off by default, so the earlier run is unchanged):
   --budget=S   stop after S seconds and write what is done, marked partial
   --resume=1   pick up an existing results file and skip the clusters it already holds
   --out=PATH   output file
+  --src=PATH   Step 2 file to read (default results/capacity_<case>.json)
+  --top=N      switching candidates per cluster (default 20)
 """
 import json, os, sys, time, multiprocessing as mp
 import numpy as np
@@ -37,6 +39,8 @@ BUDGET = flag("budget", None, float)
 RESUME = bool(flag("resume", 0, int))
 OUT = flag("out", f"results/options_{CASE}.json" if COUNT is None and FIRST == 0
            else f"results/options_{CASE}_{FIRST}_{COUNT}.json")
+SRC = flag("src", f"results/capacity_{CASE}.json")
+TOP = flag("top", 20, int)
 OPTIONS = ["flex_load_50", "flex_load_0", "storage_25", "storage_50", "ras_gen_0", "switch", "partial"]
 _E = {}
 
@@ -54,7 +58,7 @@ def job(c):
     t0 = time.time()
     E = engines()[c["season"]]
     o = OptionsStudy(E, c["requests"], p1(E.branches), screen=SCREEN)
-    rec = o.record()
+    rec = o.record(top=TOP)
     rec.update(seed=c["seed"], season=c["season"], center=c["center"], requests=c["requests"],
                plain_mw_step2=float(c["P1"]["cluster"]["mw"]), seconds=time.time() - t0)
     print(c["season"], c["seed"], "plain", rec["plain"]["mw"], {k: round(v["gain_mw"], 1) for k, v in rec["options"].items()},
@@ -84,7 +88,7 @@ def summarize(recs):
 
 def main():
     t0 = time.time()
-    cap = json.load(open(f"results/capacity_{CASE}.json"))
+    cap = json.load(open(SRC))
     clusters = cap["clusters"][FIRST:None if COUNT is None else FIRST + COUNT]
     if SEASONS_RUN:
         clusters = [c for c in clusters if c["season"] in SEASONS_RUN]
@@ -93,7 +97,7 @@ def main():
     done = {(c["season"], c["seed"]) for c in out.get("clusters", [])}
     jobs = [c for c in clusters if (c["season"], c["seed"]) not in done]
     out.update(case=CASE, contingencies="P1", ratings=E["base"].ratings, q_limits=E["base"].q_limits,
-               source=f"results/capacity_{CASE}.json", options=OPTIONS, screened=SCREEN, nproc=NPROC)
+               source=SRC, switch_candidates=TOP, options=OPTIONS, screened=SCREEN, nproc=NPROC)
     out.setdefault("clusters", [])
     print(f"{len(jobs)} clusters to run ({len(done)} already done)", flush=True)
     with mp.get_context("spawn").Pool(NPROC) as p:
