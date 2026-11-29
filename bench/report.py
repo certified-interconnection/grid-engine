@@ -36,6 +36,26 @@ def boot(f, *arrs, B=2000):
     return np.percentile(vals, [2.5, 97.5])
 
 
+def ratio_iv(best, first, B=2000):
+    """Interval on best/first - 1 over a bootstrap of clusters. A resample whose first-come total is near zero cannot
+    carry a ratio, so the ratio interval is only reported when at least 95% of resamples have a non-zero denominator;
+    otherwise the interval on the MW difference (best - first) is reported instead (kind "mw")."""
+    rng = np.random.default_rng(0)
+    n = len(best); vals = []
+    for _ in range(B):
+        i = rng.integers(0, n, n); d = first[i].sum()
+        if d > 1e-9:
+            vals.append(best[i].sum() / d - 1)
+    if len(vals) >= 0.95 * B:
+        lo, hi = np.percentile(vals, [2.5, 97.5])
+        return "ratio", best.sum() / first.sum() - 1, lo, hi
+    rng = np.random.default_rng(0); vals = []
+    for _ in range(B):
+        i = rng.integers(0, n, n); vals.append(best[i].sum() - first[i].sum())
+    lo, hi = np.percentile(vals, [2.5, 97.5])
+    return "mw", best.sum() - first.sum(), lo, hi
+
+
 def table(head, rows):
     W("| " + " | ".join(head) + " |"); W("|" + "---|" * len(head))
     for r in rows:
@@ -218,10 +238,11 @@ def gen_files(c):
     runs = []
     if cap and cap.get("clusters"):
         k = cap.get("k_range", [5, 8])
-        runs.append((f"{k[0]} to {k[1]}", cap, opt(f"baselines_{c}.json")))
+        runs.append((f"{k[0]} to {k[1]}" + (" partial" if cap.get("partial") else ""), cap, opt(f"baselines_{c}.json")))
     k10 = opt(f"capacity_{c}_k10.json")
     if k10 and k10.get("clusters"):
-        runs.append((f"{k10['k_range'][0]} to {k10['k_range'][1]}", k10, opt(f"baselines_{c}_k10.json")))
+        runs.append((f"{k10['k_range'][0]} to {k10['k_range'][1]}" + (" partial" if k10.get("partial") else ""),
+                     k10, opt(f"baselines_{c}_k10.json")))
     return mp_, runs, opt(f"options_{c}.json")
 
 
@@ -248,8 +269,11 @@ def cluster_stats(C, B, cond, season=None):
                beats=int((best > first + 1e-6).sum()), rechecked=sum("recheck" in x for x in r),
                recheck_fail=sum(not all(v for k, v in x["recheck"].items() if k != "cases") for x in r if "recheck" in x))
     if first.sum() > 0:
-        g = best.sum() / first.sum() - 1; lo, hi = boot(lambda a, b: a.sum() / b.sum() - 1, best, first)
-        out.update(gain=g, glo=lo, ghi=hi)
+        kind, g, lo, hi = ratio_iv(best, first)
+        if kind == "ratio":
+            out.update(gain=g, glo=lo, ghi=hi)
+        else:
+            out.update(gain_mw=g, glo_mw=lo, ghi_mw=hi)
     if B:
         keys = {(x["season"], x["seed"]) for x in cl}
         b = [x[cond] for x in B["clusters"] if (x["season"], x["seed"]) in keys and cond in x]
@@ -260,9 +284,11 @@ def cluster_stats(C, B, cond, season=None):
 def gain_txt(v):
     if v is None:
         return "-"
-    if "gain" not in v:
-        return f"first come admits 0 MW, best {v['best']:,.0f} MW (n={v['n']})"
-    return f"{100 * v['gain']:+.1f}% [{100 * v['glo']:.1f}, {100 * v['ghi']:.1f}] (n={v['n']})"
+    if "gain" in v:
+        return f"{100 * v['gain']:+.1f}% [{100 * v['glo']:.1f}, {100 * v['ghi']:.1f}] (n={v['n']})"
+    if "gain_mw" in v:
+        return f"{v['gain_mw']:+,.0f} MW [{v['glo_mw']:,.0f}, {v['ghi_mw']:,.0f}] (n={v['n']})"
+    return f"first come admits 0 MW, best {v['best']:,.0f} MW (n={v['n']})"
 
 
 W("## Generalization: IEEE 118, IEEE 300 and the 2,000-bus Texas grid")
@@ -376,7 +402,7 @@ for c, _ in GRIDS:
         for cond in ("P1", "P1+P7"):
             v = cluster_stats(C, B, cond)
             if v is not None:
-                vals.append(v["glo"] > 0 if "gain" in v else v["best"] > 0)
+                vals.append(v["glo"] > 0 if "gain" in v else v["glo_mw"] > 0 if "gain_mw" in v else v["best"] > 0)
     row.append(verdict(vals))
 rows.append(row)
 row = ["H5: the DC pick is sometimes AC-insecure (share > 0, per set and K)"]

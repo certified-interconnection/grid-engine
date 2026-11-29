@@ -54,7 +54,7 @@
    "--screen=1",
    "--recheck=1",
    "--nomap=1",
-   "--budget=25200",
+   "--budget=10800",
    "--out=results/capacity_case_ACTIVSg2000.json"
   ],
   [
@@ -72,7 +72,7 @@
    "{n}",
    "--buses=150",
    "--screen=1",
-   "--budget=30600",
+   "--budget=10800",
    "--out=results/capacity_case_ACTIVSg2000_map.json"
   ],
   [
