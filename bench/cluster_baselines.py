@@ -17,7 +17,7 @@ import json, os, sys, multiprocessing as mp
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from gridengine import Engine, load_case, apply_season, SEASONS, p1, p7, dc
-from gridengine.capacity import CapacityStudy, Screen
+from gridengine.capacity import CapacityStudy, Screen, usable_contingencies
 
 POS = [a for a in sys.argv[1:] if not a.startswith("--")]
 
@@ -51,11 +51,24 @@ def conts_for(E, name):
     return p1(E.branches) if name == "P1" else p1(E.branches) + p7(E.branches)
 
 
+_U = {}
+
+
+def usable(season, name):
+    """The set a Step 2 run used: the same contingencies, minus the ones with no solution before any request."""
+    key = (season, name)
+    if key not in _U:
+        E = eng(season)
+        cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True)
+        _U[key] = usable_contingencies(cs, conts_for(E, name))[0]
+    return _U[key]
+
+
 def cluster_job(c):
     E = eng(c["season"]); reqs = c["requests"]
     out = dict(seed=c["seed"], season=c["season"])
     for name in [k for k in ("P1", "P1+P7") if k in c]:
-        cs = conts_for(E, name)
+        cs = usable(c["season"], name)
         L = dc.Lodf(E.case, cs)
         dc_ind = [L.capacity(r["bus"], r["kind"], r["mw"]) for r in reqs]
         pick = L.best_subset(reqs)
@@ -78,7 +91,7 @@ def map_job(m):
     res = {}
     names = [k for k in ("N0", "P1") if k in m]
     for name in names:
-        cs = [] if name == "N0" else p1(E.branches)
+        cs = [] if name == "N0" else usable(m["season"], "P1")
         res[name] = dc.Lodf(E.case, cs).capacity(m["bus"], m["kind"], R["map_cap_mw"])
     return dict(season=m["season"], bus=m["bus"], kind=m["kind"], dc=res, ac={k: m[k]["mw"] for k in names})
 

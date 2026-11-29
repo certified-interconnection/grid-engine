@@ -17,6 +17,7 @@ import json, os, sys, time, multiprocessing as mp
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from gridengine import Engine, load_case, apply_season, SEASONS, p1
+from gridengine.capacity import CapacityStudy, usable_contingencies
 from gridengine.options import OptionsStudy
 
 POS = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -54,10 +55,22 @@ def engines():
     return _E
 
 
+_U = {}
+
+
+def usable(season):
+    """P1 as Step 2 used it: the same single outages, minus the ones with no solution before any request."""
+    if season not in _U:
+        E = engines()[season]
+        cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True)
+        _U[season] = usable_contingencies(cs, p1(E.branches))[0]
+    return _U[season]
+
+
 def job(c):
     t0 = time.time()
     E = engines()[c["season"]]
-    o = OptionsStudy(E, c["requests"], p1(E.branches), screen=SCREEN)
+    o = OptionsStudy(E, c["requests"], usable(c["season"]), screen=SCREEN)
     rec = o.record(top=TOP)
     rec.update(seed=c["seed"], season=c["season"], center=c["center"], requests=c["requests"],
                plain_mw_step2=float(c["P1"]["cluster"]["mw"]), seconds=time.time() - t0)

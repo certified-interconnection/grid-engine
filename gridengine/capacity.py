@@ -15,6 +15,10 @@ Conventions (stated, not any operator's):
   them in the same proportion ("gens"), as in a deliverability-style study. balance="slack" sends it all to the slack.
 - Secure: every case in [base] + contingencies converges, no branch above its rating, voltages in the engine's band.
 - Capacity: largest t in [0, 1] with t * request secure, by bisection to `tol` (fraction of the request).
+- Unusable cases: a contingency whose no-request AC power flow has no solution is dropped from the set before any
+  request is added (`usable_contingencies`), because no admitted set can be blamed for it and keeping it would make
+  every set insecure. The cases that converge but are already insecure are kept and charged only for what a request
+  causes or worsens (`_ok`).
 - Screening: each bisection step only runs the contingencies that were near-binding at the full request; the final
   answer is always re-checked against the full set (and the screen widened if it fails), so it is exact for the set.
 - Screened mode (optional, for large grids; the defaults above are unchanged): pass `screen=Screen(...)` to admit and
@@ -31,6 +35,37 @@ from power_grid_model.errors import PowerGridBatchError
 from power_grid_model import CalculationMethod
 
 PROBE0 = 700000
+
+
+def usable_contingencies(study, conts):
+    """Split `conts` into the cases the no-request grid can solve and the ones it cannot.
+
+    A contingency whose AC power flow has no solution before any request is added cannot be measured: no admitted set
+    can be blamed for it, and keeping it makes every set fail, so every bus scores 0 MW (on IEEE 300 summer 16 of the
+    322 single outages do not converge, which zeroed the whole study). Those cases are dropped here, before any request
+    is added, and returned with their branch indices and ids so a study can count them.
+
+    Cases that converge but are already insecure are NOT dropped: they stay in the set and are charged only for
+    violations a request causes or worsens (see `_ok`), the rule every grid in this repo uses.
+
+    Returns (keep, dropped); dropped is a list of dicts(branches, contingency, reason). Uses the study's baseline
+    cache, so a studying sharing a baseline (`share_baseline=True`) pays for it once.
+    """
+    allc = [()] + list(conts)
+    z = study._baseline(allc)
+    keep, dropped = [], []
+    for i, c in enumerate(conts, 1):
+        if bool(z["converged"][i]):
+            keep.append(c)
+        else:
+            dropped.append(dict(branches=[int(b) for b in c],
+                                contingency=[int(study.eng.branches[b]["id"]) for b in c],
+                                reason="no solution without any request"))
+    if getattr(study, "share_baseline", False) and len(keep) != len(conts):
+        # solve the cleaned set once here, so every study sharing this engine's baseline gets it for free
+        # (otherwise each one would re-solve [()] + keep)
+        study._baseline([()] + keep)
+    return keep, dropped
 
 
 class CapacityStudy:
@@ -122,9 +157,8 @@ class CapacityStudy:
 
         A case that did not converge before any request was added is not charged to the requests either (it cannot be
         measured: `max_loading` is NaN there and the comparisons are False). If it did converge before, a request that
-        makes it diverge is charged. On IEEE 118 no case diverges, so this clause changes nothing there; on IEEE 300
-        and on P7 pairs of the 2,000-bus grid it is what keeps a handful of pre-existing non-convergent outages from
-        zeroing every project on the grid (see `baseline_stats`)."""
+        makes it diverge is charged. Studies pass sets already cleaned by `usable_contingencies`, so this clause is a
+        safety net rather than the main rule; it also protects a caller that passes a raw incumbent set."""
         lo, hi = self.eng.v_band
         worse = (r["max_loading"] > np.maximum(1.0, z["max_loading"]) + tol) |                 (r["vmin"] < np.minimum(lo, z["vmin"]) - tol) | (r["vmax"] > np.maximum(hi, z["vmax"]) + tol)
         return r["secure"] | (~z["secure"] & (r["converged"] | ~z["converged"]) & ~worse)

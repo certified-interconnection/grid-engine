@@ -22,12 +22,18 @@ Optional flags (every one off by default, so the earlier runs are unchanged):
   --nomap=1       clusters only (skip the bus map)
   --recheck=1     re-check every cluster answer (best subset, largest first, first come, joint) on the FULL
                   contingency set in AC with a fresh, unscreened, uncached study; stored as `recheck` per set
+
+Before any request is added, the outages whose AC power flow has no solution are dropped from the set
+(`gridengine.capacity.usable_contingencies`): no admitted set can be blamed for them, and keeping them zeroes every
+project on the grid (IEEE 300 summer has 16 such single outages). How many were dropped, and which, is in the
+`dropped_contingencies` field of the JSON, per season and set. Outages that converge but are already insecure stay
+in the set and are charged only for what a request causes or worsens.
 """
 import json, os, sys, time, multiprocessing as mp
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from gridengine import Engine, load_case, apply_season, SEASONS, p1, p7
-from gridengine.capacity import CapacityStudy, Screen
+from gridengine.capacity import CapacityStudy, Screen, usable_contingencies
 import networkx as nx
 import queue_requests as qr
 
@@ -74,12 +80,26 @@ def sets_for(E):
     return {"P1": p1(E.branches), "P1+P7": p1(E.branches) + p7(E.branches)}
 
 
+_U = {}
+
+
+def usable(season, names=("P1", "P1+P7")):
+    """Usable sets of one season (see usable_contingencies), cached per process on the engine's shared baseline."""
+    got = _U.setdefault(season, {})
+    E = engines()[season]
+    for name in names:
+        if name not in got:
+            cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True)
+            got[name] = usable_contingencies(cs, sets_for(E)[name])
+    return {k: got[k] for k in names}
+
+
 def map_job(a):
     season, bus, kind, mw_max = a
     E = engines()[season]
     cs = CapacityStudy(E, [bus], share_baseline=SCREEN, cache_cases=SCREEN)
     out = {}
-    for name, conts in (("N0", []), ("P1", p1(E.branches))):
+    for name, conts in (("N0", []), ("P1", usable(season, ("P1",))["P1"][0])):
         req = [dict(bus=bus, mw=mw_max, kind=kind)]
         c = (cs.capacity_screened(req, conts, tol=0.02) if SCREEN and name == "P1"
              else cs.capacity(req, conts, tol=0.02))
@@ -134,7 +154,7 @@ def cluster_job(a):
         res["sizes_pjm"] = spec["sizes_pjm"]
         res["max_hops"] = spec["max_hops"]
     for name in SETS:
-        conts = sets_for(E)[name]
+        conts = usable(season)[name][0]
         if SCREEN:
             scr = Screen(cs.dc_rank(reqs, conts))
             ind = cs.individual_screened(reqs, conts, screen=scr)
@@ -168,6 +188,11 @@ def main():
     seasons = SEASONS_RUN or list(SEASONS)
     rng = np.random.default_rng(SEED)
     buses = qr.sample_buses(rng, NBUS, nb) if NBUS else list(range(nb))
+    dropped = {}
+    for s in seasons:
+        dropped[s] = {name: dict(n_kept=len(keep), n_dropped=len(dr),
+                                 contingency=[d["contingency"] for d in dr], reason="no solution without any request")
+                      for name, (keep, dr) in usable(s).items()}
     out = dict()
     if RESUME and os.path.exists(OUT):
         out = json.load(open(OUT))
@@ -175,6 +200,7 @@ def main():
                q_limits=E["base"].q_limits,
                balance="new generation displaces existing generators pro rata; new load served pro rata",
                seasons=list(seasons), screened=SCREEN, bus_sample=buses, seed=SEED, sets=list(SETS),
+               dropped_contingencies=dropped,
                queue_sizes=(dict(source="data/pjm_generation_requests.csv (PJM PlanningQueues.xml), active requests",
                                  cap_mw=qr.CAP_MW, grid_scale=qr.scale(total_load), placement="co-located: 3K nearest buses within 4 hops of a random seed bus",
                                  load_share=0.3) if QUEUE else None),
