@@ -86,6 +86,19 @@ def test_p2_structure(summer):
     assert r["converged"].all() and (r["vmin"] > 0.5).all()      # the de-energized bus is excluded from the voltages
 
 
+def test_sensitivity_clusters_are_the_step2_clusters(summer):
+    """bench/sensitivity_study.py regenerates the Step 2 clusters from their seeds; the requests must match the
+    committed file exactly, so cells are compared on the same clusters as Step 2."""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bench"))
+    from sensitivity_study import make_cluster
+    C = json.load(open(os.path.join(R, "capacity_case118.json")))
+    for seed in (0, 3):
+        c = next(x for x in C["clusters"] if x["season"] == "summer_peak" and x["seed"] == seed)
+        cl = make_cluster(summer, seed)
+        assert cl["requests"] == c["requests"] and cl["center"] == c["center"]
+
+
 def test_p4_structure(summer):
     br = summer.branches
     s = p4_sample(br, n=100, seed=0)
