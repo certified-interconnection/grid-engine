@@ -1,14 +1,14 @@
-"""Outages with no solution before any request are dropped from the set (gridengine.capacity.usable_contingencies).
+"""Outages the grid as it is cannot pass are dropped from the set (gridengine.capacity.usable_contingencies).
 
-Why: on IEEE 300 summer 16 of the 322 single outages do not converge with the grid as it is, before any request is
-added. Kept in the set, no admitted set can ever pass, so every bus scored 0 MW (the wrong results/capacity_case300.json
-of 2026-11-29). The rule the studies now use: drop those cases, record them per season in the JSON, and keep the cases
-that converge but are already insecure (they are charged only for what a request causes or worsens).
+Why: on IEEE 300 summer 16 of the 322 single outages do not converge with the grid as it is (before any request is
+added) and 33 more are already insecure. Kept in the set, no admitted set can ever pass, so every bus scored 0 MW
+(the wrong results/capacity_case300.json of 2026-11-29). The rule the studies now use: drop those cases before any
+request, record them per season in the JSON, and check every reported answer against what is left.
 
 - the rule itself, on a stand-in study (fast, exact);
-- IEEE 118: nothing is dropped, so the earlier results are unchanged;
-- IEEE 300: 16 dropped in summer and 0 in light load, nothing dropped fails again on the baseline, and the capacity
-  at a few buses is positive again (it was 0 everywhere in the wrong file).
+- IEEE 118: nothing is dropped (no case fails on the baseline there);
+- IEEE 300: 16 with no solution plus 17 already insecure dropped in summer, nothing left in the set fails on the
+  baseline, and the capacity at a few buses is positive again (it was 0 in the wrong file).
 """
 import numpy as np
 import pytest
@@ -18,21 +18,24 @@ from gridengine.capacity import CapacityStudy, usable_contingencies
 
 
 class _FakeEng:
-    branches = [dict(id=11), dict(id=12), dict(id=13)]
+    branches = [dict(id=11), dict(id=12), dict(id=13), dict(id=14)]
 
 
 class _FakeStudy:
     eng = _FakeEng()
 
     def _baseline(self, allc):
-        assert allc == [(), (0,), (1,), (2,)]
-        return dict(converged=np.array([True, True, False, True]))
+        assert allc == [(), (0,), (1,), (2,), (3,)]
+        return dict(converged=np.array([True, True, False, True, True]),
+                    secure=np.array([True, True, True, False, True]))
 
 
-def test_rule_drops_only_non_converged():
-    keep, dropped = usable_contingencies(_FakeStudy(), [(0,), (1,), (2,)])
-    assert keep == [(0,), (2,)]
-    assert dropped == [dict(branches=[1], contingency=[12], reason="no solution without any request")]
+def test_rule_drops_no_solution_and_insecure():
+    keep, dropped = usable_contingencies(_FakeStudy(), [(0,), (1,), (2,), (3,)])
+    assert keep == [(0,), (3,)]
+    assert [(d["branches"], d["contingency"], d["reason"]) for d in dropped] == [
+        ([1], [12], "no solution without any request"),
+        ([2], [13], "already insecure without any request")]
 
 
 @pytest.fixture(scope="module")
@@ -48,26 +51,30 @@ def eng300():
 
 def test_case118_drops_nothing(eng118):
     cs = CapacityStudy(eng118, [0, 1], share_baseline=True)
-    keep, dropped = usable_contingencies(cs, p1(eng118.branches))
+    conts = p1(eng118.branches)
+    keep, dropped = usable_contingencies(cs, conts)
     assert dropped == []
-    assert len(keep) == len(p1(eng118.branches))
+    assert len(keep) == len(conts)
 
 
-def test_case300_summer_drops_the_sixteen(eng300):
+def test_case300_summer_drops_sixteen_and_thirtythree(eng300):
     E = eng300["summer_peak"]
     full = p1(E.branches)
     cs = CapacityStudy(E, [0], share_baseline=True)
     keep, dropped = usable_contingencies(cs, full)
-    assert len(full) == 322 and len(dropped) == 16 and len(keep) == 306
-    assert all(isinstance(d["contingency"], list) for d in dropped)
+    assert len(full) == 322 and len(keep) == 322 - 16 - 17
+    assert sum(d["reason"].startswith("no solution") for d in dropped) == 16
+    assert sum(d["reason"].startswith("already insecure") for d in dropped) == 17
     z = cs._baseline([()] + list(keep))
-    assert bool(z["converged"].all())                       # nothing left in the set fails on the baseline
+    assert bool(z["converged"].all()) and bool(z["secure"].all())   # nothing left fails on the baseline
 
 
-def test_case300_light_load_drops_nothing(eng300):
+def test_case300_light_load_drops_no_failing_case(eng300):
     E = eng300["light_load"]
     keep, dropped = usable_contingencies(CapacityStudy(E, [0], share_baseline=True), p1(E.branches))
-    assert dropped == []
+    assert all(d["reason"].startswith("already insecure") for d in dropped)
+    z = CapacityStudy(E, [0])._baseline([()] + list(keep))
+    assert bool(z["secure"].all())
 
 
 @pytest.mark.parametrize("bus", [0, 50, 100])

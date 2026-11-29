@@ -15,10 +15,11 @@ Conventions (stated, not any operator's):
   them in the same proportion ("gens"), as in a deliverability-style study. balance="slack" sends it all to the slack.
 - Secure: every case in [base] + contingencies converges, no branch above its rating, voltages in the engine's band.
 - Capacity: largest t in [0, 1] with t * request secure, by bisection to `tol` (fraction of the request).
-- Unusable cases: a contingency whose no-request AC power flow has no solution is dropped from the set before any
-  request is added (`usable_contingencies`), because no admitted set can be blamed for it and keeping it would make
-  every set insecure. The cases that converge but are already insecure are kept and charged only for what a request
-  causes or worsens (`_ok`).
+- Unusable cases: a contingency the grid as it is cannot pass is dropped from the set before any request is added
+  (`usable_contingencies`): either its no-request AC power flow has no solution, or it converges with a violation
+  (thermal or voltage). No admitted set can be blamed for what is already there, and keeping those cases makes
+  almost every request fail, so every bus scores 0 MW (IEEE 300 summer: 16 of 322 single outages do not converge and
+  33 more are already insecure). How many were dropped, by reason, is recorded by every study.
 - Screening: each bisection step only runs the contingencies that were near-binding at the full request; the final
   answer is always re-checked against the full set (and the screen widened if it fails), so it is exact for the set.
 - Screened mode (optional, for large grids; the defaults above are unchanged): pass `screen=Screen(...)` to admit and
@@ -38,29 +39,30 @@ PROBE0 = 700000
 
 
 def usable_contingencies(study, conts):
-    """Split `conts` into the cases the no-request grid can solve and the ones it cannot.
+    """Split `conts` into the cases the grid as it is can pass and the ones it cannot.
 
-    A contingency whose AC power flow has no solution before any request is added cannot be measured: no admitted set
-    can be blamed for it, and keeping it makes every set fail, so every bus scores 0 MW (on IEEE 300 summer 16 of the
-    322 single outages do not converge, which zeroed the whole study). Those cases are dropped here, before any request
-    is added, and returned with their branch indices and ids so a study can count them.
+    A case the no-request grid already fails cannot be held against a request: nobody can be blamed for a violation
+    that is already there, and keeping it makes almost every request fail, so every bus scores 0 MW (IEEE 300 summer:
+    16 of the 322 single outages do not converge and 33 more are already insecure, which zeroed the whole study).
+    Those cases are dropped here, before any request is added, and returned with their branch indices and ids, by
+    reason ("no solution without any request" or "already insecure without any request"), so a study can count them.
 
-    Cases that converge but are already insecure are NOT dropped: they stay in the set and are charged only for
-    violations a request causes or worsens (see `_ok`), the rule every grid in this repo uses.
+    What is left is the set every reported capacity, admitted set and certification is checked against.
 
     Returns (keep, dropped); dropped is a list of dicts(branches, contingency, reason). Uses the study's baseline
-    cache, so a studying sharing a baseline (`share_baseline=True`) pays for it once.
+    cache, so a study sharing a baseline (`share_baseline=True`) pays for it once.
     """
     allc = [()] + list(conts)
     z = study._baseline(allc)
     keep, dropped = [], []
     for i, c in enumerate(conts, 1):
-        if bool(z["converged"][i]):
+        if bool(z["converged"][i]) and bool(z["secure"][i]):
             keep.append(c)
         else:
             dropped.append(dict(branches=[int(b) for b in c],
                                 contingency=[int(study.eng.branches[b]["id"]) for b in c],
-                                reason="no solution without any request"))
+                                reason=("no solution without any request" if not z["converged"][i]
+                                        else "already insecure without any request")))
     if getattr(study, "share_baseline", False) and len(keep) != len(conts):
         # solve the cleaned set once here, so every study sharing this engine's baseline gets it for free
         # (otherwise each one would re-solve [()] + keep)

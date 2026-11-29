@@ -318,6 +318,24 @@ for c, n in GRIDS:
                  ("yes" if caps and all(B for _, _, B in caps) else "no")])
 table(["grid", "Step 2 bus map", "Step 2 clusters", "Step 3 options", "DC baselines"], rows)
 
+W("### G0b. Outages dropped before any request (no AC solution on the grid as it is)")
+W("A contingency whose no-request AC power flow has no solution cannot be secured by any admitted set, so it is "
+  "dropped before any request is added (`gridengine.capacity.usable_contingencies`); keeping it zeroed every bus on "
+  "IEEE 300 summer. Cases that converge but are already insecure are kept and charged only for what a request causes "
+  "or worsens. Counts are per season and set, from each grid's `dropped_contingencies` field.")
+W("")
+rows = []
+for c, n in GRIDS:
+    mp_ = G[c][0]
+    dd = (mp_ or {}).get("dropped_contingencies") or {}
+    for s in SEAS:
+        row = [n, SEAS[s]]
+        for cond in ("P1", "P1+P7"):
+            v = (dd.get(s) or {}).get(cond)
+            row.append("-" if v is None else f"{v['n_dropped']} dropped, {v['n_kept']} kept")
+        rows.append(row)
+table(["grid", "season", "P1", "P1+P7"], rows)
+
 W("### G1. Bus capacity lost to single outages (median over buses, N-0 vs P1)")
 rows = []
 for kind in ("gen", "load"):
@@ -442,6 +460,17 @@ for c, _ in GRIDS:
     row.append("holds" if best_lo > 0 else "does not hold")
 rows.append(row)
 table(["headline"] + [n for _, n in GRIDS], rows)
+
+holds_all = [r[0].split(":")[0] for r in rows if all(v == "holds" for v in r[1:])]
+fails = [f"{r[0].split(':')[0]} on " + ", ".join(n for (c, n), v in zip(GRIDS, r[1:]) if v not in ("holds", "not run"))
+         for r in rows if not all(v == "holds" for v in r[1:])]
+not_run = [f"{r[0].split(':')[0]} on " + ", ".join(n for (c, n), v in zip(GRIDS, r[1:]) if v == "not run")
+           for r in rows if any(v == "not run" for v in r[1:])]
+W(f"Read as a whole: {', '.join(holds_all) if holds_all else 'none'} "
+  f"{'holds' if len(holds_all) == 1 else 'hold'} on every grid where it was measured" +
+  (f"; it does not hold for {('; '.join(fails))}." if fails else ".") +
+  (f" Not measured for {('; '.join(not_run))}, so the corresponding cells are dashes rather than passes." if not_run else ""))
+W("")
 
 W("## Limits")
 W("Synthetic and test grids only; our contingency definitions; all-or-nothing admission unless stated; Steps 2 and 3 on "

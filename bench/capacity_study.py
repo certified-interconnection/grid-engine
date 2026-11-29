@@ -23,11 +23,12 @@ Optional flags (every one off by default, so the earlier runs are unchanged):
   --recheck=1     re-check every cluster answer (best subset, largest first, first come, joint) on the FULL
                   contingency set in AC with a fresh, unscreened, uncached study; stored as `recheck` per set
 
-Before any request is added, the outages whose AC power flow has no solution are dropped from the set
-(`gridengine.capacity.usable_contingencies`): no admitted set can be blamed for them, and keeping them zeroes every
-project on the grid (IEEE 300 summer has 16 such single outages). How many were dropped, and which, is in the
-`dropped_contingencies` field of the JSON, per season and set. Outages that converge but are already insecure stay
-in the set and are charged only for what a request causes or worsens.
+Before any request is added, the outages the grid as it is cannot pass are dropped from the set
+(`gridengine.capacity.usable_contingencies`): either their AC power flow has no solution, or it converges with a
+violation. No admitted set can be blamed for what is already there, and keeping them zeroes almost every project on
+the grid (IEEE 300 summer has 16 single outages with no solution and 33 more already insecure). How many were
+dropped, by reason and which, is in the `dropped_contingencies` field of the JSON, per season and set; everything
+reported is checked against what is left.
 """
 import json, os, sys, time, multiprocessing as mp
 import numpy as np
@@ -191,7 +192,10 @@ def main():
     dropped = {}
     for s in seasons:
         dropped[s] = {name: dict(n_kept=len(keep), n_dropped=len(dr),
-                                 contingency=[d["contingency"] for d in dr], reason="no solution without any request")
+                                 n_no_solution=sum(d["reason"].startswith("no solution") for d in dr),
+                                 n_insecure=sum(d["reason"].startswith("already insecure") for d in dr),
+                                 contingency=[d["contingency"] for d in dr],
+                                 reason="dropped before any request: no AC solution or already insecure")
                       for name, (keep, dr) in usable(s).items()}
     out = dict()
     if RESUME and os.path.exists(OUT):
