@@ -146,7 +146,6 @@ for case in SENS:
                 v = d["summary_map"][cell][kind].get(s)
                 if v is None:
                     continue
-                rows.append([cell, kind, SEAS[s], "-", f"{v['n0']['mw']:.0f}", ci(v["n0"]["ci"], digits=0), "", ""])
                 for name in ("P1", "P1+P7"):
                     w = v["sets"][name]
                     rows.append([cell, kind, SEAS[s], name, f"{v['n0']['mw']:.0f}", ci(v["n0"]["ci"], digits=0),
@@ -201,12 +200,36 @@ for case in SENS:
                          f"{v['dc_below_best']}", pct(v["dc_ac_insecure"], v["n"])])
     table(["cell", "set", "DC pick MW", "AC best MW", "clusters where DC admits less", "DC pick not AC-secure"], rows)
 
-W("### 1e. Which conclusions are robust")
+W("### 1e. The season factor for headlines 2 and 3")
 W("")
-W("A conclusion is **robust** if it holds in every cell (right sign) with its 95% interval away from zero, "
+W("The two cluster headlines pooled over the three seasons in 1c and 1d, split by season. `n` is the number of "
+  "clusters in that season (cluster seeds per season), so these shares carry wide Wilson intervals by construction "
+  "and are read as a season check, not as a precise rate.")
+W("")
+for case in SENS:
+    d = S[case]
+    if d is None:
+        continue
+    W(f"**{NAME[case]}**")
+    W("")
+    rows = []
+    for cell in d["cell_order"]:
+        for name in ("P1", "P1+P7"):
+            v = d["summary_clusters"][cell].get(name)
+            if v is None:
+                continue
+            for s, w in v["by_season"].items():
+                rows.append([cell, name, SEAS[s], w["n"], f"{100 * w['gain_share']:.1f}%", ci(w["gain_share_ci"], 100.0),
+                             pct(w["dc_ac_insecure"], w["n"])])
+    table(["cell", "set", "season", "clusters", "best over first come", "gain share CI",
+           "DC pick not AC-secure"], rows)
+W("### 1f. Which conclusions are robust")
+W("")
+W("A conclusion is **robust** if it holds in every series (right sign) with its 95% interval away from zero, "
   "**direction only** if the sign holds everywhere but some interval includes zero, and **not robust** if the sign "
-  "fails somewhere. Series are cell x season x kind (headline 1) or cell x contingency set (headlines 2 and 3), per "
-  "grid.")
+  "fails somewhere. Series are cell x season x kind x contingency set (headline 1) and cell x season x contingency "
+  "set (headlines 2 and 3), per grid. The verdict is the strict test: one season that fails makes the conclusion "
+  "conditionally true at best, and the table says which series failed.")
 W("")
 rows = []
 for case in SENS:
@@ -229,15 +252,15 @@ for case in SENS:
         W(f"- capacity cut: {r1['cell']}, {r1['kind']}, {SEAS[r1['season']]}, {r1['set']}: median loss "
           f"{100 * r1['median_loss']:.1f}% {ci(r1['ci'], 100.0)}")
     if r2:
-        W(f"- best subset over first come: {r2['cell']}, {r2['set']}: gain {100 * r2['gain_share']:.1f}% "
-          f"{ci(r2['ci'], 100.0)}")
+        W(f"- best subset over first come: {r2['cell']}, {r2['set']}, {SEAS[r2['season']]}: gain "
+          f"{100 * r2['gain_share']:.1f}% {ci(r2['ci'], 100.0)}")
     r3 = d["robustness"]["R3_dc_pick_not_always_ac_secure"]
     if r3["share_range"]:
         W(f"- DC pick not AC-secure: share of clusters between {100 * r3['share_range'][0]:.1f}% and "
           f"{100 * r3['share_range'][1]:.1f}%")
     W("")
 
-W("### 1f. The default cell reproduces Step 2")
+W("### 1g. The default cell reproduces Step 2")
 W("")
 W("The `base` cell is the Step 2 code path (pro-rata balancing, unity power factor, reactive limits off) and is "
   "re-run here so the reproduction can be checked file to file. Differences are reported in MW.")
@@ -302,8 +325,9 @@ for case in SENS:
 for case in BRK:
     b = B[case]
     rows.append([f"breaker_{case}.json", f"{b['wall_seconds']:.0f} s" if b else "missing",
-                 f"P4 sample {b['p4_sample_n']}" if b else "", f"{b['q_limits']}" if b else ""])
-table(["file", "wall", "sample", "records"], rows)
+                 f"P4 sample {b['p4_sample_n']} of {b['p4_candidates']}" if b else "",
+                 f"{'on' if b['q_limits'] else 'off'}" if b else ""])
+table(["file", "wall", "sample", "reactive limits"], rows)
 
 W("## Failures and limits")
 W("")

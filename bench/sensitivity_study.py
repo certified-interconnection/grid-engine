@@ -151,13 +151,45 @@ def wilson(k, n, z=1.96):
     return (c - h) / d, (c + h) / d
 
 
+def _pct(v):
+    return tuple(float(x) for x in np.percentile(v, [2.5, 97.5]))
+
+
 def boot(f, *arrs, B=2000, seed=0):
+    """Generic bootstrap over rows (kept for callers that pass an arbitrary statistic; slow for large B)."""
     rng = np.random.default_rng(seed)
     n = len(arrs[0])
     if n == 0:
         return (float("nan"),) * 2
     vals = [f(*[ar[i] for ar in arrs]) for i in [rng.integers(0, n, n) for _ in range(B)]]
-    return tuple(float(x) for x in np.percentile(vals, [2.5, 97.5]))
+    return _pct(vals)
+
+
+def _idx(n, B, seed):
+    return np.random.default_rng(seed).integers(0, n, (B, n))
+
+
+def boot_median(x, B=2000, seed=0):
+    x = np.asarray(x, float)
+    if len(x) == 0:
+        return (float("nan"),) * 2
+    return _pct(np.median(x[_idx(len(x), B, seed)], axis=1))
+
+
+def boot_ratio(a, b, B=2000, seed=0):
+    """Bootstrap interval for sum(a) / sum(b) - 1 over the same resampled rows."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    if len(a) == 0:
+        return (float("nan"),) * 2
+    i = _idx(len(a), B, seed)
+    return _pct(np.sum(a[i], axis=1) / np.sum(b[i], axis=1) - 1.0)
+
+
+def boot_sum_diff(a, b, B=2000, seed=0):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    if len(a) == 0:
+        return (float("nan"),) * 2
+    return _pct(np.sum((a - b)[_idx(len(a), B, seed)], axis=1))
 
 
 def summarize_map(rows, cells):
@@ -174,13 +206,13 @@ def summarize_map(rows, cells):
                     continue
                 n0 = np.array([r["N0"]["mw"] for r in m])
                 keep = n0 > 1e-6
-                lo0, hi0 = boot(lambda x: float(np.median(x)), n0)
+                lo0, hi0 = boot_median(n0)
                 d = dict(n=len(m), n0=dict(mw=float(np.median(n0)), ci=[lo0, hi0]), sets={})
                 for name in ("P1", "P1+P7"):
                     v = np.array([r[name]["mw"] for r in m])
-                    lo, hi = boot(lambda x: float(np.median(x)), v)
+                    lo, hi = boot_median(v)
                     loss = 1 - v[keep] / n0[keep]
-                    ll, lh = boot(lambda x: float(np.median(x)), loss) if len(loss) else (float("nan"),) * 2
+                    ll, lh = boot_median(loss)
                     reasons = {}
                     for r in m:
                         if r[name]["binding"]:
@@ -195,33 +227,46 @@ def summarize_map(rows, cells):
     return out
 
 
+def _cluster_stats(r, name):
+    """Pooled (or per-season) cluster statistics for one contingency set `name`."""
+    best = np.array([x[name]["best_mw"] for x in r])
+    first = np.array([x[name]["first_mw"] for x in r])
+    dcmw = np.array([x[name]["dc_mw"] for x in r])
+    dcsec = np.array([x[name]["dc_ac_secure"] for x in r])
+    better = best > first + 1e-6
+    lo, hi = boot_ratio(best, first)
+    lob, hib = boot_sum_diff(best, first)
+    k, n = int(better.sum()), len(r)
+    wl, wh = wilson(k, n)
+    kd = int((~dcsec).sum())
+    wdl, wdh = wilson(kd, n)
+    return dict(
+        n=n, requested_mw=float(sum(x["requested_mw"] for x in r)),
+        best_mw=float(best.sum()), first_mw=float(first.sum()), dc_mw=float(dcmw.sum()),
+        gain_mw=float((best - first).sum()), gain_mw_ci=[lob, hib],
+        gain_share=float(best.sum() / first.sum() - 1.0), gain_share_ci=[lo, hi],
+        best_beats_first=k, share_best_beats_first=k / n, share_best_beats_first_ci=[wl, wh],
+        dc_ac_insecure=kd, share_dc_ac_insecure=kd / n, share_dc_ac_insecure_ci=[wdl, wdh],
+        dc_below_best=int((dcmw < best - 1e-6).sum()))
+
+
 def summarize_clusters(rows, cells):
+    """Per cell and contingency set: the pooled numbers over the sampled clusters, plus the same numbers per season
+    (n is the seed count per season, so the per-season shares have wide Wilson intervals by construction)."""
     out = {}
     for cell in cells:
         out[cell] = {}
+        r = [x for x in rows if x["cell"] == cell]
+        if not r:
+            continue
         for name in ("P1", "P1+P7"):
-            r = [x for x in rows if x["cell"] == cell]
-            if not r:
+            sub = [x for x in r if name in x]
+            if not sub:
                 continue
-            best = np.array([x[name]["best_mw"] for x in r])
-            first = np.array([x[name]["first_mw"] for x in r])
-            dcmw = np.array([x[name]["dc_mw"] for x in r])
-            dcsec = np.array([x[name]["dc_ac_secure"] for x in r])
-            better = best > first + 1e-6
-            lo, hi = boot(lambda a, b: float(np.sum(a) / np.sum(b) - 1.0), best, first)
-            lob, hib = boot(lambda a, b: float(np.sum(a - b)), best, first, B=2000)
-            k, n = int(better.sum()), len(r)
-            wl, wh = wilson(k, n)
-            kd = int((~dcsec).sum())
-            wdl, wdh = wilson(kd, n)
-            out[cell][name] = dict(
-                n=n, requested_mw=float(sum(x["requested_mw"] for x in r)),
-                best_mw=float(best.sum()), first_mw=float(first.sum()), dc_mw=float(dcmw.sum()),
-                gain_mw=float((best - first).sum()), gain_mw_ci=[lob, hib],
-                gain_share=float(best.sum() / first.sum() - 1.0), gain_share_ci=[lo, hi],
-                best_beats_first=k, share_best_beats_first=k / n, share_best_beats_first_ci=[wl, wh],
-                dc_ac_insecure=kd, share_dc_ac_insecure=kd / n, share_dc_ac_insecure_ci=[wdl, wdh],
-                dc_below_best=int((dcmw < best - 1e-6).sum()))
+            d = _cluster_stats(sub, name)
+            d["by_season"] = {s: _cluster_stats([x for x in sub if x["season"] == s], name)
+                              for s in SEASONS if any(x["season"] == s for x in sub)}
+            out[cell][name] = d
     return out
 
 
@@ -276,28 +321,29 @@ def robustness(summary_map, summary_clusters, cells):
         range=[min(v["loss"] for *_, v in ser), max(v["loss"] for *_, v in ser)] if ser else None,
         weakest=dict(cell=worst[0], kind=worst[1], season=worst[2], set=worst[3], median_loss=worst[4]["loss"],
                      ci=worst[4]["loss_ci"]) if worst else None)
-    # R2: deciding over the whole cluster admits more MW than first come.
-    ser2 = [(c, n, v) for c in cells for n, v in summary_clusters.get(c, {}).items()]
-    pos2 = [x for x in ser2 if x[2]["gain_mw"] > 0]
-    ci2 = [x for x in ser2 if x[2]["gain_mw_ci"][0] > 0]
-    worst2 = min(ser2, key=lambda x: x[2]["gain_share"]) if ser2 else None
+    # R2: deciding over the whole cluster admits more MW than first come, in every season.
+    ser2 = [(c, n, s, v) for c in cells for n, d in summary_clusters.get(c, {}).items()
+            for s, v in d.get("by_season", {}).items()]
+    pos2 = [x for x in ser2 if x[3]["gain_mw"] > 0]
+    ci2 = [x for x in ser2 if x[3]["gain_mw_ci"][0] > 0]
+    worst2 = min(ser2, key=lambda x: x[3]["gain_share"]) if ser2 else None
     out["R2_best_subset_beats_first_come"] = dict(
-        rule="best-subset MW > first-come MW, with the bootstrap lower bound of the gain above zero, in every cell "
-             "and contingency set", series=len(ser2), positive=len(pos2), ci_excludes_zero=len(ci2),
-        failing_ci=[f"{c}/{n}" for c, n, v in ser2 if v["gain_mw_ci"][0] <= 0],
+        rule="best-subset MW > first-come MW, with the bootstrap lower bound of the gain above zero, in every cell, "
+             "season and contingency set", series=len(ser2), positive=len(pos2), ci_excludes_zero=len(ci2),
+        failing_ci=[f"{c}/{n}/{s}" for c, n, s, v in ser2 if v["gain_mw_ci"][0] <= 0],
         verdict=_verdict(len(ser2), len(pos2), len(ci2)),
         gain_share_range=[min(v["gain_share"] for *_, v in ser2), max(v["gain_share"] for *_, v in ser2)] if ser2 else None,
-        weakest=dict(cell=worst2[0], set=worst2[1], gain_share=worst2[2]["gain_share"],
-                     ci=worst2[2]["gain_share_ci"]) if worst2 else None)
-    # R3: the DC pick is not always AC-secure (a linear screen cannot certify on its own).
-    ser3 = [(c, n, v) for c in cells for n, v in summary_clusters.get(c, {}).items()]
-    pos3 = [x for x in ser3 if x[2]["dc_ac_insecure"] > 0]
-    ci3 = [x for x in ser3 if x[2]["share_dc_ac_insecure_ci"][0] > 0]
+        weakest=dict(cell=worst2[0], set=worst2[1], season=worst2[2], gain_share=worst2[3]["gain_share"],
+                     ci=worst2[3]["gain_share_ci"]) if worst2 else None)
+    # R3: the DC pick is not always AC-secure (a linear screen cannot certify on its own), in every season.
+    ser3 = ser2
+    pos3 = [x for x in ser3 if x[3]["dc_ac_insecure"] > 0]
+    ci3 = [x for x in ser3 if x[3]["share_dc_ac_insecure_ci"][0] > 0]
     out["R3_dc_pick_not_always_ac_secure"] = dict(
         rule="the DC pick is AC-insecure in at least one cluster, with the Wilson lower bound on its share above zero, "
-             "in every cell and contingency set",
+             "in every cell, season and contingency set",
         series=len(ser3), positive=len(pos3), ci_excludes_zero=len(ci3),
-        failing_ci=[f"{c}/{n}" for c, n, v in ser3 if v["share_dc_ac_insecure_ci"][0] <= 0],
+        failing_ci=[f"{c}/{n}/{s}" for c, n, s, v in ser3 if v["share_dc_ac_insecure_ci"][0] <= 0],
         verdict=_verdict(len(ser3), len(pos3), len(ci3)),
         share_range=[min(v["share_dc_ac_insecure"] for *_, v in ser3),
                      max(v["share_dc_ac_insecure"] for *_, v in ser3)] if ser3 else None)
