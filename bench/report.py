@@ -303,6 +303,21 @@ W("The same Step 2 and Step 3 experiments on three grids. IEEE 118 and IEEE 300:
   "field. A dash means the run did not produce that number.")
 W("")
 G = {c: gen_files(c) for c, _ in GRIDS}
+W("### G0. What ran on each grid")
+W("")
+rows = []
+for c, n in GRIDS:
+    mp_ = G[c][0]
+    caps = G[c][1]
+    O = G[c][2]
+    nb = len({(m["bus"], m["season"], m["kind"]) for m in mp_["map"]}) if mp_ and mp_.get("map") else 0
+    nbus = len({m["bus"] for m in mp_["map"]}) if mp_ and mp_.get("map") else 0
+    rows.append([n, f"{nbus} buses x 3 seasons x 2 kinds = {nb} rows" + (" (partial)" if mp_ and mp_.get("partial") else ""),
+                 f"{sum(len(C['clusters']) for _, C, _ in caps)} clusters" + (" (partial)" if any(C.get("partial") for _, C, _ in caps) else ""),
+                 (f"{len(O['clusters'])} clusters" + (" (partial)" if O.get("partial") else "")) if O else "not run",
+                 ("yes" if caps and all(B for _, _, B in caps) else "no")])
+table(["grid", "Step 2 bus map", "Step 2 clusters", "Step 3 options", "DC baselines"], rows)
+
 W("### G1. Bus capacity lost to single outages (median over buses, N-0 vs P1)")
 rows = []
 for kind in ("gen", "load"):

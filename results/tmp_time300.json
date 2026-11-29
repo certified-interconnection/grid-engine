@@ -1,0 +1,684 @@
+{
+ "case": "case300",
+ "n_bus": 300,
+ "total_load_mw": 23525.85,
+ "map_cap_mw": 3530.0,
+ "ratings": "synthetic: worst N-1 flow / 0.7 for 411 unrated branches",
+ "q_limits": false,
+ "balance": "new generation displaces existing generators pro rata; new load served pro rata",
+ "seasons": [
+  "summer_peak"
+ ],
+ "screened": true,
+ "bus_sample": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181,
+  182,
+  183,
+  184,
+  185,
+  186,
+  187,
+  188,
+  189,
+  190,
+  191,
+  192,
+  193,
+  194,
+  195,
+  196,
+  197,
+  198,
+  199,
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220,
+  221,
+  222,
+  223,
+  224,
+  225,
+  226,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232,
+  233,
+  234,
+  235,
+  236,
+  237,
+  238,
+  239,
+  240,
+  241,
+  242,
+  243,
+  244,
+  245,
+  246,
+  247,
+  248,
+  249,
+  250,
+  251,
+  252,
+  253,
+  254,
+  255,
+  256,
+  257,
+  258,
+  259,
+  260,
+  261,
+  262,
+  263,
+  264,
+  265,
+  266,
+  267,
+  268,
+  269,
+  270,
+  271,
+  272,
+  273,
+  274,
+  275,
+  276,
+  277,
+  278,
+  279,
+  280,
+  281,
+  282,
+  283,
+  284,
+  285,
+  286,
+  287,
+  288,
+  289,
+  290,
+  291,
+  292,
+  293,
+  294,
+  295,
+  296,
+  297,
+  298,
+  299
+ ],
+ "seed": 0,
+ "sets": [
+  "P1",
+  "P1+P7"
+ ],
+ "queue_sizes": null,
+ "k_range": [
+  5,
+  8
+ ],
+ "nproc": 1,
+ "map": [],
+ "clusters": [
+  {
+   "seed": 0,
+   "season": "summer_peak",
+   "center": 25,
+   "requests": [
+    {
+     "bus": 231,
+     "mw": 1177.9,
+     "kind": "gen"
+    },
+    {
+     "bus": 20,
+     "mw": 202.0,
+     "kind": "gen"
+    },
+    {
+     "bus": 24,
+     "mw": 199.6,
+     "kind": "load"
+    },
+    {
+     "bus": 25,
+     "mw": 276.1,
+     "kind": "gen"
+    },
+    {
+     "bus": 18,
+     "mw": 470.8,
+     "kind": "load"
+    },
+    {
+     "bus": 19,
+     "mw": 389.2,
+     "kind": "gen"
+    },
+    {
+     "bus": 23,
+     "mw": 392.8,
+     "kind": "gen"
+    }
+   ],
+   "requested_mw": 3108.4,
+   "P1": {
+    "individual": [
+     {
+      "bus": 231,
+      "kind": "gen",
+      "mw": 1177.9,
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100065
+       ],
+       "reason": "overload",
+       "max_loading": 1.2661531040846439,
+       "vmin": 0.6079126539753789,
+       "vmax": 1.0735
+      }
+     },
+     {
+      "bus": 20,
+      "kind": "gen",
+      "mw": 202.0,
+      "capacity_mw": 29.984375,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100092
+       ],
+       "reason": "low voltage",
+       "max_loading": 0.7317011366396896,
+       "vmin": 0.883236666361798,
+       "vmax": 1.0735
+      }
+     },
+     {
+      "bus": 24,
+      "kind": "load",
+      "mw": 199.6,
+      "capacity_mw": 1.559375,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100067
+       ],
+       "reason": "low voltage",
+       "max_loading": 0.7270970750195773,
+       "vmin": 0.8868501420782232,
+       "vmax": 1.0735
+      }
+     },
+     {
+      "bus": 25,
+      "kind": "gen",
+      "mw": 276.1,
+      "capacity_mw": 15.099218750000002,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100065
+       ],
+       "reason": "overload",
+       "max_loading": 1.2106718950484532,
+       "vmin": 0.6021480899375636,
+       "vmax": 1.0734999999999997
+      }
+     },
+     {
+      "bus": 18,
+      "kind": "load",
+      "mw": 470.8,
+      "capacity_mw": 51.49375,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100204
+       ],
+       "reason": "low voltage",
+       "max_loading": 0.7153901431891908,
+       "vmin": 0.8999159946361731,
+       "vmax": 1.0735
+      }
+     },
+     {
+      "bus": 19,
+      "kind": "gen",
+      "mw": 389.2,
+      "capacity_mw": 21.284375,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100293
+       ],
+       "reason": "diverged",
+       "max_loading": 0.0,
+       "vmin": -113699999.99999999,
+       "vmax": 572000000.0
+      }
+     },
+     {
+      "bus": 23,
+      "kind": "gen",
+      "mw": 392.8,
+      "capacity_mw": 27.618750000000002,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100092
+       ],
+       "reason": "low voltage",
+       "max_loading": 0.7310531663026142,
+       "vmin": 0.8833382079199569,
+       "vmax": 1.0735
+      }
+     }
+    ],
+    "joint_mw": 48.56875,
+    "joint_t": 0.015625,
+    "joint_binding": {
+     "contingency": [
+      100092
+     ],
+     "reason": "low voltage",
+     "max_loading": 0.7422516277033187,
+     "vmin": 0.8815627388303802,
+     "vmax": 1.0735
+    },
+    "baseline": {
+     "cases": 323,
+     "diverged": 16,
+     "insecure": 33
+    },
+    "cluster": {
+     "admitted": [],
+     "mw": 0.0,
+     "checks": 128
+    },
+    "largest_first": {
+     "admitted": [],
+     "mw": 0.0
+    },
+    "queue": {
+     "admitted": [],
+     "mw": 0.0
+    },
+    "sum_individual_mw": 147.03984375000002,
+    "fits_alone_mw": 0.0,
+    "recheck": {
+     "cluster": true,
+     "largest_first": true,
+     "queue": true,
+     "joint": true,
+     "cases": 323
+    }
+   },
+   "P1+P7": {
+    "individual": [
+     {
+      "bus": 231,
+      "kind": "gen",
+      "mw": 1177.9,
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100065
+       ],
+       "reason": "overload",
+       "max_loading": 1.2661531040846439,
+       "vmin": 0.6079126539753789,
+       "vmax": 1.0735
+      }
+     },
+     {
+      "bus": 20,
+      "kind": "gen",
+      "mw": 202.0,
+      "capacity_mw": 29.984375,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100092
+       ],
+       "reason": "low voltage",
+       "max_loading": 0.7317011366396896,
+       "vmin": 0.883236666361798,
+       "vmax": 1.0735
+      }
+     },
+     {
+      "bus": 24,
+      "kind": "load",
+      "mw": 199.6,
+      "capacity_mw": 1.559375,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100067
+       ],
+       "reason": "low voltage",
+       "max_loading": 0.7270970750195773,
+       "vmin": 0.8868501420782232,
+       "vmax": 1.0735
+      }
+     },
+     {
+      "bus": 25,
+      "kind": "gen",
+      "mw": 276.1,
+      "capacity_mw": 15.099218750000002,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100065
+       ],
+       "reason": "overload",
+       "max_loading": 1.2106718950484532,
+       "vmin": 0.6021480899375636,
+       "vmax": 1.0734999999999997
+      }
+     },
+     {
+      "bus": 18,
+      "kind": "load",
+      "mw": 470.8,
+      "capacity_mw": 51.49375,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100204
+       ],
+       "reason": "low voltage",
+       "max_loading": 0.7153901431891908,
+       "vmin": 0.8999159946361731,
+       "vmax": 1.0735
+      }
+     },
+     {
+      "bus": 19,
+      "kind": "gen",
+      "mw": 389.2,
+      "capacity_mw": 21.284375,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100293
+       ],
+       "reason": "diverged",
+       "max_loading": 0.0,
+       "vmin": -113699999.99999999,
+       "vmax": 572000000.0
+      }
+     },
+     {
+      "bus": 23,
+      "kind": "gen",
+      "mw": 392.8,
+      "capacity_mw": 27.618750000000002,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100092
+       ],
+       "reason": "low voltage",
+       "max_loading": 0.7310531663026142,
+       "vmin": 0.8833382079199569,
+       "vmax": 1.0735
+      }
+     }
+    ],
+    "joint_mw": 48.56875,
+    "joint_t": 0.015625,
+    "joint_binding": {
+     "contingency": [
+      100092
+     ],
+     "reason": "low voltage",
+     "max_loading": 0.7422516277033187,
+     "vmin": 0.8815627388303802,
+     "vmax": 1.0735
+    },
+    "baseline": {
+     "cases": 324,
+     "diverged": 16,
+     "insecure": 34
+    },
+    "cluster": {
+     "admitted": [],
+     "mw": 0.0,
+     "checks": 128
+    },
+    "largest_first": {
+     "admitted": [],
+     "mw": 0.0
+    },
+    "queue": {
+     "admitted": [],
+     "mw": 0.0
+    },
+    "sum_individual_mw": 147.03984375000002,
+    "fits_alone_mw": 0.0,
+    "recheck": {
+     "cluster": true,
+     "largest_first": true,
+     "queue": true,
+     "joint": true,
+     "cases": 324
+    }
+   },
+   "solves": 8244,
+   "seconds": 438.5859365463257
+  }
+ ],
+ "partial": false,
+ "wall_seconds": 492.3776822090149
+}
