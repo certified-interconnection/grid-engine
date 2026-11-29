@@ -20,6 +20,8 @@ Optional flags (every one off by default, so the earlier runs are unchanged):
   --kmin=5 --kmax=8   cluster size range (default 5 to 8); the exact search takes up to 2^K checks
   --mapcap=MW     cap of the bus map (default 15% of the grid's load)
   --nomap=1       clusters only (skip the bus map)
+  --recheck=1     re-check every cluster answer (best subset, largest first, first come, joint) on the FULL
+                  contingency set in AC with a fresh, unscreened, uncached study; stored as `recheck` per set
 """
 import json, os, sys, time, multiprocessing as mp
 import numpy as np
@@ -45,7 +47,7 @@ NBUS = flag("buses", None, int)
 QUEUE = bool(flag("queue", 0, int))
 SCREEN = bool(flag("screen", 0, int))
 SEASONS_RUN = flag("season", None, lambda v: v.split(","))
-SETS = flag("sets", "P1,P1+P7", lambda v: [x for x in v.split(",") if x])
+SETS = flag("sets", ["P1", "P1+P7"], lambda v: [x for x in v.split(",") if x])
 SEED = flag("seed", 0, int)
 BUDGET = flag("budget", None, float)
 RESUME = bool(flag("resume", 0, int))
@@ -54,6 +56,7 @@ KMIN = flag("kmin", 5, int)
 KMAX = flag("kmax", 8, int)
 MAPCAP = flag("mapcap", None, float)
 NOMAP = bool(flag("nomap", 0, int))
+RECHECK = bool(flag("recheck", 0, int))
 _E = {}
 
 
@@ -105,6 +108,18 @@ def cluster_requests(seed, season, total_load):
     return dict(center=center, requests=reqs), rng
 
 
+def recheck(E, reqs, conts, cl, lf, q, t):
+    """Every final cluster answer through a fresh study (no screen, no cache, own baseline) on the full set."""
+    fresh = CapacityStudy(E, sorted({r["bus"] for r in reqs}))
+    out = {}
+    for key, adm in (("cluster", cl["admitted"]), ("largest_first", lf["admitted"]), ("queue", q["admitted"])):
+        a = np.zeros(len(reqs)); a[adm] = 1
+        out[key] = bool(fresh.secure(reqs, a, conts)[0]) if adm else True
+    out["joint"] = bool(fresh.secure(reqs, t * np.ones(len(reqs)), conts)[0]) if t > 0 else True
+    out["cases"] = 1 + len(conts)
+    return out
+
+
 def cluster_job(a):
     seed, season = a
     t0 = time.time()
@@ -137,6 +152,8 @@ def cluster_job(a):
                          baseline=cs.baseline_stats(conts),
                          cluster=cl, largest_first=lf, queue=q, sum_individual_mw=float(sum(i["capacity_mw"] for i in ind)),
                          fits_alone_mw=float(sum(r["mw"] for r, i in zip(reqs, ind) if i["fits"])))
+        if RECHECK:
+            res[name]["recheck"] = recheck(E, reqs, conts, cl, lf, q, jt["t"])
     res["solves"] = cs.solves
     res["seconds"] = time.time() - t0
     return res
@@ -177,7 +194,8 @@ def main():
         return BUDGET is not None and time.time() - t0 > BUDGET
 
     ctx = mp.get_context("spawn")
-    jobs_m = [] if NOMAP else [(s, b, k, mw_max) for s in seasons for k in ("gen", "load") for b in buses
+    # seasons and kinds interleaved, so a run cut short by --budget still covers every season (same results)
+    jobs_m = [] if NOMAP else [(s, b, k, mw_max) for b in buses for s in seasons for k in ("gen", "load")
                                if (s, b, k) not in seen_m]
     print(f"map jobs {len(jobs_m)}, cluster jobs {len(seasons) * NCL}", flush=True)
     with ctx.Pool(NPROC) as p:
@@ -193,7 +211,7 @@ def main():
                 sys.exit(0)
         out["map"].sort(key=lambda m: (seasons.index(m["season"]), m["bus"], m["kind"]))
         print("map done", round(time.time() - t0), "s", flush=True)
-        jobs_c = [(i, s) for s in seasons for i in range(NCL) if (s, i) not in seen_c]
+        jobs_c = [(i, s) for i in range(NCL) for s in seasons if (s, i) not in seen_c]
         for i, r in enumerate(p.imap_unordered(cluster_job, jobs_c, chunksize=1), 1):
             out["clusters"].append(r)
             print("cluster", r["season"], r["seed"], r["P1"]["cluster"]["mw"], round(r["solves"]), "solves",

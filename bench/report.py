@@ -1,5 +1,5 @@
 """Builds docs/REPORT.md, the Steps 1 to 4 report, from the committed result files only. No number is typed by hand.
-Intervals: Wilson 95% for shares; bootstrap over clusters (2,000 resamples, seed 0) for totals, ratios and gains.
+Intervals: Wilson 95% for shares; bootstrap over clusters (2,000 resamples, seed 0 for each interval) for totals, ratios and gains.
 Usage: python bench/report.py"""
 import json, os
 from pathlib import Path
@@ -29,6 +29,7 @@ def pct(k, n):
 
 
 def boot(f, *arrs, B=2000):
+    rng = np.random.default_rng(0)      # fresh per interval, so the same data gives the same interval in every table
     n = len(arrs[0]); vals = []
     for _ in range(B):
         i = rng.integers(0, n, n); vals.append(f(*[a[i] for a in arrs]))
@@ -202,9 +203,208 @@ if (R / "costs_case118.json").exists():
     W("Cost and time ranges for each class, with sources, are in `data/costs/sources.csv` and `RESULTS_COSTS.md`.")
     W("")
 
+# ------------------------------------------------------------------ generalization
+GRIDS = [("case118", "IEEE 118"), ("case300", "IEEE 300"), ("case_ACTIVSg2000", "Texas 2,000")]
+
+
+def opt(f):
+    return J(f) if (R / f).exists() else None
+
+
+def gen_files(c):
+    """Step 2 map file, Step 2 cluster runs (K label, capacity file, baselines file) and Step 3 file of one grid."""
+    cap = opt(f"capacity_{c}.json")
+    mp_ = opt(f"capacity_{c}_map.json") or cap
+    runs = []
+    if cap and cap.get("clusters"):
+        k = cap.get("k_range", [5, 8])
+        runs.append((f"{k[0]} to {k[1]}", cap, opt(f"baselines_{c}.json")))
+    k10 = opt(f"capacity_{c}_k10.json")
+    if k10 and k10.get("clusters"):
+        runs.append((f"{k10['k_range'][0]} to {k10['k_range'][1]}", k10, opt(f"baselines_{c}_k10.json")))
+    return mp_, runs, opt(f"options_{c}.json")
+
+
+def map_loss(C, kind, s):
+    m = [x for x in C["map"] if x["kind"] == kind and x["season"] == s]
+    if not m:
+        return None
+    n0 = np.array([x["N0"]["mw"] for x in m]); p1 = np.array([x["P1"]["mw"] for x in m])
+    ok = n0 > 1e-6
+    if not ok.any():
+        return None
+    loss = 1 - p1[ok] / n0[ok]; lo, hi = boot(np.median, loss)
+    return dict(n=len(m), n0=float(np.median(n0)), p1=float(np.median(p1)), loss=float(np.median(loss)), lo=lo, hi=hi)
+
+
+def cluster_stats(C, B, cond, season=None):
+    cl = [x for x in C["clusters"] if cond in x and (season is None or x["season"] == season)]
+    if not cl:
+        return None
+    r = [x[cond] for x in cl]
+    best = np.array([x["cluster"]["mw"] for x in r]); first = np.array([x["queue"]["mw"] for x in r])
+    lf = np.array([x["largest_first"]["mw"] for x in r]); req = np.array([x.get("requested_mw", sum(q["mw"] for q in x["requests"])) for x in cl])
+    out = dict(n=len(r), req=req.sum(), first=first.sum(), lf=lf.sum(), best=best.sum(),
+               beats=int((best > first + 1e-6).sum()), rechecked=sum("recheck" in x for x in r),
+               recheck_fail=sum(not all(v for k, v in x["recheck"].items() if k != "cases") for x in r if "recheck" in x))
+    if first.sum() > 0:
+        g = best.sum() / first.sum() - 1; lo, hi = boot(lambda a, b: a.sum() / b.sum() - 1, best, first)
+        out.update(gain=g, glo=lo, ghi=hi)
+    if B:
+        keys = {(x["season"], x["seed"]) for x in cl}
+        b = [x[cond] for x in B["clusters"] if (x["season"], x["seed"]) in keys and cond in x]
+        out.update(dc_n=len(b), dc_bad=sum(not x["dc_pick_ac_secure"] for x in b))
+    return out
+
+
+def gain_txt(v):
+    if v is None:
+        return "-"
+    if "gain" not in v:
+        return f"first come admits 0 MW, best {v['best']:,.0f} MW (n={v['n']})"
+    return f"{100 * v['gain']:+.1f}% [{100 * v['glo']:.1f}, {100 * v['ghi']:.1f}] (n={v['n']})"
+
+
+W("## Generalization: IEEE 118, IEEE 300 and the 2,000-bus Texas grid")
+W("")
+W("The same Step 2 and Step 3 experiments on three grids. IEEE 118 and IEEE 300: every bus, clusters of nearby requests "
+  "with lognormal sizes (`bench/capacity_study.py`, default path). Texas 2,000 (synthetic, published ratings): 150 "
+  "sampled buses for the map, clusters with real PJM active-queue sizes, co-located (`--queue=1`, "
+  "`bench/queue_requests.py`). Large runs use the screened mode (most-at-risk outages first); a request set is only "
+  "declared secure after every outage of the set has been solved in AC, and with `--recheck=1` every final cluster "
+  "answer is solved again on the full set by a fresh, unscreened study. Outages that do not converge before any request "
+  "is added are not charged to the requests (see `CapacityStudy._ok`); their counts are in each cluster's `baseline` "
+  "field. A dash means the run did not produce that number.")
+W("")
+G = {c: gen_files(c) for c, _ in GRIDS}
+W("### G1. Bus capacity lost to single outages (median over buses, N-0 vs P1)")
+rows = []
+for kind in ("gen", "load"):
+    for s in SEAS:
+        row = [kind, SEAS[s]]
+        for c, _ in GRIDS:
+            mp_ = G[c][0]; v = map_loss(mp_, kind, s) if mp_ and mp_.get("map") else None
+            row.append("-" if v is None else f"{v['n0']:.0f} / {v['p1']:.0f} MW, {100 * v['loss']:.0f}% "
+                       f"[{100 * v['lo']:.0f}, {100 * v['hi']:.0f}] (n={v['n']})")
+        rows.append(row)
+table(["new", "season"] + [f"{n}: median N-0 / P1, share lost" for _, n in GRIDS], rows)
+caps = [f"{n} {G[c][0]['map_cap_mw']:,.0f} MW" for c, n in GRIDS if G[c][0] and G[c][0].get("map")]
+if caps:
+    W("Map cap (15% of the grid's load): " + ", ".join(caps) + ".")
+    W("")
+
+W("### G2. Cluster totals (all seasons): first come, largest first, exact best subset, DC pick")
+rows = []
+for cond in ("P1", "P1+P7"):
+    for c, n in GRIDS:
+        for lab, C, B in G[c][1]:
+            v = cluster_stats(C, B, cond)
+            if v is None:
+                continue
+            rows.append([cond, n, lab, v["n"], f"{v['req']:,.0f}", f"{v['first']:,.0f}", f"{v['lf']:,.0f}",
+                         f"{v['best']:,.0f}", gain_txt(v).rsplit(" (n=", 1)[0], pct(v["beats"], v["n"]),
+                         pct(v["dc_bad"], v["dc_n"]) if v.get("dc_n") else "-",
+                         f"{v['rechecked']} / {v['recheck_fail']}" if v["rechecked"] else "-"])
+table(["contingencies", "grid", "K", "clusters", "requested MW", "first come MW", "largest first MW", "best subset MW",
+       "best vs first come", "clusters where best beats first come", "DC pick that is AC-insecure",
+       "clusters re-checked in full AC / failed"], rows)
+
+W("### G3. Best subset vs first come, by season (K 5 to 8)")
+rows = []
+for cond in ("P1", "P1+P7"):
+    for s in SEAS:
+        row = [cond, SEAS[s]]
+        for c, _ in GRIDS:
+            runs = G[c][1]
+            row.append(gain_txt(cluster_stats(runs[0][1], runs[0][2], cond, s) if runs else None))
+        rows.append(row)
+table(["contingencies", "season"] + [n for _, n in GRIDS], rows)
+
+W("### G4. Step 3 options (P1): extra MW over the plain best subset")
+label = dict(flex_load_50="flexible load 50%", flex_load_0="flexible load 0%", storage_25="battery 25%",
+             storage_50="battery 50%", ras_gen_0="generation trip (RAS)", switch="one line opened", partial="partial size")
+rows = []; head_o = []
+for key in label:
+    row = [label[key]]
+    for c, n in GRIDS:
+        O = G[c][2]
+        if not O or not O.get("clusters"):
+            row.append("-"); continue
+        plain = np.array([x["plain"]["mw"] for x in O["clusters"]])
+        mw = np.array([x["options"][key]["mw"] for x in O["clusters"]])
+        lo, hi = boot(lambda a, b: a.sum() - b.sum(), mw, plain)
+        k = int((mw > plain + 1e-6).sum())
+        row.append(f"{mw.sum() - plain.sum():+,.0f} [{lo:,.0f}, {hi:,.0f}], {pct(k, len(plain))}")
+    rows.append(row)
+for c, n in GRIDS:
+    O = G[c][2]
+    if O and O.get("clusters"):
+        S = O["summary"]
+        head_o.append(f"{n}: {S['n_clusters']} clusters{' (partial run)' if O.get('partial') else ''}, plain "
+                      f"{S['plain_mw']:,.0f} of {S['requested_mw']:,.0f} MW, all re-checks passed: {S['all_rechecks_pass']}")
+W("; ".join(head_o) + "." if head_o else "No Step 3 file.")
+W("")
+table(["option"] + [f"{n}: gain MW, clusters with gain" for _, n in GRIDS], rows)
+
+W("### G5. Does each headline hold on every grid?")
+W("A headline holds on a grid when the 95% interval excludes the null (zero loss, zero gain, zero insecure share) in "
+  "every season, set or cluster size where it was measured.")
+W("")
+
+
+def verdict(vals):
+    if not vals:
+        return "not run"
+    return "holds" if all(vals) else f"does not hold in {sum(not v for v in vals)} of {len(vals)}"
+
+
+rows = []
+row = ["H3: single outages cut bus capacity (median loss > 0, per kind and season)"]
+for c, _ in GRIDS:
+    mp_ = G[c][0]; vals = []
+    for kind in ("gen", "load"):
+        for s in SEAS:
+            v = map_loss(mp_, kind, s) if mp_ and mp_.get("map") else None
+            if v is not None:
+                vals.append(v["lo"] > 0)
+    row.append(verdict(vals))
+rows.append(row)
+row = ["H4: exact best subset admits more MW than first come (per set and K)"]
+for c, _ in GRIDS:
+    vals = []
+    for lab, C, B in G[c][1]:
+        for cond in ("P1", "P1+P7"):
+            v = cluster_stats(C, B, cond)
+            if v is not None:
+                vals.append(v["glo"] > 0 if "gain" in v else v["best"] > 0)
+    row.append(verdict(vals))
+rows.append(row)
+row = ["H5: the DC pick is sometimes AC-insecure (share > 0, per set and K)"]
+for c, _ in GRIDS:
+    vals = []
+    for lab, C, B in G[c][1]:
+        for cond in ("P1", "P1+P7"):
+            v = cluster_stats(C, B, cond)
+            if v is not None and v.get("dc_n"):
+                vals.append(v["dc_bad"] > 0)
+    row.append(verdict(vals))
+rows.append(row)
+row = ["Step 3: at least one option adds MW (interval above 0)"]
+for c, _ in GRIDS:
+    O = G[c][2]
+    if not O or not O.get("clusters"):
+        row.append("not run"); continue
+    plain = np.array([x["plain"]["mw"] for x in O["clusters"]]); best_lo = -np.inf
+    for key in O["options"]:
+        mw = np.array([x["options"][key]["mw"] for x in O["clusters"]])
+        best_lo = max(best_lo, boot(lambda a, b: a.sum() - b.sum(), mw, plain)[0])
+    row.append("holds" if best_lo > 0 else "does not hold")
+rows.append(row)
+table(["headline"] + [n for _, n in GRIDS], rows)
+
 W("## Limits")
-W("Synthetic and test grids only; our contingency definitions; all-or-nothing admission unless stated; one grid for "
-  "Steps 2 to 4; costs are illustrative on a test grid. See `docs/FORMULATION.md`.")
+W("Synthetic and test grids only; our contingency definitions; all-or-nothing admission unless stated; Steps 2 and 3 on "
+  "three grids (Generalization section), Step 4 on IEEE 118 only; costs are illustrative on a test grid. See `docs/FORMULATION.md`.")
 os.makedirs(R.parent / "docs", exist_ok=True)
 (R.parent / "docs" / "REPORT.md").write_text("\n".join(md), encoding="utf-8")
 print("wrote docs/REPORT.md", len(md), "lines")
