@@ -95,7 +95,7 @@ Largest new generation or load each bus can take (cap 640 MW), with no outages (
 | new | season | median N-0 MW | median P1 MW | median share lost to outages |
 |---|---|---|---|---|
 | gen | summer peak | 180 | 80 | 55% [50, 60] |
-| gen | winter peak | 190 | 90 | 49% [45, 51] |
+| gen | winter peak | 190 | 90 | 49% [45, 52] |
 | gen | light load | 180 | 120 | 38% [36, 41] |
 | load | summer peak | 120 | 40 | 71% [69, 75] |
 | load | winter peak | 130 | 50 | 67% [64, 70] |
@@ -106,8 +106,8 @@ Largest new generation or load each bus can take (cap 640 MW), with no outages (
 
 | contingencies | first come MW | largest first MW | best subset MW | best vs first come | clusters where best beats first come | clusters where 'fits alone' overpromises |
 |---|---|---|---|---|---|---|
-| P1 | 15,894 | 16,084 | 18,271 | +15.0% [9.2, 23.1] | 40.0% [30.5, 50.3] | 32.2% [23.5, 42.4] |
-| P1+P7 | 11,654 | 12,034 | 14,798 | +27.0% [18.7, 38.0] | 51.1% [41.0, 61.2] | 24.4% [16.7, 34.2] |
+| P1 | 15,894 | 16,084 | 18,271 | +15.0% [8.8, 22.6] | 40.0% [30.5, 50.3] | 32.2% [23.5, 42.4] |
+| P1+P7 | 11,654 | 12,034 | 14,798 | +27.0% [18.7, 37.0] | 51.1% [41.0, 61.2] | 24.4% [16.7, 34.2] |
 
 ### 2a. Every bus, IEEE 118, reactive limits on (H3)
 Largest new generation or load each bus can take (cap 640 MW), with no outages (N-0) and under every single outage (P1).
@@ -116,9 +116,9 @@ Largest new generation or load each bus can take (cap 640 MW), with no outages (
 |---|---|---|---|---|
 | gen | summer peak | 180 | 50 | 63% [60, 67] |
 | gen | winter peak | 190 | 90 | 50% [46, 52] |
-| gen | light load | 190 | 120 | 38% [36, 41] |
+| gen | light load | 190 | 120 | 38% [36, 40] |
 | load | summer peak | 120 | 20 | 80% [73, 82] |
-| load | winter peak | 130 | 50 | 67% [65, 70] |
+| load | winter peak | 130 | 50 | 67% [64, 70] |
 | load | light load | 170 | 70 | 54% [50, 58] |
 
 ### 2b. Clusters, IEEE 118, reactive limits on (H4)
@@ -126,8 +126,8 @@ Largest new generation or load each bus can take (cap 640 MW), with no outages (
 
 | contingencies | first come MW | largest first MW | best subset MW | best vs first come | clusters where best beats first come | clusters where 'fits alone' overpromises |
 |---|---|---|---|---|---|---|
-| P1 | 15,090 | 15,526 | 17,448 | +15.6% [10.2, 22.2] | 38.9% [29.5, 49.2] | 31.1% [22.5, 41.3] |
-| P1+P7 | 11,212 | 11,932 | 14,791 | +31.9% [22.1, 44.5] | 52.2% [42.0, 62.2] | 24.4% [16.7, 34.2] |
+| P1 | 15,090 | 15,526 | 17,448 | +15.6% [10.1, 22.6] | 38.9% [29.5, 49.2] | 31.1% [22.5, 41.3] |
+| P1+P7 | 11,212 | 11,932 | 14,791 | +31.9% [22.2, 44.5] | 52.2% [42.0, 62.2] | 24.4% [16.7, 34.2] |
 
 ### 2c. The linear (DC) decisions, IEEE 118 (H5)
 | contingencies | DC cluster pick that is AC-insecure | DC overstates a request's capacity (>1 MW) | DC understates it (>1 MW) |
@@ -142,13 +142,13 @@ Plain best subset: 18,271 MW of 42,599 MW requested.
 
 | option | total MW | gain MW | clusters where it adds MW |
 |---|---|---|---|
-| flexible load, keeps 50% after an outage | 21,022 | +2,751 [1,895, 3,666] | 36.7% [27.4, 47.0] |
-| flexible load, drops to 0 after an outage | 21,024 | +2,753 [1,994, 3,668] | 37.8% [28.5, 48.1] |
-| battery at each load, 25% of the load | 19,096 | +825 [421, 1,298] | 17.8% [11.2, 26.9] |
-| battery at each load, 50% (same rule as flexible 50%) | 21,022 | +2,751 [1,941, 3,603] | 36.7% [27.4, 47.0] |
-| generation tripped after an outage (remedial action scheme) | 26,655 | +8,384 [6,692, 10,145] | 63.3% [53.0, 72.6] |
-| one line opened permanently | 18,634 | +363 [93, 717] | 7.8% [3.8, 15.2] |
-| connect the left-out requests at partial size | 23,233 | +4,962 [3,945, 5,944] | 88.9% [80.7, 93.9] |
+| flexible load, keeps 50% after an outage | 21,022 | +2,751 [1,928, 3,689] | 36.7% [27.4, 47.0] |
+| flexible load, drops to 0 after an outage | 21,024 | +2,753 [1,929, 3,567] | 37.8% [28.5, 48.1] |
+| battery at each load, 25% of the load | 19,096 | +825 [432, 1,281] | 17.8% [11.2, 26.9] |
+| battery at each load, 50% (same rule as flexible 50%) | 21,022 | +2,751 [1,928, 3,689] | 36.7% [27.4, 47.0] |
+| generation tripped after an outage (remedial action scheme) | 26,655 | +8,384 [6,628, 10,116] | 63.3% [53.0, 72.6] |
+| one line opened permanently | 18,634 | +363 [96, 713] | 7.8% [3.8, 15.2] |
+| connect the left-out requests at partial size | 23,233 | +4,962 [3,950, 6,044] | 88.9% [80.7, 93.9] |
 
 ## Step 4. Time and cost
 ### 4a. How long PJM requests take (PJM's public queue)
@@ -178,5 +178,60 @@ IEEE 118 test grid with synthetic ratings, no line lengths and made-up requests;
 
 Cost and time ranges for each class, with sources, are in `data/costs/sources.csv` and `RESULTS_COSTS.md`.
 
+## Generalization: IEEE 118, IEEE 300 and the 2,000-bus Texas grid
+
+The same Step 2 and Step 3 experiments on three grids. IEEE 118 and IEEE 300: every bus, clusters of nearby requests with lognormal sizes (`bench/capacity_study.py`, default path). Texas 2,000 (synthetic, published ratings): 150 sampled buses for the map, clusters with real PJM active-queue sizes, co-located (`--queue=1`, `bench/queue_requests.py`). Large runs use the screened mode (most-at-risk outages first); a request set is only declared secure after every outage of the set has been solved in AC, and with `--recheck=1` every final cluster answer is solved again on the full set by a fresh, unscreened study. Outages that do not converge before any request is added are not charged to the requests (see `CapacityStudy._ok`); their counts are in each cluster's `baseline` field. A dash means the run did not produce that number.
+
+### G1. Bus capacity lost to single outages (median over buses, N-0 vs P1)
+| new | season | IEEE 118: median N-0 / P1, share lost | IEEE 300: median N-0 / P1, share lost | Texas 2,000: median N-0 / P1, share lost |
+|---|---|---|---|---|
+| gen | summer peak | 180 / 80 MW, 55% [50, 60] (n=118) | - | - |
+| gen | winter peak | 190 / 90 MW, 49% [45, 52] (n=118) | - | - |
+| gen | light load | 180 / 120 MW, 38% [36, 41] (n=118) | - | - |
+| load | summer peak | 120 / 40 MW, 71% [69, 75] (n=118) | - | - |
+| load | winter peak | 130 / 50 MW, 67% [64, 70] (n=118) | - | - |
+| load | light load | 170 / 70 MW, 54% [50, 58] (n=118) | - | - |
+
+Map cap (15% of the grid's load): IEEE 118 640 MW.
+
+### G2. Cluster totals (all seasons): first come, largest first, exact best subset, DC pick
+| contingencies | grid | K | clusters | requested MW | first come MW | largest first MW | best subset MW | best vs first come | clusters where best beats first come | DC pick that is AC-insecure | clusters re-checked in full AC / failed |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | IEEE 118 | 5 to 8 | 90 | 42,599 | 15,894 | 16,084 | 18,271 | +15.0% [8.8, 22.6] | 40.0% [30.5, 50.3] | 15.6% [9.5, 24.4] | - |
+| P1+P7 | IEEE 118 | 5 to 8 | 90 | 42,599 | 11,654 | 12,034 | 14,798 | +27.0% [18.7, 37.0] | 51.1% [41.0, 61.2] | 10.0% [5.4, 17.9] | - |
+
+### G3. Best subset vs first come, by season (K 5 to 8)
+| contingencies | season | IEEE 118 | IEEE 300 | Texas 2,000 |
+|---|---|---|---|---|
+| P1 | summer peak | +27.9% [10.5, 55.3] (n=30) | - | - |
+| P1 | winter peak | +16.0% [8.1, 24.8] (n=30) | - | - |
+| P1 | light load | +5.9% [1.7, 12.1] (n=30) | - | - |
+| P1+P7 | summer peak | +37.4% [18.0, 67.1] (n=30) | - | - |
+| P1+P7 | winter peak | +40.2% [21.3, 70.1] (n=30) | - | - |
+| P1+P7 | light load | +14.7% [7.8, 22.8] (n=30) | - | - |
+
+### G4. Step 3 options (P1): extra MW over the plain best subset
+IEEE 118: 90 clusters, plain 18,271 of 42,599 MW, all re-checks passed: True.
+
+| option | IEEE 118: gain MW, clusters with gain | IEEE 300: gain MW, clusters with gain | Texas 2,000: gain MW, clusters with gain |
+|---|---|---|---|
+| flexible load 50% | +2,751 [1,928, 3,689], 36.7% [27.4, 47.0] | - | - |
+| flexible load 0% | +2,753 [1,929, 3,567], 37.8% [28.5, 48.1] | - | - |
+| battery 25% | +825 [432, 1,281], 17.8% [11.2, 26.9] | - | - |
+| battery 50% | +2,751 [1,928, 3,689], 36.7% [27.4, 47.0] | - | - |
+| generation trip (RAS) | +8,384 [6,628, 10,116], 63.3% [53.0, 72.6] | - | - |
+| one line opened | +363 [96, 713], 7.8% [3.8, 15.2] | - | - |
+| partial size | +4,962 [3,950, 6,044], 88.9% [80.7, 93.9] | - | - |
+
+### G5. Does each headline hold on every grid?
+A headline holds on a grid when the 95% interval excludes the null (zero loss, zero gain, zero insecure share) in every season, set or cluster size where it was measured.
+
+| headline | IEEE 118 | IEEE 300 | Texas 2,000 |
+|---|---|---|---|
+| H3: single outages cut bus capacity (median loss > 0, per kind and season) | holds | not run | not run |
+| H4: exact best subset admits more MW than first come (per set and K) | holds | not run | not run |
+| H5: the DC pick is sometimes AC-insecure (share > 0, per set and K) | holds | not run | not run |
+| Step 3: at least one option adds MW (interval above 0) | holds | not run | not run |
+
 ## Limits
-Synthetic and test grids only; our contingency definitions; all-or-nothing admission unless stated; one grid for Steps 2 to 4; costs are illustrative on a test grid. See `docs/FORMULATION.md`.
+Synthetic and test grids only; our contingency definitions; all-or-nothing admission unless stated; Steps 2 and 3 on three grids (Generalization section), Step 4 on IEEE 118 only; costs are illustrative on a test grid. See `docs/FORMULATION.md`.
