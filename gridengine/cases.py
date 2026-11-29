@@ -7,7 +7,8 @@ import os
 import numpy as np
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
-CASES = ["case30", "case118", "case_ACTIVSg200", "case300", "case_ACTIVSg500", "case_ACTIVSg2000"]
+CASES = ["case30", "case118", "case_ACTIVSg200", "case300", "case_ACTIVSg500", "case_ACTIVSg2000", "case_ACTIVSg10k",
+         "case_ACTIVSg25k"]
 
 
 def load_case(name: str):
