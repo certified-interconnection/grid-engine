@@ -18,3 +18,4 @@ os.makedirs("/kaggle/working/results", exist_ok=True)
 for f in sorted(os.listdir(code + "/results")):
     if f.startswith("breaker_"):
         shutil.copy(os.path.join(code + "/results", f), "/kaggle/working/results/" + f)
+shutil.rmtree(code, ignore_errors=True)   # keep the kernel output small: only the results
