@@ -1,0 +1,272 @@
+{
+ "case": "case300",
+ "ratings": "synthetic: worst N-1 flow / 0.7 for 411 unrated branches",
+ "q_limits": false,
+ "p4_sample_n": 500,
+ "p4_seed": 0,
+ "set_sizes": {
+  "P1": 322,
+  "P2": 231,
+  "P4": 500,
+  "P7": 1
+ },
+ "p2_skipped": {
+  "buses": 300,
+  "articulation_points": 68,
+  "slack": 1,
+  "kept": 231
+ },
+ "p4_candidates": 1080,
+ "seasons": {
+  "summer_peak": {
+   "P1": {
+    "n": 322,
+    "ac_converged": 306,
+    "ac_secure": 289,
+    "ac_insecure": 33,
+    "ac_insecure_by_reason": {
+     "thermal": 0,
+     "voltage_only": 17,
+     "diverged": 16
+    },
+    "dc_secure": 309,
+    "dc_secure_ac_insecure": 23,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 0,
+     "voltage_only": 17,
+     "diverged": 6
+    },
+    "dc_insecure_ac_secure": 3,
+    "seconds": 3.8216860000102315
+   },
+   "P2": {
+    "n": 231,
+    "ac_converged": 216,
+    "ac_secure": 174,
+    "ac_insecure": 57,
+    "ac_insecure_by_reason": {
+     "thermal": 28,
+     "voltage_only": 14,
+     "diverged": 15
+    },
+    "dc_secure": 203,
+    "dc_secure_ac_insecure": 34,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 17,
+     "voltage_only": 13,
+     "diverged": 4
+    },
+    "dc_insecure_ac_secure": 5,
+    "seconds": 2.1695801000169013,
+    "load_lost_mw_median": 17.0
+   },
+   "P4": {
+    "n": 500,
+    "ac_converged": 456,
+    "ac_secure": 371,
+    "ac_insecure": 129,
+    "ac_insecure_by_reason": {
+     "thermal": 42,
+     "voltage_only": 43,
+     "diverged": 44
+    },
+    "dc_secure": 438,
+    "dc_secure_ac_insecure": 77,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 15,
+     "voltage_only": 40,
+     "diverged": 22
+    },
+    "dc_insecure_ac_secure": 10,
+    "seconds": 5.770194300013827
+   },
+   "P7": {
+    "n": 1,
+    "ac_converged": 1,
+    "ac_secure": 0,
+    "ac_insecure": 1,
+    "ac_insecure_by_reason": {
+     "thermal": 0,
+     "voltage_only": 1,
+     "diverged": 0
+    },
+    "dc_secure": 1,
+    "dc_secure_ac_insecure": 1,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 0,
+     "voltage_only": 1,
+     "diverged": 0
+    },
+    "dc_insecure_ac_secure": 0,
+    "seconds": 0.01235209999140352
+   }
+  },
+  "winter_peak": {
+   "P1": {
+    "n": 322,
+    "ac_converged": 312,
+    "ac_secure": 296,
+    "ac_insecure": 26,
+    "ac_insecure_by_reason": {
+     "thermal": 4,
+     "voltage_only": 12,
+     "diverged": 10
+    },
+    "dc_secure": 311,
+    "dc_secure_ac_insecure": 16,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 3,
+     "voltage_only": 12,
+     "diverged": 1
+    },
+    "dc_insecure_ac_secure": 1,
+    "seconds": 3.2106137000082526
+   },
+   "P2": {
+    "n": 231,
+    "ac_converged": 219,
+    "ac_secure": 194,
+    "ac_insecure": 37,
+    "ac_insecure_by_reason": {
+     "thermal": 14,
+     "voltage_only": 11,
+     "diverged": 12
+    },
+    "dc_secure": 207,
+    "dc_secure_ac_insecure": 18,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 6,
+     "voltage_only": 11,
+     "diverged": 1
+    },
+    "dc_insecure_ac_secure": 5,
+    "seconds": 2.051326099986909,
+    "load_lost_mw_median": 15.3
+   },
+   "P4": {
+    "n": 500,
+    "ac_converged": 471,
+    "ac_secure": 406,
+    "ac_insecure": 94,
+    "ac_insecure_by_reason": {
+     "thermal": 31,
+     "voltage_only": 34,
+     "diverged": 29
+    },
+    "dc_secure": 458,
+    "dc_secure_ac_insecure": 58,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 17,
+     "voltage_only": 34,
+     "diverged": 7
+    },
+    "dc_insecure_ac_secure": 6,
+    "seconds": 4.491629899974214
+   },
+   "P7": {
+    "n": 1,
+    "ac_converged": 1,
+    "ac_secure": 0,
+    "ac_insecure": 1,
+    "ac_insecure_by_reason": {
+     "thermal": 0,
+     "voltage_only": 1,
+     "diverged": 0
+    },
+    "dc_secure": 1,
+    "dc_secure_ac_insecure": 1,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 0,
+     "voltage_only": 1,
+     "diverged": 0
+    },
+    "dc_insecure_ac_secure": 0,
+    "seconds": 0.012929599994095042
+   }
+  },
+  "light_load": {
+   "P1": {
+    "n": 322,
+    "ac_converged": 322,
+    "ac_secure": 308,
+    "ac_insecure": 14,
+    "ac_insecure_by_reason": {
+     "thermal": 8,
+     "voltage_only": 6,
+     "diverged": 0
+    },
+    "dc_secure": 315,
+    "dc_secure_ac_insecure": 7,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 1,
+     "voltage_only": 6,
+     "diverged": 0
+    },
+    "dc_insecure_ac_secure": 0,
+    "seconds": 2.276764300011564
+   },
+   "P2": {
+    "n": 231,
+    "ac_converged": 230,
+    "ac_secure": 218,
+    "ac_insecure": 13,
+    "ac_insecure_by_reason": {
+     "thermal": 9,
+     "voltage_only": 3,
+     "diverged": 1
+    },
+    "dc_secure": 225,
+    "dc_secure_ac_insecure": 7,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 4,
+     "voltage_only": 3,
+     "diverged": 0
+    },
+    "dc_insecure_ac_secure": 0,
+    "seconds": 1.519731900014449,
+    "load_lost_mw_median": 9.350000000000001
+   },
+   "P4": {
+    "n": 500,
+    "ac_converged": 494,
+    "ac_secure": 453,
+    "ac_insecure": 47,
+    "ac_insecure_by_reason": {
+     "thermal": 14,
+     "voltage_only": 27,
+     "diverged": 6
+    },
+    "dc_secure": 483,
+    "dc_secure_ac_insecure": 30,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 1,
+     "voltage_only": 27,
+     "diverged": 2
+    },
+    "dc_insecure_ac_secure": 0,
+    "seconds": 3.5840348999772687
+   },
+   "P7": {
+    "n": 1,
+    "ac_converged": 1,
+    "ac_secure": 1,
+    "ac_insecure": 0,
+    "ac_insecure_by_reason": {
+     "thermal": 0,
+     "voltage_only": 0,
+     "diverged": 0
+    },
+    "dc_secure": 1,
+    "dc_secure_ac_insecure": 0,
+    "dc_secure_ac_insecure_by_reason": {
+     "thermal": 0,
+     "voltage_only": 0,
+     "diverged": 0
+    },
+    "dc_insecure_ac_secure": 0,
+    "seconds": 0.011737099994206801
+   }
+  }
+ },
+ "wall_seconds": 46.87315273284912
+}
