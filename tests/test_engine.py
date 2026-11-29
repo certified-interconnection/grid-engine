@@ -98,3 +98,46 @@ def test_q_limits_match_matpower_outer_loop(name):
     v, ok = solve_qlim(c)
     assert ok and not failed[0]
     assert np.abs(v - out["node"]["u_pu"][0]).max() < 1e-8
+
+
+def test_phase_shift_matches_matpower():
+    # the only cases in the repository with BR_SHIFT are in ACTIVSg10k, so the convention is checked on a two-bus case
+    from pypower.api import ppoption, runpf
+    from gridengine.engine import Engine as E
+
+    def two_bus(shift):
+        bus = np.array([[0, 3, 0, 0, 0, 0, 1, 1.0, 0, 100, 1, 1.1, 0.9],
+                        [1, 1, 50, 10, 0, 0, 1, 1.0, 0, 100, 1, 1.1, 0.9]], float)
+        gen = np.array([[0, 50, 0, 300, -300, 1.0, 100, 1, -100, 300, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], float)
+        br = np.array([[0, 1, 0.005, 0.1, 0.0, 200, 200, 200, 0.0, shift, 1, -360, 360, 0, 0, 0, 0]], float)
+        return dict(name="two", baseMVA=100.0, bus=bus, gen=gen, branch=br, bus_numbers=[0, 1])
+
+    for shift in (0.0, 10.0, -10.0):
+        c = two_bus(shift)
+        ppc = dict(version="2", baseMVA=c["baseMVA"], bus=c["bus"].copy(), gen=c["gen"].copy(), branch=c["branch"].copy())
+        ppc["bus"][:, 0] += 1; ppc["gen"][:, 0] += 1; ppc["branch"][:, 0] += 1; ppc["branch"][:, 1] += 1
+        r, ok = runpf(ppc, ppoption(VERBOSE=0, OUT_ALL=0, PF_TOL=1e-12, ENFORCE_Q_LIMS=0, PF_MAX_IT=50))
+        assert ok
+        out, failed = E(c).run(tol=1e-12)
+        assert not failed[0]
+        assert abs(np.rad2deg(out["node"]["u_angle"][0][1]) - r["bus"][1, 8]) < 1e-4
+        assert abs(out["generic_branch"]["p_from"][0][0] / 1e6 - r["branch"][0, 13]) < 1e-3
+
+
+def test_reparameterize_shifts_is_exact():
+    # moving the angle reference of each branch must leave every flow and loading where it was
+    from gridengine.cases import reparameterize_shifts
+    c = load_case("case118")
+    c["branch"][3, 9] = 5.0
+    c["branch"][10, 9] = -3.0
+    rap, a0 = reparameterize_shifts(c)
+    a = Engine(c)
+    b = Engine(rap)
+    oa, fa = a.run(tol=1e-10)
+    ob, fb = b.run(tol=1e-10)
+    assert not fa[0] and not fb[0]
+    for comp, key in (("generic_branch", "p_from"), ("generic_branch", "q_from")):
+        assert np.abs(oa[comp][key][0] - ob[comp][key][0]).max() < 1e-3 * 1e6
+    assert np.abs(oa["node"]["u_pu"][0] - ob["node"]["u_pu"][0]).max() < 1e-8
+    ang = np.rad2deg(ob["node"]["u_angle"][0]) + a0
+    assert np.abs(ang - np.rad2deg(oa["node"]["u_angle"][0])).max() < 1e-6

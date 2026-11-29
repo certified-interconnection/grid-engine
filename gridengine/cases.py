@@ -8,30 +8,52 @@ import os
 import numpy as np
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
-SHIFT_X_MAX = 0.03   # pu: phase-shifting branches below this reactance are stiff enough to stop PGM's Newton
 CASES = ["case30", "case118", "case_ACTIVSg200", "case300", "case_ACTIVSg500", "case_ACTIVSg2000", "case_ACTIVSg10k",
          "case_ACTIVSg25k"]
 
 
-def stiff_phase_shifters(case, x_max=SHIFT_X_MAX):
-    """In-service branch rows that carry a phase shift across a reactance below x_max pu."""
-    br = case["branch"]
-    return np.nonzero((br[:, 10] > 0) & (br[:, 9] != 0) & (np.abs(br[:, 3]) < x_max))[0]
+def reference_angles(case):
+    """DC load-flow angle field of the case, in degrees with the slack at 0 (one sparse solve, no iteration)."""
+    import scipy.sparse as sp
+    import scipy.sparse.linalg as spla
+    from . import dc
+    d = dc._parts(case)
+    f, t, b, s, nb, ref = d["f"], d["t"], d["b"], d["shift"], d["nb"], d["ref"]
+    B = sp.coo_matrix((np.r_[b, b, -b, -b], (np.r_[f, t, f, t], np.r_[f, t, t, f])), shape=(nb, nb)).tocsc()
+    sh = np.zeros(nb)
+    np.add.at(sh, f, -b * s)
+    np.add.at(sh, t, b * s)
+    rhs = d["p"] - sh
+    idx = np.r_[0:ref, ref + 1:nb]
+    th = np.zeros(nb)
+    th[idx] = spla.splu(B[idx][:, idx]).solve(rhs[idx])
+    return np.rad2deg(th)
 
 
-def drop_stiff_phase_shifts(case, x_max=SHIFT_X_MAX):
-    """Copy of the case with BR_SHIFT set to 0 on the branches from stiff_phase_shifters, and those rows.
+def reparameterize_shifts(case, a0=None):
+    """Copy of the case whose phase shifts absorb a reference angle field, and that field.
 
-    ACTIVSg10k has five phase-shifting branches with 7.7 to 26 degree shifts across 0.001 to 0.024 pu reactance.
-    Power Grid Model 1.13 fails on them from every start it offers (SparseMatrixError on the base case, and on four
-    of the five branches one at a time), because a shift that large across an impedance that small needs the angle
-    across the branch to be right in the first Newton step. The large-grid scripts call this, record the rows and
-    measure the deviation from PYPOWER's solution of the unmodified case (results/shift_check_case_ACTIVSg10k.json).
+    Only angle differences enter a branch: a branch sees (theta_f - theta_t - shift). Writing the solution angle as
+    a = a0 + a_new and setting shift_new = shift - (a0_f - a0_t) leaves every branch equation exactly as it was, so
+    the AC model, its flows and its losses are unchanged; a power flow of the returned case has angles a_new, and its
+    voltages are the original ones rotated by -a0 (flows do not change, so reported angles are a_new + a0).
+
+    This is what makes the 10,000 bus grid solvable by Power Grid Model. ACTIVSg10k has five phase-shifting branches
+    (7.7 to 26 degrees) across 0.001 to 0.024 pu reactance: from a flat start the mismatch across those branches is
+    tens of thousands of MW and Power Grid Model's Newton raises SparseMatrixError, exactly as it did here with every
+    start it offers and with the shifts zeroed (setting them to zero is not equivalent: it moved voltages by 0.043 pu).
+    With a0 from reference_angles the same branches start within a degree of their solution, and Newton converges.
+
+    Also moves the start closer on grids without shifts (the returned angles are then a0 + the original ones).
     """
     c = copy.deepcopy(case)
-    rows = stiff_phase_shifters(c, x_max)
-    c["branch"][rows, 9] = 0.0
-    return c, [int(r) for r in rows]
+    a0 = reference_angles(case) if a0 is None else np.asarray(a0, float)
+    on = np.nonzero(c["branch"][:, 10] > 0)[0]
+    f = c["branch"][on, 0].astype(int)
+    t = c["branch"][on, 1].astype(int)
+    d = c["branch"][on, 9] - (a0[f] - a0[t])
+    c["branch"][on, 9] = (d + 180.0) % 360.0 - 180.0
+    return c, a0
 
 
 def load_case(name: str):
