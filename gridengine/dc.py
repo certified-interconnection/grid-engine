@@ -42,6 +42,12 @@ def _solve(P, d, drop):
     sh = np.zeros(nb); np.add.at(sh, f, -b * s); np.add.at(sh, t, b * s)
     rhs = pinj - sh[:, None]
     idx = np.r_[0:d["ref"], d["ref"] + 1:nb]
+    if len(drop):
+        # a bus left with no in-service branch (bus-out contingency, P2) is de-energized: its injection is lost and
+        # the slack picks it up. Non-islanding sets never reach this (no change to their results).
+        live = np.zeros(nb, bool); live[f] = True; live[t] = True; live[d["ref"]] = True
+        if not live.all():
+            idx = idx[live[idx]]
     th = np.zeros((nb, rhs.shape[1]))
     th[idx] = spla.splu(B[idx][:, idx]).solve(rhs[idx])
     flow = np.zeros((len(d["b"]), rhs.shape[1]))
@@ -62,22 +68,27 @@ def security(case, contingencies):
     return dict(max_loading=lmax[1:], secure=lmax[1:] <= 1.0 + 1e-9, base_max_loading=float(lmax[0]))
 
 
-def _direction(d, bus, kind):
-    """Injection change (pu) per MW of the request, balanced by existing generators pro rata."""
+def _direction(d, bus, kind, balance="gens"):
+    """Injection change (pu) per MW of the request, balanced by existing generators pro rata (balance="gens"),
+    or by the slack alone (balance="slack": the reference bus absorbs it)."""
     v = np.zeros(d["nb"])
     sgn = 1.0 if kind == "gen" else -1.0
     v[bus] += sgn / d["base"]
+    if balance == "slack":
+        return v
+    if balance != "gens":
+        raise ValueError(f"linear direction not defined for balance={balance!r}")
     w = d["gen_p"] / d["gen_p"].sum()
     np.add.at(v, d["gen_bus"], -sgn * w / d["base"])
     return v
 
 
-def capacity(case, bus, kind, contingencies, mw_max):
+def capacity(case, bus, kind, contingencies, mw_max, balance="gens"):
     """Largest MW in [0, mw_max] keeping every case (base + contingencies) within ratings, in DC. Exact (linear).
     Branches already over their rating before the request may not get worse (the AC layer's incremental rule)."""
     d = _parts(case)
     rate = np.where(d["rate"] > 0, d["rate"], np.inf)
-    v = _direction(d, bus, kind)
+    v = _direction(d, bus, kind, balance)
     t = mw_max
     for c in [()] + list(contingencies):
         F = _solve(np.vstack([d["p"], v]), d, c)
@@ -108,15 +119,17 @@ def passes(case, requests, scale, contingencies):
     return True
 
 
-def best_subset(case, requests, contingencies):
+def best_subset(case, requests, contingencies, balance="gens"):
     """The linear (DC) cluster pick: the subset with the most MW that passes in DC, all-or-nothing, exact.
     This is the decision a DFAX / linear screen would make. DC is linear, so each case needs one solve per request
     and every subset is then scored at once."""
+    if balance == "merit":
+        return _best_subset_merit(case, requests, contingencies)
     d = _parts(case)
     rate = np.where(d["rate"] > 0, d["rate"], np.inf)
     k = len(requests)
     mw = np.array([r["mw"] for r in requests])
-    V = np.array([r["mw"] * _direction(d, int(r["bus"]), r["kind"]) for r in requests])     # (k, nb)
+    V = np.array([r["mw"] * _direction(d, int(r["bus"]), r["kind"], balance) for r in requests])     # (k, nb)
     A = np.array([[(m >> j) & 1 for j in range(k)] for m in range(1 << k)], float)        # (2^k, k)
     ok = np.ones(len(A), bool)
     for c in [()] + list(contingencies):
@@ -235,3 +248,31 @@ class Lodf:
         tot = A @ mw
         best = int(np.argmax(np.where(ok, tot, -1)))
         return dict(admitted=[j for j in range(k) if A[best, j]], mw=float(tot[best]))
+
+
+def _best_subset_merit(case, requests, contingencies):
+    """best_subset with merit-order redispatch (gridengine/redispatch.py): the dispatch change depends on each subset's
+    net MW, so every subset gets its own redispatch vector; flows stay linear in the injections."""
+    from .redispatch import MeritOrder
+    d = _parts(case)
+    mo = MeritOrder(case)
+    rate = np.where(d["rate"] > 0, d["rate"], np.inf)
+    k = len(requests)
+    mw = np.array([r["mw"] for r in requests])
+    sgn = np.array([1.0 if r["kind"] == "gen" else -1.0 for r in requests])
+    E = np.zeros((k, d["nb"]))
+    for j, r in enumerate(requests):
+        E[j, int(r["bus"])] += sgn[j] * r["mw"] / d["base"]
+    A = np.array([[(m >> j) & 1 for j in range(k)] for m in range(1 << k)], float)
+    D = np.zeros((len(A), d["nb"]))
+    for m in range(len(A)):
+        np.add.at(D[m], mo.bus, mo.delta(float(A[m] @ (sgn * mw))) / d["base"])
+    ok = np.ones(len(A), bool)
+    for c in [()] + list(contingencies):
+        F = _solve(np.vstack([d["p"], E, D]), d, c)
+        f0, dE, dD = F[:, 0], F[:, 1:1 + k], F[:, 1 + k:]
+        lim = np.maximum(rate, np.abs(f0)) + TOL * rate
+        ok &= (np.abs(f0[None, :] + A @ dE.T + dD.T) <= lim[None, :]).all(axis=1)
+    tot = A @ mw
+    best = int(np.argmax(np.where(ok, tot, -1)))
+    return dict(admitted=[j for j in range(k) if A[best, j]], mw=float(tot[best]))

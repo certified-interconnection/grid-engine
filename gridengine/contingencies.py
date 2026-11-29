@@ -72,3 +72,69 @@ def n2_sample(branches, n=200, seed=0):
         if not _islands(branches, (a, b)):
             out.append((a, b))
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Breaker-failure and bus-fault categories, as BUS-BRANCH APPROXIMATIONS of NERC TPL-001 node-breaker events.
+# These grids have no breaker or bus-section data, so the real P2/P4 sets (which depend on the substation layout:
+# breaker-and-a-half, ring bus, single bus) cannot be built. The stand-ins below are stated assumptions:
+#
+# P2 (bus-section fault, approximated): one bus and every branch at it out. The bus becomes a de-energized island
+#    together with its load, generation and shunts (Power Grid Model leaves an island with no source de-energized;
+#    the slack picks up the lost generation or load). Skipped when the rest of the grid islands, i.e. the bus is an
+#    articulation point, and for the slack bus (the engine cannot move the slack). A real bus-section fault clears only
+#    one section of a substation, so this is a pessimistic stand-in.
+# P4 (stuck breaker, approximated): a breaker shared by two elements fails to open, so both are cleared. Without
+#    breaker data, every pair of branches that meet at a common bus is a candidate; the set is a seeded random sample
+#    of those pairs (or all of them when there are fewer than n), skipping pairs that island. Pairs that also share
+#    the other end bus (parallel circuits) are kept; they are in P7 too.
+# ---------------------------------------------------------------------------------------------------------------
+
+def p2(branches, ref=None):
+    """Bus-out contingencies: for each bus, the tuple of every branch at it. Skips buses whose removal splits the
+    remaining grid and the slack bus `ref` (a node id), if given. Returns a list of index tuples; p2_buses gives the
+    bus of each."""
+    return [c for _, c in _p2_items(branches, ref)]
+
+
+def p2_buses(branches, ref=None):
+    return [b for b, _ in _p2_items(branches, ref)]
+
+
+def _p2_items(branches, ref):
+    G = nx.Graph([(b["f"], b["t"]) for b in branches])
+    art = set(nx.articulation_points(G))
+    at = {}
+    for i, b in enumerate(branches):
+        at.setdefault(b["f"], []).append(i)
+        if b["t"] != b["f"]:
+            at.setdefault(b["t"], []).append(i)
+    return [(bus, tuple(sorted(idx))) for bus, idx in sorted(at.items()) if bus not in art and bus != ref]
+
+
+def p4_candidates(branches):
+    """Every unordered pair of distinct branches that share at least one end bus (sorted index tuples)."""
+    at = {}
+    for i, b in enumerate(branches):
+        for n in {b["f"], b["t"]}:
+            at.setdefault(n, []).append(i)
+    pairs = set()
+    for idx in at.values():
+        for a, b in itertools.combinations(sorted(idx), 2):
+            pairs.add((a, b))
+    return sorted(pairs)
+
+
+def p4_sample(branches, n=500, seed=0):
+    """Seeded sample of up to n non-islanding pairs of branches sharing a bus (all of them if there are fewer).
+    Candidates are drawn in a seeded random order and kept unless the pair islands the grid."""
+    cand = p4_candidates(branches)
+    order = np.random.default_rng(seed).permutation(len(cand))
+    out = []
+    for k in order:
+        if len(out) >= n:
+            break
+        a, b = cand[k]
+        if not _islands(branches, (a, b)):
+            out.append((a, b))
+    return sorted(out)

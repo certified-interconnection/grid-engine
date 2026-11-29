@@ -237,6 +237,7 @@ class Engine:
 
     def _summarize(self, out, single, failed=None):
         u = out["node"]["u_pu"]
+        en = out["node"]["energized"] if "energized" in out["node"].dtype.names else None
         loads = []
         for comp in ("generic_branch",):
             if comp in out:
@@ -246,7 +247,16 @@ class Engine:
         if single:
             u, L = u[None, :], L[None, :]
         L = np.nan_to_num(L, nan=0.0)
-        vmin, vmax, lmax = u.min(axis=1), u.max(axis=1), L.max(axis=1)
+        if en is not None:
+            # nodes left without a source (only possible for bus-out contingencies, P2) are de-energized: they are
+            # excluded from the voltage check. Sets that skip islanding leave every node energized (no change).
+            en = en[None, :] if single else en
+            off = en == 0
+            vmin = np.where(off, np.inf, u).min(axis=1); vmax = np.where(off, -np.inf, u).max(axis=1)
+            vmax = np.where(np.isfinite(vmin), vmax, np.nan)
+        else:
+            vmin, vmax = u.min(axis=1), u.max(axis=1)
+        lmax = L.max(axis=1)
         conv = np.isfinite(vmin) & (vmin > 0)
         if failed is not None:
             conv &= ~failed

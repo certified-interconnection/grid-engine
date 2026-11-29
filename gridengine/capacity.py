@@ -13,6 +13,10 @@ Conventions (stated, not any operator's):
 - A request is a constant-power injection at a bus: generation ("gen") or load ("load"), unity power factor by default.
 - Balance: new generation displaces the existing generators in proportion to their output; new load is served by
   them in the same proportion ("gens"), as in a deliverability-style study. balance="slack" sends it all to the slack.
+  balance="merit": merit order by marginal cost from the MATPOWER gencost table within PMIN/PMAX (gridengine/redispatch.py).
+- Power factor: pf (default 1.0) applies to every request. Optional pf_load / pf_gen override it per kind: a load at
+  pf_load lagging draws Q = P tan(acos(pf_load)); a generator at pf_gen lagging supplies Q = P tan(acos(pf_gen)).
+  Leaving both None reproduces the single-pf behaviour exactly.
 - Secure: every case in [base] + contingencies converges, no branch above its rating, voltages in the engine's band.
 - Capacity: largest t in [0, 1] with t * request secure, by bisection to `tol` (fraction of the request).
 - Unusable cases: a contingency the grid as it is cannot pass is dropped from the set before any request is added
@@ -94,7 +98,7 @@ def usable_contingencies(study, conts, drop_insecure=None):
 
 class CapacityStudy:
     def __init__(self, engine, buses, balance="gens", pf=1.0, share_baseline=False, cache_cases=False,
-                 drop_unusable=True, drop_insecure=False):
+                 drop_unusable=True, drop_insecure=False, pf_load=None, pf_gen=None):
         """share_baseline: reuse the no-request baseline across studies on the same Engine (zero-MW probe loads at
         other buses add nothing, so it is the same grid); off by default.
         cache_cases: remember each case's AC result per (requests, scale), so a case already solved at that injection
@@ -124,6 +128,14 @@ class CapacityStudy:
         self.input = data
         self.model = PowerGridModel(data)
         self.tanphi = float(np.tan(np.arccos(pf)))
+        if balance not in ("gens", "slack", "merit"):
+            raise ValueError(f"unknown balance {balance!r}")
+        self.split_pf = pf_load is not None or pf_gen is not None
+        self.tan_load = float(np.tan(np.arccos(pf if pf_load is None else pf_load)))
+        self.tan_gen = float(np.tan(np.arccos(pf if pf_gen is None else pf_gen)))
+        if balance == "merit":
+            from .redispatch import MeritOrder
+            self.merit = MeritOrder(engine.case)
         self.gen_p0 = data["sym_gen"]["p_specified"].copy() if "sym_gen" in data else np.zeros(0)
         self.solves = 0
         self._ucache = {}
@@ -141,6 +153,14 @@ class CapacityStudy:
             net += -sgn * mw
         return p, net
 
+    def _q(self, requests, scale):
+        """Probe-load q (var) per bus with separate load and generation power factors (see module docstring)."""
+        q = np.zeros(len(self.buses))
+        for j, r in enumerate(requests):
+            mw = scale[j] * r["mw"] * 1e6
+            q[self.pos[int(r["bus"])]] += mw * self.tan_load if r["kind"] == "load" else -mw * self.tan_gen
+        return q
+
     def _evaluate(self, requests, scale, conts):
         """scale: (n_req,) one injection; conts: list of contingencies (index tuples); () = base case.
         Returns per-contingency dict from the engine's summary."""
@@ -157,12 +177,20 @@ class CapacityStudy:
         sl["p_specified"] = self.input["sym_load"]["p_specified"][None, :]
         sl["q_specified"] = self.input["sym_load"]["q_specified"][None, :]
         sl["p_specified"][:, self.n_load0:] = p[0][None, :]
-        sl["q_specified"][:, self.n_load0:] = np.abs(p[0])[None, :] * self.tanphi * np.sign(p[0])[None, :]
+        if self.split_pf:
+            sl["q_specified"][:, self.n_load0:] = self._q(requests, np.asarray(scale, float))[None, :]
+        else:
+            sl["q_specified"][:, self.n_load0:] = np.abs(p[0])[None, :] * self.tanphi * np.sign(p[0])[None, :]
         upd["sym_load"] = sl
         if self.balance == "gens" and len(self.gen_p0) and self.gen_p0.sum() > 0:
             g = initialize_array(DatasetType.update, ComponentType.sym_gen, (n, len(self.gen_p0)))
             g["id"] = self.input["sym_gen"]["id"][None, :]
             g["p_specified"] = (self.gen_p0 * max(1.0 - net[0] / self.gen_p0.sum(), 0.0))[None, :]
+            upd["sym_gen"] = g
+        elif self.balance == "merit" and len(self.gen_p0):
+            g = initialize_array(DatasetType.update, ComponentType.sym_gen, (n, len(self.gen_p0)))
+            g["id"] = self.input["sym_gen"]["id"][None, :]
+            g["p_specified"] = (self.gen_p0 + 1e6 * self.merit.bus_delta(net[0] / 1e6, self.input["sym_gen"]["node"]))[None, :]
             upd["sym_gen"] = g
         out, failed = self.eng.run(model=self.model, update=upd, n=n)   # engine options apply (e.g. q_limits)
         self.solves += n

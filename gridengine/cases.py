@@ -72,4 +72,11 @@ def load_case(name: str):
     gen[:, 0] = [idx[int(b)] for b in gen[:, 0]]
     br[:, 0] = [idx[int(b)] for b in br[:, 0]]
     br[:, 1] = [idx[int(b)] for b in br[:, 1]]
-    return dict(name=name, baseMVA=float(cf.baseMVA), bus=bus, gen=gen, branch=br, bus_numbers=list(idx))
+    out = dict(name=name, baseMVA=float(cf.baseMVA), bus=bus, gen=gen, branch=br, bus_numbers=list(idx))
+    try:
+        gc = getattr(cf, "gencost", None)
+    except Exception:
+        gc = None
+    if gc is not None:   # MATPOWER cost table, one row per gen row (used only by the merit-order redispatch option)
+        out["gencost"] = gc.values.astype(float).copy()
+    return out
