@@ -127,10 +127,11 @@ for case in SENS:
       f"Ratings: {d['ratings']}.")
     W("")
 
-W("### 1b. Headline 1: bus capacity, N0 versus P1")
+W("### 1b. Headline 1: bus capacity, N0 versus P1 (and P1+P7)")
 W("")
 W("Median MW of new generation or new load a bus can take with no outages (N0) and under every single branch "
-  "outage (P1), and the median share of that capacity lost when P1 is applied.")
+  "outage (P1), and with common-tower pairs added (P1+P7), and the median share of the N0 capacity each set "
+  "removes.")
 W("")
 for case in SENS:
     d = S[case]
@@ -145,12 +146,14 @@ for case in SENS:
                 v = d["summary_map"][cell][kind].get(s)
                 if v is None:
                     continue
-                rows.append([cell, kind, SEAS[s], f"{v['median_n0']:.0f}", ci(v["median_n0_ci"], digits=0),
-                             f"{v['median_p1']:.0f}", ci(v["median_p1_ci"], digits=0),
-                             f"{100 * v['median_loss']:.1f}%", ci(v["median_loss_ci"], 100.0),
-                             ", ".join(f"{k} {n}" for k, n in sorted(v["p1_binding_reasons"].items())) or "none"])
-    table(["cell", "new", "season", "N0 MW", "N0 CI", "P1 MW", "P1 CI", "share lost", "share lost CI", "P1 binding"],
-          rows)
+                rows.append([cell, kind, SEAS[s], "-", f"{v['n0']['mw']:.0f}", ci(v["n0"]["ci"], digits=0), "", ""])
+                for name in ("P1", "P1+P7"):
+                    w = v["sets"][name]
+                    rows.append([cell, kind, SEAS[s], name, f"{v['n0']['mw']:.0f}", ci(v["n0"]["ci"], digits=0),
+                                 f"{w['mw']:.0f} {ci(w['ci'], digits=0)}",
+                                 f"{100 * w['loss']:.1f}% {ci(w['loss_ci'], 100.0)}" if np.isfinite(w["loss"]) else "n/a",
+                                 ", ".join(f"{a} {b}" for a, b in sorted(w["binding_reasons"].items())) or "none"])
+    table(["cell", "new", "season", "set", "N0 MW", "N0 CI", "set MW + CI", "share lost + CI", "binding"], rows)
 
 W("### 1c. Headline 2: best cluster subset versus first come")
 W("")
@@ -223,7 +226,7 @@ for case in SENS:
     r1 = d["robustness"]["R1_capacity_cut_by_single_outages"]["weakest"]
     r2 = d["robustness"]["R2_best_subset_beats_first_come"]["weakest"]
     if r1:
-        W(f"- capacity cut: {r1['cell']}, {r1['kind']}, {SEAS[r1['season']]}: median loss "
+        W(f"- capacity cut: {r1['cell']}, {r1['kind']}, {SEAS[r1['season']]}, {r1['set']}: median loss "
           f"{100 * r1['median_loss']:.1f}% {ci(r1['ci'], 100.0)}")
     if r2:
         W(f"- best subset over first come: {r2['cell']}, {r2['set']}: gain {100 * r2['gain_share']:.1f}% "
@@ -245,10 +248,10 @@ for case in SENS:
     if d is None or not d.get("reproduction"):
         continue
     r = d["reproduction"]
-    rows.append([NAME[case], r.get("map_max_abs_diff_vs_capacity_file_mw", "n/a"),
+    rows.append([NAME[case], r.get("map_max_abs_diff_vs_capacity_file_mw", "n/a"), r.get("map_buses_compared", "n/a"),
                  r.get("cluster_best_mw_mismatch", "n/a"), r.get("cluster_first_come_mw_mismatch", "n/a"),
                  r.get("cluster_requests_mismatch", "n/a")])
-table(["grid", "map max |dMW|", "clusters with best MW mismatch", "clusters with first-come mismatch",
+table(["grid", "map max |dMW|", "buses compared", "clusters with best MW mismatch", "clusters with first-come mismatch",
        "clusters with request mismatch"], rows)
 
 # ----------------------------------------------------------------------------------------------------------- part 2

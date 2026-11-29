@@ -8,7 +8,8 @@ Cells (one factor at a time):
   base         keys: pro rata balancing, unity power factor, no reactive limits          (Step 2 settings)
   pf_load_095  requests: new load at 0.95 lagging (Q = P tan(acos 0.95)), generation unity
   pf_load_090  requests: new load at 0.90 lagging, generation unity
-  pf_gen_095   requests: new load at 0.95 and new generation at 0.95 lagging (the unit supplies Q)
+  pf_gen_095   requests: new generation at 0.95 lagging (the unit supplies Q), new load unity
+  pf_both_095  requests: new load at 0.95 lagging and new generation at 0.95 lagging
   slack        all new imbalance balanced by the slack bus alone
   merit        merit-order redispatch by marginal cost from the MATPOWER gencost table within PMIN/PMAX
   q_limits     generator reactive limits enforced (MATPOWER outer loop, Engine q_limits)
@@ -17,8 +18,8 @@ Power factor applies to the requested injection only (gridengine/capacity.py: pf
 loads. DC picks ignore reactive power by construction (DC has no Q); the AC check of the DC pick uses the cell's pf.
 
 Headlines, per cell, per season, per contingency set (P1 and P1+P7), checked against the FULL contingency set:
-  map       median MW of new generation and of new load that a bus can take with no outages (N0) and under P1,
-            and the median share of that capacity lost when P1 is applied
+  map       median MW of new generation and of new load that a bus can take with no outages (N0) and under P1 and
+            P1+P7, and the median share of that capacity each set removes
   clusters  best-subset MW, first-come MW, gain of the best subset over first come,
             share of clusters where the best subset beats first come,
             DC (linear) pick MW, and the share of clusters where the DC pick is not AC-secure
@@ -51,7 +52,8 @@ CELLS = {
     "base": dict(balance="gens", pf_load=None, pf_gen=None, q_limits=False),
     "pf_load_095": dict(balance="gens", pf_load=0.95, pf_gen=None, q_limits=False),
     "pf_load_090": dict(balance="gens", pf_load=0.90, pf_gen=None, q_limits=False),
-    "pf_gen_095": dict(balance="gens", pf_load=0.95, pf_gen=0.95, q_limits=False),
+    "pf_gen_095": dict(balance="gens", pf_load=None, pf_gen=0.95, q_limits=False),
+    "pf_both_095": dict(balance="gens", pf_load=0.95, pf_gen=0.95, q_limits=False),
     "slack": dict(balance="slack", pf_load=None, pf_gen=None, q_limits=False),
     "merit": dict(balance="merit", pf_load=None, pf_gen=None, q_limits=False),
     "q_limits": dict(balance="gens", pf_load=None, pf_gen=None, q_limits=True),
@@ -108,7 +110,7 @@ def map_job(a):
     eng = engine(case, season, c["q_limits"])
     st = study(eng, [bus], cell)
     out = dict(cell=cell, season=season, kind=kind, bus=bus)
-    for name, cs in (("N0", []), ("P1", p1(eng.branches))):
+    for name, cs in (("N0", []), ("P1", p1(eng.branches)), ("P1+P7", conts_for(eng, "P1+P7"))):
         r = st.capacity([dict(bus=bus, mw=mw_max, kind=kind)], cs, tol=0.02)
         out[name] = dict(mw=r["mw"], capped=bool(r.get("censored")), binding=r["binding"])
     return out
@@ -159,6 +161,8 @@ def boot(f, *arrs, B=2000, seed=0):
 
 
 def summarize_map(rows, cells):
+    """Per cell, kind and season: the median N0 capacity, and for each contingency set the median capacity left and
+    the median share of the N0 capacity it removes, with bootstrap 95% intervals over buses."""
     out = {}
     for cell in cells:
         out[cell] = {}
@@ -169,24 +173,25 @@ def summarize_map(rows, cells):
                 if not m:
                     continue
                 n0 = np.array([r["N0"]["mw"] for r in m])
-                p1 = np.array([r["P1"]["mw"] for r in m])
                 keep = n0 > 1e-6
-                loss = 1 - p1[keep] / n0[keep]
-                lo, hi = boot(lambda x: float(np.median(x)), loss)
                 lo0, hi0 = boot(lambda x: float(np.median(x)), n0)
-                lo1, hi1 = boot(lambda x: float(np.median(x)), p1)
-                reasons = {}
-                for r in m:
-                    if r["P1"]["binding"]:
-                        k = r["P1"]["binding"]["reason"]
-                        reasons[k] = reasons.get(k, 0) + 1
-                out[cell][kind][season] = dict(
-                    n=len(m), median_n0=float(np.median(n0)), median_n0_ci=[lo0, hi0],
-                    median_p1=float(np.median(p1)), median_p1_ci=[lo1, hi1],
-                    median_loss=float(np.median(loss)) if len(loss) else float("nan"),
-                    median_loss_ci=[lo, hi] if len(loss) else [float("nan")] * 2,
-                    share_capped=float(np.mean([r["P1"]["capped"] for r in m])),
-                    p1_binding_reasons=reasons)
+                d = dict(n=len(m), n0=dict(mw=float(np.median(n0)), ci=[lo0, hi0]), sets={})
+                for name in ("P1", "P1+P7"):
+                    v = np.array([r[name]["mw"] for r in m])
+                    lo, hi = boot(lambda x: float(np.median(x)), v)
+                    loss = 1 - v[keep] / n0[keep]
+                    ll, lh = boot(lambda x: float(np.median(x)), loss) if len(loss) else (float("nan"),) * 2
+                    reasons = {}
+                    for r in m:
+                        if r[name]["binding"]:
+                            k = r[name]["binding"]["reason"]
+                            reasons[k] = reasons.get(k, 0) + 1
+                    d["sets"][name] = dict(mw=float(np.median(v)), ci=[lo, hi],
+                                            loss=float(np.median(loss)) if len(loss) else float("nan"),
+                                            loss_ci=[ll, lh],
+                                            share_capped=float(np.mean([r[name]["capped"] for r in m])),
+                                            binding_reasons=reasons)
+                out[cell][kind][season] = d
     return out
 
 
@@ -254,23 +259,23 @@ def collect(fn, jobs, path, fields, slots, nproc, label):
 
 
 def robustness(summary_map, summary_clusters, cells):
-    """Which Step 2 conclusions survive every assumption. Each rule is stated; intervals are the ones above.
-    v2_pf_cell:  the 300 bus run could only afford 6 buses and 2 clusters per season, stated in the file itself.
-    """
+    """Which Step 2 conclusions survive every assumption. Each rule is stated; intervals are the ones above."""
     out = {}
-    # R1: single outages cut the capacity a bus can offer, in every season, kind and cell.
-    ser = [(c, k, s, v) for c in cells for k in ("gen", "load") for s, v in summary_map.get(c, {}).get(k, {}).items()]
-    pos = [x for x in ser if x[3]["median_loss"] > 0]
-    ci = [x for x in ser if x[3]["median_loss_ci"][0] > 0]
-    worst = min(ser, key=lambda x: x[3]["median_loss"]) if ser else None
+    # R1: single outages cut the capacity a bus can offer, in every season, kind, contingency set and cell.
+    ser = [(c, k, s, nm, v["sets"][nm]) for c in cells for k in ("gen", "load")
+           for s, v in summary_map.get(c, {}).get(k, {}).items() for nm in ("P1", "P1+P7")]
+    pos = [x for x in ser if x[4]["loss"] > 0]
+    ci = [x for x in ser if x[4]["loss_ci"][0] > 0]
+    worst = min(ser, key=lambda x: x[4]["loss"]) if ser else None
     out["R1_capacity_cut_by_single_outages"] = dict(
-        rule="median share of bus capacity lost from N0 to P1 > 0, with the bootstrap lower bound above zero, in every "
-             "cell, season and kind", series=len(ser), positive=len(pos), ci_excludes_zero=len(ci),
-        failing_ci=[f"{c}/{k}/{s}" for c, k, s, v in ser if v["median_loss_ci"][0] <= 0],
+        rule="median share of bus capacity lost from N0 to the contingency set > 0, with the bootstrap lower bound "
+             "above zero, in every cell, season, kind and set (P1 and P1+P7)", series=len(ser), positive=len(pos),
+        ci_excludes_zero=len(ci),
+        failing_ci=[f"{c}/{k}/{s}/{nm}" for c, k, s, nm, v in ser if v["loss_ci"][0] <= 0],
         verdict=_verdict(len(ser), len(pos), len(ci)),
-        range=[min(v["median_loss"] for *_, v in ser), max(v["median_loss"] for *_, v in ser)] if ser else None,
-        weakest=dict(cell=worst[0], kind=worst[1], season=worst[2], median_loss=worst[3]["median_loss"],
-                     ci=worst[3]["median_loss_ci"]) if worst else None)
+        range=[min(v["loss"] for *_, v in ser), max(v["loss"] for *_, v in ser)] if ser else None,
+        weakest=dict(cell=worst[0], kind=worst[1], season=worst[2], set=worst[3], median_loss=worst[4]["loss"],
+                     ci=worst[4]["loss_ci"]) if worst else None)
     # R2: deciding over the whole cluster admits more MW than first come.
     ser2 = [(c, n, v) for c in cells for n, v in summary_clusters.get(c, {}).items()]
     pos2 = [x for x in ser2 if x[2]["gain_mw"] > 0]
@@ -350,6 +355,7 @@ def main():
                 diffs.append(abs(r["P1"]["mw"] - m["P1"]["mw"]))
                 diffs.append(abs(r["N0"]["mw"] - m["N0"]["mw"]))
         rep["map_max_abs_diff_vs_capacity_file_mw"] = float(max(diffs)) if diffs else None
+        rep["map_buses_compared"] = len(diffs) // 2
     if a.part in ("clusters", "all") and "base" in cells and os.path.exists(cap_file):
         C = json.load(open(cap_file))
         req_bad, best_bad, first_bad = 0, 0, 0
