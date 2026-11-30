@@ -30,5 +30,11 @@
  ],
  "queue25k_one": [
   ["bench/queue_study_large.py", "case_ACTIVSg25k", "1", "0", "30", "100", "5000"]
+ ],
+ "finish": [
+  ["bench/validate_pypower_large.py", "case_ACTIVSg25k", "200", "summer_peak", "100"],
+  ["bench/validate_pypower_large.py", "case_ACTIVSg10k", "200", "summer_peak", "100"],
+  ["bench/figures_large.py"],
+  ["bench/queue_study_large.py", "case_ACTIVSg2000", "10", "10", "30", "100", "0"]
  ]
 }
