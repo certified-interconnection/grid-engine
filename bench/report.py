@@ -359,10 +359,10 @@ for c, n in GRIDS:
         drop_ids = {int(i) for d in v["contingency"] for i in (d if isinstance(d, list) else [d])}
         bad = sum(1 for x in m if x["P1"]["binding"] not in (None, "base")
                   and (set(x["P1"]["binding"]["contingency"]) & drop_ids))
-        rows.append([n, SEAS[s], len(m), sum(x.get("n_kept", v["n_kept"]) == v["n_kept"] for x in m),
-                     bad, v["n_kept"], v["n_dropped"]])
-table(["grid", "season", "gen map rows", "rows measured on the kept set", "rows binding a dropped outage",
-       "kept outages", "dropped"], rows)
+        rows.append([n, SEAS[s], len(m), sum(1 for x in m if x.get("n_kept") == v["n_kept"]),
+                     sum(1 for x in m if "n_kept" not in x), bad, v["n_kept"], v["n_dropped"]])
+table(["grid", "season", "gen map rows", "rows measured on the kept set", "rows without n_kept",
+       "rows binding a dropped outage", "kept outages", "dropped"], rows)
 
 W("### G1. Bus capacity lost to single outages (median over buses, N-0 vs P1)")
 rows = []
