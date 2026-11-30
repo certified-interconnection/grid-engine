@@ -15,41 +15,261 @@ Each cell changes one assumption away from the Step 2 settings (`base`). Power f
 | base | gens | unity | unity | off |
 | pf_load_095 | gens | 0.95 lagging | unity | off |
 | pf_load_090 | gens | 0.90 lagging | unity | off |
-| pf_gen_095 | gens | 0.95 lagging | 0.95 lagging | off |
+| pf_gen_095 | gens | unity | 0.95 lagging | off |
+| pf_both_095 | gens | 0.95 lagging | 0.95 lagging | off |
 | slack | slack | unity | unity | off |
 | merit | merit | unity | unity | off |
 | q_limits | gens | unity | unity | on |
 
-**IEEE 118**: no sensitivity file yet.
+Sample for IEEE 118: 30 of 118 buses for the capacity map (`numpy default_rng(0).choice(118, 30, replace=False), sorted`) and cluster seeds 0 to 7 per season from the Step 2 generator, the same buses and clusters in every cell. Capacity cap 640 MW. Ratings: synthetic: worst N-1 flow / 0.7 for 186 unrated branches.
 
 **IEEE 300**: no sensitivity file yet.
 
-### 1b. Headline 1: bus capacity, N0 versus P1
+### 1b. Headline 1: bus capacity, N0 versus P1 (and P1+P7)
 
-Median MW of new generation or new load a bus can take with no outages (N0) and under every single branch outage (P1), and the median share of that capacity lost when P1 is applied.
+Median MW of new generation or new load a bus can take with no outages (N0) and under every single branch outage (P1), and with common-tower pairs added (P1+P7), and the median share of the N0 capacity each set removes.
+
+**IEEE 118**
+
+| cell | new | season | set | N0 MW | N0 CI | set MW + CI | share lost + CI | binding |
+|---|---|---|---|---|---|---|---|---|
+| base | gen | summer peak | P1 | 190 | [150, 260] | 85 [65, 95] | 56.7% [46.3, 63.9] | overload 30 |
+| base | gen | summer peak | P1+P7 | 190 | [150, 260] | 25 [0, 60] | 82.8% [64.9, 100.0] | overload 30 |
+| base | gen | winter peak | P1 | 190 | [160, 265] | 90 [80, 110] | 48.1% [41.5, 54.2] | overload 30 |
+| base | gen | winter peak | P1+P7 | 190 | [160, 265] | 50 [35, 90] | 62.1% [52.0, 81.2] | overload 30 |
+| base | gen | light load | P1 | 195 | [160, 260] | 125 [90, 145] | 38.1% [33.3, 46.2] | overload 30 |
+| base | gen | light load | P1+P7 | 195 | [160, 260] | 115 [90, 130] | 45.9% [36.3, 47.3] | overload 30 |
+| base | load | summer peak | P1 | 125 | [100, 170] | 65 [40, 85] | 69.0% [54.2, 76.4] | overload 25 |
+| base | load | summer peak | P1+P7 | 125 | [100, 170] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| base | load | winter peak | P1 | 140 | [120, 185] | 55 [30, 90] | 66.7% [54.2, 72.5] | overload 29 |
+| base | load | winter peak | P1+P7 | 140 | [120, 185] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| base | load | light load | P1 | 180 | [145, 205] | 90 [55, 120] | 46.4% [40.0, 54.4] | overload 30 |
+| base | load | light load | P1+P7 | 180 | [145, 205] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| pf_load_095 | gen | summer peak | P1 | 190 | [150, 260] | 85 [65, 95] | 56.7% [46.4, 63.9] | overload 30 |
+| pf_load_095 | gen | summer peak | P1+P7 | 190 | [150, 260] | 25 [0, 60] | 82.8% [64.9, 100.0] | overload 30 |
+| pf_load_095 | gen | winter peak | P1 | 190 | [160, 270] | 90 [80, 110] | 48.1% [41.5, 54.2] | overload 30 |
+| pf_load_095 | gen | winter peak | P1+P7 | 190 | [160, 270] | 50 [35, 90] | 62.1% [52.0, 81.2] | overload 30 |
+| pf_load_095 | gen | light load | P1 | 195 | [160, 260] | 125 [90, 145] | 38.1% [33.3, 46.2] | overload 30 |
+| pf_load_095 | gen | light load | P1+P7 | 195 | [160, 260] | 115 [90, 130] | 45.9% [36.3, 47.3] | overload 30 |
+| pf_load_095 | load | summer peak | P1 | 120 | [100, 170] | 45 [20, 75] | 72.3% [62.5, 77.8] | low voltage 1, overload 28 |
+| pf_load_095 | load | summer peak | P1+P7 | 120 | [100, 170] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 29 |
+| pf_load_095 | load | winter peak | P1 | 135 | [115, 180] | 50 [30, 85] | 65.4% [54.2, 71.4] | overload 30 |
+| pf_load_095 | load | winter peak | P1+P7 | 135 | [115, 180] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 29 |
+| pf_load_095 | load | light load | P1 | 180 | [135, 205] | 95 [50, 125] | 50.0% [40.0, 58.0] | low voltage 1, overload 28 |
+| pf_load_095 | load | light load | P1+P7 | 180 | [135, 205] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 29 |
+| pf_load_090 | gen | summer peak | P1 | 190 | [150, 260] | 85 [65, 95] | 56.7% [46.4, 63.9] | overload 30 |
+| pf_load_090 | gen | summer peak | P1+P7 | 190 | [150, 260] | 25 [0, 60] | 82.8% [64.9, 100.0] | overload 30 |
+| pf_load_090 | gen | winter peak | P1 | 190 | [160, 265] | 90 [80, 110] | 48.1% [41.5, 54.2] | overload 30 |
+| pf_load_090 | gen | winter peak | P1+P7 | 190 | [160, 265] | 50 [35, 90] | 62.1% [52.0, 81.2] | overload 30 |
+| pf_load_090 | gen | light load | P1 | 195 | [160, 260] | 125 [90, 145] | 38.1% [33.3, 46.2] | overload 30 |
+| pf_load_090 | gen | light load | P1+P7 | 195 | [160, 260] | 115 [90, 130] | 45.9% [36.3, 47.3] | overload 30 |
+| pf_load_090 | load | summer peak | P1 | 120 | [100, 170] | 40 [20, 65] | 70.9% [62.5, 78.9] | low voltage 1, overload 29 |
+| pf_load_090 | load | summer peak | P1+P7 | 120 | [100, 170] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 29 |
+| pf_load_090 | load | winter peak | P1 | 135 | [105, 180] | 50 [30, 85] | 64.7% [57.1, 66.7] | overload 30 |
+| pf_load_090 | load | winter peak | P1+P7 | 135 | [105, 180] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| pf_load_090 | load | light load | P1 | 175 | [120, 200] | 80 [50, 120] | 46.1% [40.0, 57.1] | low voltage 2, overload 28 |
+| pf_load_090 | load | light load | P1+P7 | 175 | [120, 200] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| pf_gen_095 | gen | summer peak | P1 | 185 | [145, 260] | 80 [65, 100] | 54.7% [48.2, 62.5] | overload 30 |
+| pf_gen_095 | gen | summer peak | P1+P7 | 185 | [145, 260] | 25 [0, 60] | 82.8% [62.8, 100.0] | overload 30 |
+| pf_gen_095 | gen | winter peak | P1 | 185 | [150, 265] | 85 [80, 110] | 46.7% [40.8, 55.6] | overload 30 |
+| pf_gen_095 | gen | winter peak | P1+P7 | 185 | [150, 265] | 50 [30, 90] | 62.5% [53.2, 79.6] | overload 30 |
+| pf_gen_095 | gen | light load | P1 | 190 | [160, 260] | 120 [90, 135] | 38.3% [31.0, 46.3] | high voltage 2, overload 28 |
+| pf_gen_095 | gen | light load | P1+P7 | 190 | [160, 260] | 110 [85, 125] | 45.7% [38.1, 47.3] | high voltage 2, overload 28 |
+| pf_gen_095 | load | summer peak | P1 | 125 | [100, 170] | 40 [20, 65] | 69.8% [64.6, 80.0] | overload 30 |
+| pf_gen_095 | load | summer peak | P1+P7 | 125 | [100, 170] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| pf_gen_095 | load | winter peak | P1 | 140 | [120, 185] | 50 [30, 85] | 66.7% [54.2, 72.5] | overload 30 |
+| pf_gen_095 | load | winter peak | P1+P7 | 140 | [120, 185] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| pf_gen_095 | load | light load | P1 | 180 | [140, 205] | 90 [55, 120] | 46.4% [40.0, 54.4] | overload 30 |
+| pf_gen_095 | load | light load | P1+P7 | 180 | [140, 205] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| pf_both_095 | gen | summer peak | P1 | 185 | [145, 260] | 80 [65, 100] | 54.7% [48.2, 62.5] | overload 30 |
+| pf_both_095 | gen | summer peak | P1+P7 | 185 | [145, 260] | 25 [0, 60] | 82.8% [62.8, 100.0] | overload 30 |
+| pf_both_095 | gen | winter peak | P1 | 185 | [150, 265] | 85 [80, 110] | 46.7% [40.8, 55.6] | overload 30 |
+| pf_both_095 | gen | winter peak | P1+P7 | 185 | [150, 265] | 50 [30, 90] | 62.5% [53.2, 79.6] | overload 30 |
+| pf_both_095 | gen | light load | P1 | 190 | [160, 260] | 120 [90, 135] | 38.3% [31.0, 46.3] | high voltage 2, overload 28 |
+| pf_both_095 | gen | light load | P1+P7 | 190 | [160, 260] | 110 [85, 125] | 45.7% [38.1, 47.3] | high voltage 2, overload 28 |
+| pf_both_095 | load | summer peak | P1 | 120 | [100, 170] | 40 [20, 65] | 72.3% [62.5, 78.9] | low voltage 1, overload 29 |
+| pf_both_095 | load | summer peak | P1+P7 | 120 | [100, 170] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| pf_both_095 | load | winter peak | P1 | 135 | [110, 180] | 50 [30, 85] | 65.4% [54.2, 71.4] | overload 30 |
+| pf_both_095 | load | winter peak | P1+P7 | 135 | [110, 180] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| pf_both_095 | load | light load | P1 | 180 | [135, 205] | 85 [50, 120] | 50.0% [40.0, 58.0] | low voltage 1, overload 29 |
+| pf_both_095 | load | light load | P1+P7 | 180 | [135, 205] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| slack | gen | summer peak | P1 | 150 | [120, 180] | 50 [50, 80] | 51.1% [47.0, 59.7] | overload 30 |
+| slack | gen | summer peak | P1+P7 | 150 | [120, 180] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| slack | gen | winter peak | P1 | 140 | [130, 180] | 60 [55, 90] | 47.4% [41.1, 53.8] | overload 30 |
+| slack | gen | winter peak | P1+P7 | 140 | [130, 180] | 30 [20, 40] | 81.1% [77.8, 85.7] | overload 30 |
+| slack | gen | light load | P1 | 155 | [135, 170] | 90 [80, 100] | 35.7% [31.6, 37.5] | overload 30 |
+| slack | gen | light load | P1+P7 | 155 | [135, 170] | 70 [60, 90] | 51.3% [46.1, 56.2] | overload 30 |
+| slack | load | summer peak | P1 | 125 | [100, 160] | 40 [20, 55] | 69.6% [63.9, 77.8] | overload 30 |
+| slack | load | summer peak | P1+P7 | 125 | [100, 160] | 10 [0, 20] | 88.4% [80.0, 100.0] | overload 30 |
+| slack | load | winter peak | P1 | 135 | [105, 165] | 50 [30, 70] | 64.7% [50.0, 70.0] | overload 30 |
+| slack | load | winter peak | P1+P7 | 135 | [105, 165] | 25 [10, 60] | 73.1% [65.5, 85.7] | overload 30 |
+| slack | load | light load | P1 | 160 | [140, 175] | 90 [55, 110] | 43.3% [37.3, 52.8] | overload 30 |
+| slack | load | light load | P1+P7 | 160 | [140, 175] | 55 [35, 90] | 56.3% [43.3, 70.8] | overload 30 |
+| merit | gen | summer peak | P1 | 180 | [130, 200] | 55 [50, 60] | 63.3% [51.9, 71.1] | overload 30 |
+| merit | gen | summer peak | P1+P7 | 180 | [130, 200] | 0 [0, 15] | 100.0% [93.1, 100.0] | overload 30 |
+| merit | gen | winter peak | P1 | 180 | [130, 210] | 70 [60, 80] | 57.1% [45.8, 64.9] | overload 30 |
+| merit | gen | winter peak | P1+P7 | 180 | [130, 210] | 40 [20, 60] | 78.0% [64.8, 86.2] | overload 30 |
+| merit | gen | light load | P1 | 165 | [140, 230] | 105 [90, 120] | 38.2% [35.1, 46.5] | overload 30 |
+| merit | gen | light load | P1+P7 | 165 | [140, 230] | 90 [70, 120] | 46.9% [43.2, 54.5] | overload 30 |
+| merit | load | summer peak | P1 | 90 | [90, 110] | 40 [20, 40] | 69.2% [63.6, 77.8] | overload 30 |
+| merit | load | summer peak | P1+P7 | 90 | [90, 110] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 29 |
+| merit | load | winter peak | P1 | 100 | [90, 100] | 45 [30, 50] | 64.3% [55.6, 70.0] | overload 29 |
+| merit | load | winter peak | P1+P7 | 100 | [90, 100] | 30 [20, 40] | 71.4% [66.7, 80.0] | overload 29 |
+| merit | load | light load | P1 | 110 | [110, 110] | 65 [60, 70] | 41.7% [38.2, 45.5] | overload 29 |
+| merit | load | light load | P1+P7 | 110 | [110, 110] | 60 [40, 70] | 47.7% [41.7, 60.6] | overload 29 |
+| q_limits | gen | summer peak | P1 | 190 | [150, 260] | 60 [40, 80] | 66.7% [59.2, 72.8] | overload 30 |
+| q_limits | gen | summer peak | P1+P7 | 190 | [150, 260] | 40 [20, 60] | 69.7% [61.6, 86.6] | overload 30 |
+| q_limits | gen | winter peak | P1 | 190 | [160, 265] | 90 [80, 110] | 49.3% [45.3, 54.2] | overload 30 |
+| q_limits | gen | winter peak | P1+P7 | 190 | [160, 265] | 50 [40, 90] | 62.1% [50.7, 76.5] | overload 30 |
+| q_limits | gen | light load | P1 | 200 | [160, 260] | 125 [90, 145] | 38.1% [32.5, 46.2] | overload 30 |
+| q_limits | gen | light load | P1+P7 | 200 | [160, 260] | 120 [90, 130] | 44.2% [36.3, 47.1] | overload 30 |
+| q_limits | load | summer peak | P1 | 125 | [100, 170] | 20 [20, 50] | 78.9% [67.7, 84.5] | low voltage 1, overload 28 |
+| q_limits | load | summer peak | P1+P7 | 125 | [100, 170] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| q_limits | load | winter peak | P1 | 140 | [120, 185] | 50 [30, 85] | 66.7% [54.2, 72.5] | low voltage 1, overload 29 |
+| q_limits | load | winter peak | P1+P7 | 140 | [120, 185] | 0 [0, 0] | 100.0% [100.0, 100.0] | overload 30 |
+| q_limits | load | light load | P1 | 180 | [145, 205] | 90 [60, 120] | 45.5% [40.0, 54.2] | overload 30 |
+| q_limits | load | light load | P1+P7 | 180 | [145, 205] | 10 [10, 10] | 94.6% [93.3, 96.8] | overload 30 |
 
 ### 1c. Headline 2: best cluster subset versus first come
 
 Total MW admitted by the exact best subset and by first come (queue order) over the sampled clusters, the gain of the best subset, and the share of clusters where it beats first come. Every admitted set is checked against the full contingency set of its column.
 
+**IEEE 118**
+
+| cell | set | clusters | requested MW | best subset MW | first come MW | gain | gain CI | clusters where best beats first come |
+|---|---|---|---|---|---|---|---|---|
+| base | P1 | 24 | 11191 | 4697 | 3834 | +22.5% | [6.8, 47.3] | 33.3% [18.0, 53.3] |
+| base | P1+P7 | 24 | 11191 | 3813 | 2731 | +39.6% | [20.8, 68.7] | 54.2% [35.1, 72.1] |
+| pf_load_095 | P1 | 24 | 11191 | 4600 | 3736 | +23.1% | [7.5, 47.3] | 33.3% [18.0, 53.3] |
+| pf_load_095 | P1+P7 | 24 | 11191 | 3778 | 2731 | +38.3% | [19.2, 67.3] | 50.0% [31.4, 68.6] |
+| pf_load_090 | P1 | 24 | 11191 | 4466 | 3666 | +21.8% | [6.4, 45.7] | 29.2% [14.9, 49.2] |
+| pf_load_090 | P1+P7 | 24 | 11191 | 3643 | 2731 | +33.4% | [15.9, 61.8] | 45.8% [27.9, 64.9] |
+| pf_gen_095 | P1 | 24 | 11191 | 4484 | 3677 | +22.0% | [6.5, 46.3] | 29.2% [14.9, 49.2] |
+| pf_gen_095 | P1+P7 | 24 | 11191 | 3627 | 2655 | +36.6% | [17.9, 68.0] | 45.8% [27.9, 64.9] |
+| pf_both_095 | P1 | 24 | 11191 | 4387 | 3579 | +22.6% | [6.6, 48.2] | 29.2% [14.9, 49.2] |
+| pf_both_095 | P1+P7 | 24 | 11191 | 3591 | 2655 | +35.2% | [15.9, 65.1] | 41.7% [24.5, 61.2] |
+| slack | P1 | 24 | 11191 | 3808 | 2963 | +28.5% | [9.9, 61.6] | 37.5% [21.2, 57.3] |
+| slack | P1+P7 | 24 | 11191 | 2627 | 1529 | +71.8% | [30.0, 151.8] | 41.7% [24.5, 61.2] |
+| merit | P1 | 24 | 11191 | 4342 | 3337 | +30.1% | [7.4, 71.2] | 37.5% [21.2, 57.3] |
+| merit | P1+P7 | 24 | 11191 | 3253 | 2033 | +60.0% | [28.1, 123.8] | 50.0% [31.4, 68.6] |
+| q_limits | P1 | 24 | 11191 | 4405 | 3535 | +24.6% | [12.5, 43.3] | 45.8% [27.9, 64.9] |
+| q_limits | P1+P7 | 24 | 11191 | 3927 | 2591 | +51.6% | [27.6, 93.2] | 58.3% [38.8, 75.5] |
+
 ### 1d. Headline 3: the DC (linear) cluster pick
 
 Total MW of the DC pick and the share of clusters where the DC pick is not AC-secure under the cell's AC assumptions. Power factor enters the AC check of the pick; the DC pick itself has no reactive power by construction.
 
-### 1e. Which conclusions are robust
+**IEEE 118**
 
-A conclusion is **robust** if it holds in every cell (right sign) with its 95% interval away from zero, **direction only** if the sign holds everywhere but some interval includes zero, and **not robust** if the sign fails somewhere. Series are cell x season x kind (headline 1) or cell x contingency set (headlines 2 and 3), per grid.
+| cell | set | DC pick MW | AC best MW | clusters where DC admits less | DC pick not AC-secure |
+|---|---|---|---|---|---|
+| base | P1 | 3328 | 4697 | 14 | 8.3% [2.3, 25.8] |
+| base | P1+P7 | 2080 | 3813 | 16 | 0.0% [0.0, 13.8] |
+| pf_load_095 | P1 | 3328 | 4600 | 13 | 16.7% [6.7, 35.9] |
+| pf_load_095 | P1+P7 | 2080 | 3778 | 16 | 4.2% [0.7, 20.2] |
+| pf_load_090 | P1 | 3328 | 4466 | 12 | 25.0% [12.0, 44.9] |
+| pf_load_090 | P1+P7 | 2080 | 3643 | 16 | 4.2% [0.7, 20.2] |
+| pf_gen_095 | P1 | 3328 | 4484 | 13 | 16.7% [6.7, 35.9] |
+| pf_gen_095 | P1+P7 | 2080 | 3627 | 15 | 8.3% [2.3, 25.8] |
+| pf_both_095 | P1 | 3328 | 4387 | 12 | 25.0% [12.0, 44.9] |
+| pf_both_095 | P1+P7 | 2080 | 3591 | 15 | 12.5% [4.3, 31.0] |
+| slack | P1 | 2868 | 3808 | 15 | 12.5% [4.3, 31.0] |
+| slack | P1+P7 | 2050 | 2627 | 9 | 4.2% [0.7, 20.2] |
+| merit | P1 | 3543 | 4342 | 11 | 12.5% [4.3, 31.0] |
+| merit | P1+P7 | 2798 | 3253 | 9 | 12.5% [4.3, 31.0] |
+| q_limits | P1 | 3328 | 4405 | 13 | 8.3% [2.3, 25.8] |
+| q_limits | P1+P7 | 2080 | 3927 | 18 | 0.0% [0.0, 13.8] |
+
+### 1e. The season factor for headlines 2 and 3
+
+The two cluster headlines pooled over the three seasons in 1c and 1d, split by season. `n` is the number of clusters in that season (cluster seeds per season), so these shares carry wide Wilson intervals by construction and are read as a season check, not as a precise rate.
+
+**IEEE 118**
+
+| cell | set | season | clusters | best over first come | gain share CI | DC pick not AC-secure |
+|---|---|---|---|---|---|---|
+| base | P1 | summer peak | 8 | 41.2% | [0.0, 176.5] | 12.5% [2.2, 47.1] |
+| base | P1 | winter peak | 8 | 25.5% | [7.3, 47.4] | 12.5% [2.2, 47.1] |
+| base | P1 | light load | 8 | 7.6% | [0.0, 16.5] | 0.0% [0.0, 32.4] |
+| base | P1+P7 | summer peak | 8 | 37.7% | [0.0, 103.9] | 0.0% [0.0, 32.4] |
+| base | P1+P7 | winter peak | 8 | 87.8% | [30.0, 227.4] | 0.0% [0.0, 32.4] |
+| base | P1+P7 | light load | 8 | 17.0% | [7.7, 25.7] | 0.0% [0.0, 32.4] |
+| pf_load_095 | P1 | summer peak | 8 | 41.2% | [0.0, 167.5] | 12.5% [2.2, 47.1] |
+| pf_load_095 | P1 | winter peak | 8 | 26.9% | [7.7, 48.8] | 25.0% [7.1, 59.1] |
+| pf_load_095 | P1 | light load | 8 | 7.8% | [0.0, 16.6] | 12.5% [2.2, 47.1] |
+| pf_load_095 | P1+P7 | summer peak | 8 | 37.7% | [3.3, 105.1] | 0.0% [0.0, 32.4] |
+| pf_load_095 | P1+P7 | winter peak | 8 | 87.8% | [27.3, 239.5] | 0.0% [0.0, 32.4] |
+| pf_load_095 | P1+P7 | light load | 8 | 14.3% | [4.3, 24.1] | 12.5% [2.2, 47.1] |
+| pf_load_090 | P1 | summer peak | 8 | 35.7% | [0.0, 175.2] | 25.0% [7.1, 59.1] |
+| pf_load_090 | P1 | winter peak | 8 | 28.4% | [8.0, 51.1] | 37.5% [13.7, 69.4] |
+| pf_load_090 | P1 | light load | 8 | 7.8% | [0.0, 16.6] | 12.5% [2.2, 47.1] |
+| pf_load_090 | P1+P7 | summer peak | 8 | 19.7% | [0.0, 68.8] | 0.0% [0.0, 32.4] |
+| pf_load_090 | P1+P7 | winter peak | 8 | 87.8% | [29.3, 233.0] | 0.0% [0.0, 32.4] |
+| pf_load_090 | P1+P7 | light load | 8 | 14.3% | [4.2, 24.1] | 12.5% [2.2, 47.1] |
+| pf_gen_095 | P1 | summer peak | 8 | 41.2% | [0.0, 167.5] | 12.5% [2.2, 47.1] |
+| pf_gen_095 | P1 | winter peak | 8 | 21.1% | [0.0, 41.8] | 12.5% [2.2, 47.1] |
+| pf_gen_095 | P1 | light load | 8 | 8.4% | [0.0, 17.5] | 25.0% [7.1, 59.1] |
+| pf_gen_095 | P1+P7 | summer peak | 8 | 37.7% | [3.3, 105.1] | 0.0% [0.0, 32.4] |
+| pf_gen_095 | P1+P7 | winter peak | 8 | 91.9% | [33.3, 225.6] | 0.0% [0.0, 32.4] |
+| pf_gen_095 | P1+P7 | light load | 8 | 9.0% | [2.1, 17.1] | 25.0% [7.1, 59.1] |
+| pf_both_095 | P1 | summer peak | 8 | 41.2% | [0.0, 167.5] | 12.5% [2.2, 47.1] |
+| pf_both_095 | P1 | winter peak | 8 | 22.2% | [4.1, 42.5] | 25.0% [7.1, 59.1] |
+| pf_both_095 | P1 | light load | 8 | 8.7% | [0.0, 17.7] | 37.5% [13.7, 69.4] |
+| pf_both_095 | P1+P7 | summer peak | 8 | 37.7% | [3.3, 105.1] | 0.0% [0.0, 32.4] |
+| pf_both_095 | P1+P7 | winter peak | 8 | 91.9% | [31.8, 234.6] | 0.0% [0.0, 32.4] |
+| pf_both_095 | P1+P7 | light load | 8 | 6.2% | [0.0, 14.2] | 37.5% [13.7, 69.4] |
+| slack | P1 | summer peak | 8 | 76.4% | [10.3, 310.6] | 12.5% [2.2, 47.1] |
+| slack | P1 | winter peak | 8 | 21.4% | [3.6, 40.5] | 25.0% [7.1, 59.1] |
+| slack | P1 | light load | 8 | 8.6% | [0.0, 18.6] | 0.0% [0.0, 32.4] |
+| slack | P1+P7 | summer peak | 8 | 367.0% | n/a | 12.5% [2.2, 47.1] |
+| slack | P1+P7 | winter peak | 8 | 98.5% | [16.9, 287.5] | 0.0% [0.0, 32.4] |
+| slack | P1+P7 | light load | 8 | 25.2% | [4.1, 62.9] | 0.0% [0.0, 32.4] |
+| merit | P1 | summer peak | 8 | 52.1% | [3.3, 204.2] | 12.5% [2.2, 47.1] |
+| merit | P1 | winter peak | 8 | 52.0% | [6.0, 199.8] | 12.5% [2.2, 47.1] |
+| merit | P1 | light load | 8 | 3.5% | [0.0, 8.1] | 12.5% [2.2, 47.1] |
+| merit | P1+P7 | summer peak | 8 | 567.8% | n/a | 25.0% [7.1, 59.1] |
+| merit | P1+P7 | winter peak | 8 | 68.6% | [20.9, 225.9] | 0.0% [0.0, 32.4] |
+| merit | P1+P7 | light load | 8 | 24.0% | [3.4, 68.1] | 12.5% [2.2, 47.1] |
+| q_limits | P1 | summer peak | 8 | 41.2% | [8.1, 140.4] | 12.5% [2.2, 47.1] |
+| q_limits | P1 | winter peak | 8 | 35.4% | [13.1, 62.8] | 12.5% [2.2, 47.1] |
+| q_limits | P1 | light load | 8 | 7.6% | [0.0, 16.6] | 0.0% [0.0, 32.4] |
+| q_limits | P1+P7 | summer peak | 8 | 79.8% | [18.6, 195.7] | 0.0% [0.0, 32.4] |
+| q_limits | P1+P7 | winter peak | 8 | 99.3% | [31.0, 313.0] | 0.0% [0.0, 32.4] |
+| q_limits | P1+P7 | light load | 8 | 16.1% | [6.5, 25.3] | 0.0% [0.0, 32.4] |
+
+### 1f. Which conclusions are robust
+
+A conclusion is **robust** if it holds in every series (right sign) with its 95% interval away from zero, **direction only** if the sign holds everywhere but some interval includes zero, and **not robust** if the sign fails somewhere. Series are cell x season x kind x contingency set (headline 1) and cell x season x contingency set (headlines 2 and 3), per grid. The verdict is the strict test: one season that fails makes the conclusion conditionally true at best, and the table says which series failed.
 
 | grid | rule | what it tests | series | sign holds | interval excludes 0 | verdict |
 |---|---|---|---|---|---|---|
+| IEEE 118 | R1 | median share of bus capacity lost from N0 to the contingency set > 0, with the bootstrap lower bound above zero, in every cell, season, kind and set (P1 and P1+P7) | 96 | 96/96 | 96/96 | robust |
+| IEEE 118 | R2 | best-subset MW > first-come MW, with the bootstrap lower bound of the gain above zero, in every cell, season and contingency set | 48 | 48/48 | 31/48 | direction only |
+| IEEE 118 | R3 | the DC pick is AC-insecure in at least one cluster, with the Wilson lower bound on its share above zero, in every cell, season and contingency set | 48 | 28/48 | 28/48 | not robust |
 
-### 1f. The default cell reproduces Step 2
+**IEEE 118** weakest series
+
+- capacity cut: slack, gen, light load, P1: median loss 35.7% [31.6, 37.5]
+- best subset over first come: merit, P1, light load: gain 3.5% [0.0, 8.1]
+- DC pick not AC-secure: share of clusters between 0.0% and 37.5%
+
+### 1g. The default cell reproduces Step 2
 
 The `base` cell is the Step 2 code path (pro-rata balancing, unity power factor, reactive limits off) and is re-run here so the reproduction can be checked file to file. Differences are reported in MW.
 
-| grid | map max |dMW| | clusters with best MW mismatch | clusters with first-come mismatch | clusters with request mismatch |
-|---|---|---|---|---|
+| grid | map max |dMW| | buses compared | clusters with best MW mismatch | clusters with first-come mismatch | clusters with request mismatch |
+|---|---|---|---|---|---|
+| IEEE 118 | 630.0 | 180 | 0 | 0 | 0 |
 
+### 1h. Why the bus map need not reproduce the committed capacity map exactly
+
+Two effects, both stated, both visible in the records themselves. First, a contingency set contains the base case, so its capacity can never exceed the N0 capacity of the same bus; a record that breaks that ordering is a numerical artifact, not physics. Power Grid Model leaves a batch scenario it cannot populate at all zeros, and before the fix committed with this report a blank scenario read as converged with zero loading and zero violations, so a whole outage column could pass at any scale (and in the capacity study a blank column also matched a blank baseline, so it was not even charged as a pre-existing violation). `Engine._summarize` now marks a blank scenario failed, which is the conservative direction. Second, where the capacity of a bus lies below the bisection step (`tol=0.02` of the 640 MW cap, i.e. 12.8 MW), the map reports 0.0 MW as a resolution floor, not a physical zero, so a bus at that floor can read 0.0 under N0 and a number under a set that also includes the base case once one marginal branch is handled differently by the solver.
+
+| grid | base map records | base records with a set above N0 | where | all map records | all records with a set above N0 |
+|---|---|---|---|---|---|
+| IEEE 118 | 180 | 6 | summer peak/44/load, summer peak/50/load, summer peak/57/load, summer peak/86/load, summer peak/116/load, winter peak/86/load | 1440 | 14 |
+
+Those ordering breaks are the records that carry the committed file's mismatch: they are replaced by the re-run with the blank-scenario check in place (see the source table at the end). Clusters do not show the effect: cluster admission is all-or-nothing on a fixed queue, so it never bisects a near-zero capacity and never sits on the 12.8 MW floor.
 ## Part 2. Breaker-failure and bus-fault contingencies
 
 P2 (bus-section fault, approximated) takes one bus out with every branch at it and skips buses whose removal splits the rest of the grid and the slack bus; the de-energized bus is excluded from the voltage check and its load and generation are lost. P4 (stuck breaker, approximated) takes a seeded sample of pairs of branches that share a bus, skipping pairs that island. Both are **bus-branch approximations** of node-breaker categories: with no breaker or substation data, a real bus-section fault clears only one section, so P2 here is pessimistic, and a real stuck breaker clears only the two elements on that breaker. See `gridengine/contingencies.py`.
@@ -90,22 +310,39 @@ P2 (bus-section fault, approximated) takes one bus out with every branch at it a
 | light load | P7 | 1 | 1 | 0 | 0/0/0 | 0 | n/a |
 
 
-**Texas 2,000 (synthetic)**: no breaker file yet.
+**Texas 2,000 (synthetic)**: {'P1': 2756, 'P2': 1836, 'P4': 500, 'P7': 718} sets; P4 sample 500 of 11423 candidate pairs (seed 0); P2 skipped 163 articulation points and 1 slack bus from 2000 buses; reactive limits off.
+
+| season | set | cases | AC secure | AC insecure | thermal/voltage/diverged | DC secure, AC insecure | share of AC-insecure cases DC misses |
+|---|---|---|---|---|---|---|---|
+| summer peak | P1 | 2756 | 2733 | 23 | 20/3/0 | 21 | 91.3% [73.2, 97.6] |
+| summer peak | P2 | 1836 | 1624 | 212 | 195/7/10 | 86 | 40.6% [34.2, 47.3] |
+| summer peak | P4 | 500 | 451 | 49 | 46/2/1 | 17 | 34.7% [22.9, 48.7] |
+| summer peak | P7 | 718 | 398 | 320 | 308/5/7 | 39 | 12.2% [9.0, 16.2] |
+| winter peak | P1 | 2756 | 2755 | 1 | 0/1/0 | 1 | 100.0% [20.7, 100.0] |
+| winter peak | P2 | 1836 | 1715 | 121 | 109/3/9 | 32 | 26.4% [19.4, 34.9] |
+| winter peak | P4 | 500 | 474 | 26 | 23/2/1 | 9 | 34.6% [19.4, 53.8] |
+| winter peak | P7 | 718 | 493 | 225 | 217/1/7 | 28 | 12.4% [8.8, 17.4] |
+| light load | P1 | 2756 | 2755 | 1 | 0/1/0 | 1 | 100.0% [20.7, 100.0] |
+| light load | P2 | 1836 | 1817 | 19 | 14/5/0 | 8 | 42.1% [23.1, 63.7] |
+| light load | P4 | 500 | 498 | 2 | 0/1/1 | 2 | 100.0% [34.2, 100.0] |
+| light load | P7 | 718 | 701 | 17 | 11/5/1 | 7 | 41.2% [21.6, 64.0] |
+
 
 ## Files this report was built from
 
-| file | wall | sample | records |
+| file | wall | sample | reactive limits |
 |---|---|---|---|
-| sensitivity_case118.json | missing |  |  |
+| sensitivity_case118.json | 1926 s | 30 buses, 8 cluster seeds per season | 1440 map records, 192 clusters |
 | sensitivity_case300.json | missing |  |  |
-| breaker_case118.json | 20 s | P4 sample 500 | False |
-| breaker_case300.json | 47 s | P4 sample 500 | False |
-| breaker_case_ACTIVSg2000.json | missing |  |  |
+| breaker_case118.json | 20 s | P4 sample 500 of 585 | off |
+| breaker_case300.json | 47 s | P4 sample 500 of 1080 | off |
+| breaker_case_ACTIVSg2000.json | 744 s | P4 sample 500 of 11423 | off |
 
 ## Failures and limits
 
 - Test grids and synthetic grids only; the contingency categories are our own definitions.
 - P2 and P4 are bus-branch approximations. They cannot reproduce the node-breaker sets a real operator studies.
 - The sensitivity runs use a sample of buses and clusters, not every bus and all 30 cluster seeds, to fit the run inside the compute budget. The sample is fixed across cells, so cells are compared on the same buses and clusters.
+- The bus map resolves each capacity to 2% of its probe (`tol=0.02`), i.e. 12.8 MW on the 640 MW single-request probe, and caps it at the probe size. A capacity reported as 0 MW means below that floor, not physically zero, and a median of 0 MW means more than half of the sampled buses are under the floor. This is why column medians move in steps of a few MW, and why the P1+P7 load columns read as 0 MW: that set leaves many buses with a capacity under 12.8 MW rather than with none.
 - Power factor is applied to the requested injection, not to existing load, and does not change the DC pick (no reactive power in DC).
 - Reactive limits are enforced with MATPOWER's outer loop, not with the Power Grid Model regulator limits (see `Engine`).

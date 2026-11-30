@@ -255,14 +255,20 @@ class Engine:
             vmin = np.where(off, np.inf, u).min(axis=1); vmax = np.where(off, -np.inf, u).max(axis=1)
             vmax = np.where(np.isfinite(vmin), vmax, np.nan)
         else:
+            off = np.zeros(u.shape, dtype=bool)
             vmin, vmax = u.min(axis=1), u.max(axis=1)
+        # Power Grid Model leaves a scenario it could not populate at all zeros. A zero voltage at a node that is still
+        # energized is that, not a de-energized island, so the scenario counts as failed rather than as a converged case
+        # with zero loading. Without this, a whole batch that came back blank was read as secure (no overload, no
+        # violation), and in the capacity study as "no worse than the blank baseline".
+        blank = (np.where(off, 1.0, u) <= 1e-6).any(axis=1)
         lmax = L.max(axis=1)
-        conv = np.isfinite(vmin) & (vmin > 0)
+        conv = np.isfinite(vmin) & (vmin > 0) & ~blank
         if failed is not None:
             conv &= ~failed
         secure = conv & (lmax <= 1.0 + 1e-9) & (vmin >= self.v_band[0]) & (vmax <= self.v_band[1])
         return dict(converged=conv, secure=secure, max_loading=lmax, vmin=vmin, vmax=vmax,
-                    n_overloaded=(L > 1.0 + 1e-9).sum(axis=1))
+                    n_overloaded=(L > 1.0 + 1e-9).sum(axis=1), unpopulated=blank)
 
     # ------------------------------------------------------------------ short circuit
     def short_circuit(self, nodes=None):

@@ -115,6 +115,20 @@ def test_defaults_reproduce_committed_first_come(summer):
             assert abs(st.admit(cl["requests"], conts, order=order)["mw"] - c[name]["queue"]["mw"]) < 1e-6
 
 
+def test_blank_batch_scenario_is_not_secure(summer):
+    """Power Grid Model leaves a scenario it could not populate at all zeros. A zero voltage at an energized node must
+    count as a failure: read as a converged case with zero loading, a blank column passed the security check (and in
+    the capacity study, with a blank baseline too, passed as "no worse"). That is how an all-zero outage column
+    entered the committed sensitivity file (P1 above N0 at five buses)."""
+    node = np.zeros((3, 5), dtype=np.dtype([("u_pu", "f8"), ("energized", "i1")]))
+    node["energized"] = 1
+    br = np.zeros((3, 4), dtype=np.dtype([("loading", "f8")]))
+    r = summer._summarize({"node": node, "generic_branch": br}, single=False, failed=None)
+    assert r["unpopulated"].all() and not r["converged"].any() and not r["secure"].any()
+    ok = summer.base_case()
+    assert ok["converged"].all() and not ok["unpopulated"].any()
+
+
 def test_p4_structure(summer):
     br = summer.branches
     s = p4_sample(br, n=100, seed=0)

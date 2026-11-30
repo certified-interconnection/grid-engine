@@ -277,6 +277,38 @@ for case in SENS:
 table(["grid", "map max |dMW|", "buses compared", "clusters with best MW mismatch", "clusters with first-come mismatch",
        "clusters with request mismatch"], rows)
 
+W("### 1h. Why the bus map need not reproduce the committed capacity map exactly")
+W("")
+W("Two effects, both stated, both visible in the records themselves. First, a contingency set contains the base case, "
+  "so its capacity can never exceed the N0 capacity of the same bus; a record that breaks that ordering is a "
+  "numerical artifact, not physics. Power Grid Model leaves a batch scenario it cannot populate at all zeros, and "
+  "before the fix committed with this report a blank scenario read as converged with zero loading and zero "
+  "violations, so a whole outage column could pass at any scale (and in the capacity study a blank column also "
+  "matched a blank baseline, so it was not even charged as a pre-existing violation). `Engine._summarize` now marks "
+  "a blank scenario failed, which is the conservative direction. Second, where the capacity of a bus lies below the "
+  "bisection step (`tol=0.02` of the 640 MW cap, i.e. 12.8 MW), the map reports 0.0 MW as a resolution floor, not a "
+  "physical zero, so a bus at that floor can read 0.0 under N0 and a number under a set that also includes the base "
+  "case once one marginal branch is handled differently by the solver.")
+W("")
+rows = []
+for case in SENS:
+    d = S[case]
+    if d is None:
+        continue
+    base = [r for r in d["map"] if r["cell"] == "base"]
+    bad = [r for r in base if r["P1"]["mw"] > r["N0"]["mw"] + 1e-9 or r["P1+P7"]["mw"] > r["N0"]["mw"] + 1e-9]
+    rows.append([NAME[case], len(base), len(bad),
+                 ", ".join(f"{SEAS[r['season']]}/{r['bus']}/{r['kind']}" for r in bad) or "none"])
+    allx = [r for r in d["map"]]
+    badall = [r for r in allx if r["P1"]["mw"] > r["N0"]["mw"] + 1e-9 or r["P1+P7"]["mw"] > r["N0"]["mw"] + 1e-9]
+    rows[-1].extend([len(allx), len(badall)])
+table(["grid", "base map records", "base records with a set above N0", "where", "all map records",
+       "all records with a set above N0"], rows)
+W("Those ordering breaks are the records that carry the committed file's mismatch: they are replaced by the re-run "
+  "with the blank-scenario check in place (see the source table at the end). Clusters do not show the effect: "
+  "cluster admission is all-or-nothing on a fixed queue, so it never bisects a near-zero capacity and never sits on "
+  "the 12.8 MW floor.")
+
 # ----------------------------------------------------------------------------------------------------------- part 2
 W("## Part 2. Breaker-failure and bus-fault contingencies")
 W("")
@@ -335,6 +367,11 @@ W("- Test grids and synthetic grids only; the contingency categories are our own
 W("- P2 and P4 are bus-branch approximations. They cannot reproduce the node-breaker sets a real operator studies.")
 W("- The sensitivity runs use a sample of buses and clusters, not every bus and all 30 cluster seeds, to fit the run "
   "inside the compute budget. The sample is fixed across cells, so cells are compared on the same buses and clusters.")
+W("- The bus map resolves each capacity to 2% of its probe (`tol=0.02`), i.e. 12.8 MW on the 640 MW single-request "
+  "probe, and caps it at the probe size. A capacity reported as 0 MW means below that floor, not physically zero, and "
+  "a median of 0 MW means more than half of the sampled buses are under the floor. This is why column medians move in "
+  "steps of a few MW, and why the P1+P7 load columns read as 0 MW: that set leaves many buses with a capacity under "
+  "12.8 MW rather than with none.")
 W("- Power factor is applied to the requested injection, not to existing load, and does not change the DC pick "
   "(no reactive power in DC).")
 W("- Reactive limits are enforced with MATPOWER's outer loop, not with the Power Grid Model regulator limits "
