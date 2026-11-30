@@ -38,11 +38,13 @@ def reparameterize_shifts(case, a0=None):
     the AC model, its flows and its losses are unchanged; a power flow of the returned case has angles a_new, and its
     voltages are the original ones rotated by -a0 (flows do not change, so reported angles are a_new + a0).
 
-    This is what makes the 10,000 bus grid solvable by Power Grid Model. ACTIVSg10k has five phase-shifting branches
-    (7.7 to 26 degrees) across 0.001 to 0.024 pu reactance: from a flat start the mismatch across those branches is
-    tens of thousands of MW and Power Grid Model's Newton raises SparseMatrixError, exactly as it did here with every
-    start it offers and with the shifts zeroed (setting them to zero is not equivalent: it moved voltages by 0.043 pu).
-    With a0 from reference_angles the same branches start within a degree of their solution, and Newton converges.
+    This is exact but it does NOT rescue ACTIVSg10k in Power Grid Model 1.13.217. ACTIVSg10k has five phase-shifting
+    branches (7.7 to 26 degrees) across 0.001 to 0.024 pu reactance: from a flat start the mismatch across those
+    branches is tens of thousands of MW and Power Grid Model's Newton raises SparseMatrixError. Reparameterizing with
+    a0 from reference_angles, or with PYPOWER's own solved angles, still raises SparseMatrixError (measured in
+    results/large_probe.json; re-measured with the engine itself on 2026-11-30), so that grid has no engine result.
+    Zeroing the shifts is not equivalent: it moved voltages by 0.043 pu and flows by 4.8 GVA. ACTIVSg25k has no phase
+    shift and converges from a flat start; for it this function only improves the start.
 
     Also moves the start closer on grids without shifts (the returned angles are then a0 + the original ones).
     """

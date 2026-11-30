@@ -35,9 +35,11 @@ for s in steps:
     rc = subprocess.call(cmd, cwd=code)
     print("EXIT", rc, flush=True)
     os.makedirs("/kaggle/working/results", exist_ok=True)
-    for f in os.listdir(code + "/results"):
-        if f.endswith((".json", ".svg")):
-            shutil.copy(os.path.join(code, "results", f), "/kaggle/working/results/" + f)
+    src_results = os.path.join(code, "results")
+    if os.path.isdir(src_results):
+        for f in os.listdir(src_results):
+            if f.endswith((".json", ".svg")):
+                shutil.copy(os.path.join(src_results, f), "/kaggle/working/results/" + f)
 
 print("RESULTS", flush=True)
 for f in sorted(os.listdir("/kaggle/working/results")):

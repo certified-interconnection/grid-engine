@@ -69,10 +69,14 @@ def dc_screen(case, reqs, conts, n):
 
 
 def base_full(eng, conts_full):
-    """Base case of the full P1 set, solved once and cached: it does not depend on the cluster."""
+    """Base case of the full P1 set, solved once and cached: it does not depend on the cluster.
+
+    The "all_<key>" arrays line up with [()] + conts_full, i.e. index 0 is the base case, so the re-check can be
+    compared case by case with the same set solved without any request."""
     if os.path.exists(BASE_OUT):
         old = json.load(open(BASE_OUT))
-        if old.get("p1_count") == len(conts_full) and old.get("ratings") == eng.ratings:
+        if (old.get("p1_count") == len(conts_full) and old.get("ratings") == eng.ratings
+                and all("all_" + k in old for k in KEYS)):
             print("baseline cached", flush=True)
             return old
     t = time.perf_counter()
@@ -81,6 +85,7 @@ def base_full(eng, conts_full):
     out = dict(case=CASE, p1_count=len(conts_full), ratings=eng.ratings,
                seconds=round(time.perf_counter() - t, 1), case_keys=[()] + list(conts_full),
                **{k: r[k].tolist() for k in KEYS},
+               **{"all_" + k: np.r_[np.asarray(b[k]).reshape(1), r[k]].tolist() for k in KEYS},
                base={k: b[k].tolist() for k in KEYS})
     json.dump(out, open(BASE_OUT, "w"))
     print("baseline solved in", out["seconds"], "s", flush=True)
@@ -96,7 +101,7 @@ def recheck(cs, reqs, a, conts_full, base):
     for s in range(0, len(allc), CHUNK):
         sl = slice(s, s + CHUNK)
         e = cs._evaluate(reqs, a, allc[sl])
-        z = {k: np.asarray(base[k][sl]) for k in KEYS}
+        z = {k: np.asarray(base["all_" + k][sl]) for k in KEYS}
         ok[sl] = cs._ok(e, z)
         for k in r:
             r[k][sl] = e[k]
