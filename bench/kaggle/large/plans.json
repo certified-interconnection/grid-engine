@@ -31,6 +31,14 @@
  "queue25k_one": [
   ["bench/queue_study_large.py", "case_ACTIVSg25k", "1", "0", "30", "100", "5000"]
  ],
+ "timing": [
+  ["bench/engine_scaling.py", "case118", "0", "0", "100"],
+  ["bench/engine_scaling.py", "case300", "0", "0", "100"],
+  ["bench/engine_scaling.py", "case_ACTIVSg2000", "0", "0", "100"],
+  ["bench/engine_scaling.py", "case_ACTIVSg10k", "0", "0", "100"],
+  ["bench/engine_scaling.py", "case_ACTIVSg25k", "300", "300", "100"],
+  ["bench/figures_large.py"]
+ ],
  "seasons2000": [
   ["bench/engine_scaling.py", "case_ACTIVSg2000", "0", "0", "100"],
   ["bench/figures_large.py"]
