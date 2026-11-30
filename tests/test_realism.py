@@ -99,6 +99,22 @@ def test_sensitivity_clusters_are_the_step2_clusters(summer):
         assert cl["requests"] == c["requests"] and cl["center"] == c["center"]
 
 
+def test_defaults_reproduce_committed_first_come(summer):
+    """The base cell uses Step 2's queue draw per contingency set, so first-come admitted MW matches the committed
+    file (including the P1+P7 column, which in Step 2 drew a second queue)."""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bench"))
+    from sensitivity_study import make_cluster
+    C = json.load(open(os.path.join(R, "capacity_case118.json")))
+    for seed in (4,):
+        c = next(x for x in C["clusters"] if x["season"] == "summer_peak" and x["seed"] == seed)
+        cl = make_cluster(summer, seed)
+        st = CapacityStudy(summer, sorted(set(r["bus"] for r in cl["requests"])))
+        for name, order, conts in (("P1", cl["queue"], p1(summer.branches)),
+                                   ("P1+P7", cl["queue_p7"], p1(summer.branches) + p7(summer.branches))):
+            assert abs(st.admit(cl["requests"], conts, order=order)["mw"] - c[name]["queue"]["mw"]) < 1e-6
+
+
 def test_p4_structure(summer):
     br = summer.branches
     s = p4_sample(br, n=100, seed=0)

@@ -28,6 +28,8 @@ Samples (stated, fixed across cells so cells are comparable):
   - map: a seeded random sample of buses (`--buses`, default 30), the same buses in every cell and season
   - clusters: the first `--clusters` seeds (default 5) of the Step 2 cluster generator per season, regenerated here
     with the same rule as bench/capacity_study.cluster_job and checked against the committed requests for IEEE 118.
+    The first-come queue is the same draw in every cell, and the P1+P7 column uses Step 2's second draw, so the base
+    cell reproduces the committed first-come totals.
 Part 2 (P2, P4) is in bench/breaker_study.py.
 
 Usage:
@@ -100,7 +102,10 @@ def make_cluster(eng, seed):
         mw = float(np.clip(rng.lognormal(np.log(0.02 * total_load), 0.6), 5, 0.08 * total_load))
         reqs.append(dict(bus=int(b), mw=round(mw, 1), kind=kind))
     queue = [int(j) for j in rng.permutation(len(reqs))]
-    return dict(center=center, requests=reqs, queue=queue)
+    # Step 2 draws a fresh queue inside each contingency-set block, so the P1+P7 column uses a second draw.
+    # Keeping both draws makes the base cell reproduce the committed first-come totals exactly.
+    queue_p7 = [int(j) for j in rng.permutation(len(reqs))]
+    return dict(center=center, requests=reqs, queue=queue, queue_p7=queue_p7)
 
 
 # ----------------------------------------------------------------------------------------- jobs (run in worker processes)
@@ -125,11 +130,11 @@ def cluster_job(a):
     reqs = cl["requests"]
     st = study(eng, sorted(set(r["bus"] for r in reqs)), cell)
     out = dict(cell=cell, season=season, seed=seed, center=cl["center"], requests=reqs, queue=cl["queue"],
-               requested_mw=float(sum(r["mw"] for r in reqs)))
+               queue_p7=cl["queue_p7"], requested_mw=float(sum(r["mw"] for r in reqs)))
     for name in ("P1", "P1+P7"):
         cs = conts_for(eng, name)
         best = st.best_subset(reqs, cs)
-        first = st.admit(reqs, cs, order=cl["queue"])
+        first = st.admit(reqs, cs, order=cl["queue"] if name == "P1" else cl["queue_p7"])
         pick = dc.best_subset(eng.case, reqs, cs, balance=c["balance"])
         a_ = np.zeros(len(reqs)); a_[pick["admitted"]] = 1
         ac_ok = st.secure(reqs, a_, cs)[0] if pick["admitted"] else True
