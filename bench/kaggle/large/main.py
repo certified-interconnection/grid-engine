@@ -18,14 +18,22 @@ PLAN = "probe"
 
 subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "power-grid-model==1.13.217",
                        "matpowercaseframes", "networkx", "pypower", "scipy"])
-src = None
+src, src_zip = None, None
 for root, dirs, files in os.walk("/kaggle/input"):
+    for f in files:
+        if f.endswith(".zip"):
+            src_zip = os.path.join(root, f)
     if "gridengine" in dirs and "bench" in dirs:
         src = root
         break
-assert src, "no source tree in /kaggle/input"
+assert src or src_zip, "no source tree or archive in /kaggle/input"
 code = "/kaggle/working/code"
-shutil.copytree(src, code, dirs_exist_ok=True)
+os.makedirs(code, exist_ok=True)
+if src_zip:                       # the archive is built from the committed tree, so prefer it
+    shutil.unpack_archive(src_zip, code)
+else:
+    shutil.copytree(src, code, dirs_exist_ok=True)
+assert os.path.isdir(os.path.join(code, "gridengine")) and os.path.isdir(os.path.join(code, "bench")),     "source tree incomplete in " + code
 print("source", src, "cpus", os.cpu_count(), flush=True)
 
 steps = json.load(open(os.path.join(code, "bench/kaggle/large/plans.json")))[PLAN]
