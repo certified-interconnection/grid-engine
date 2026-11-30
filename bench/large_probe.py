@@ -47,15 +47,26 @@ def pypower(case):
     return runpf(ppc, OPT)
 
 
-def solve(case, a0=None):
-    """One Power Grid Model AC solve of the case (phase shifts reparameterized by a0), flat start, one thread."""
+def solve(case, a0=None, init=CalculationInitialization.flat):
+    """One Power Grid Model AC solve of the case (phase shifts reparameterized by a0), one thread."""
     c, a0 = reparameterize_shifts(case, a0=a0)
     try:
         out = PowerGridModel(_convert(c)).calculate_power_flow(
             calculation_method=CalculationMethod.newton_raphson, error_tolerance=1e-8, max_iterations=60,
-            calculation_initialization=CalculationInitialization.flat)
+            calculation_initialization=init)
         return dict(ok=True, u=out["node"]["u_pu"], s=np.hypot(out["generic_branch"]["s_from"],
                                                                 out["generic_branch"]["s_to"]) / 1e6)
+    except Exception as ex:
+        return dict(ok=False, error=type(ex).__name__)
+
+
+def solve_full(case):
+    """One Power Grid Model AC solve of an already reparameterized case: magnitudes and angles, or the exception."""
+    try:
+        out = PowerGridModel(_convert(case)).calculate_power_flow(
+            calculation_method=CalculationMethod.newton_raphson, error_tolerance=1e-8, max_iterations=60,
+            calculation_initialization=CalculationInitialization.flat)
+        return dict(ok=True, u=out["node"]["u_pu"], a=np.rad2deg(out["node"]["u_angle"]))
     except Exception as ex:
         return dict(ok=False, error=type(ex).__name__)
 
@@ -116,9 +127,12 @@ def main():
         ref))
     att["note"] = ("Power Grid Model is run through gridengine.cases.reparameterize_shifts, which is exact (it only "
                    "moves the angle reference of each branch, so the AC model and its flows are unchanged). Every "
-                   "attempt on the published case raises SparseMatrixError from the factorization, or IterationDiverge "
-                   "when one shift is removed. Zeroing the shifts is not an equivalent model: it moves voltages and "
-                   "flows far more than the published solution, so no security number is reported for this grid.")
+                   "attempt on the published case raises SparseMatrixError from the factorization, under every "
+                   "initialization Power Grid Model offers and with the reference field taken from the DC solution, "
+                   "from PYPOWER's solved angles, or from nothing (flat). Newton is the only method this case accepts; "
+                   "the shift continuation walks BR_SHIFT from zero to the published value and never reaches it. "
+                   "Zeroing the shifts is not an equivalent model: it moves voltages and flows far more than the "
+                   "published solution, so no security number is reported for this grid.")
 
     a0_pub = a_pub                                    # PYPOWER's own angles: the best start there is
     variants = {
@@ -131,6 +145,52 @@ def main():
         r = solve(c, a0)
         att["variants"][tag] = dict(ok=r["ok"], error=r.get("error"), **deviation(r, ref) if r["ok"] else {})
         print(tag, att["variants"][tag], flush=True)
+
+    # Every start Power Grid Model offers, on the three shift references, so "no configuration solves it" is measured
+    # rather than inferred from one start. Newton is the only method a generic_branch case accepts at all (the other
+    # three raise InvalidCalculationMethod), which is recorded too.
+    att["initializations"] = {}
+    for tag, (c, a0) in variants.items():
+        att["initializations"][tag] = {}
+        for iname, ini in (("flat", CalculationInitialization.flat), ("linear", CalculationInitialization.linear),
+                           ("average_source", CalculationInitialization.average_source),
+                           ("default", CalculationInitialization.default)):
+            r = solve(c, a0, init=ini)
+            att["initializations"][tag][iname] = dict(ok=r["ok"], error=r.get("error"))
+            print("init", tag, iname, r["ok"], r.get("error"), flush=True)
+    att["methods"] = {}
+    for mname in ("iterative_current", "linear_current", "iterative_linear"):
+        try:
+            PowerGridModel(_convert(pub)).calculate_power_flow(
+                calculation_method=getattr(CalculationMethod, mname), error_tolerance=1e-8, max_iterations=60)
+            att["methods"][mname] = dict(ok=True)
+        except Exception as ex:
+            att["methods"][mname] = dict(ok=False, error=type(ex).__name__)
+        print("method", mname, att["methods"][mname], flush=True)
+
+    # Exact continuation on the shift column: BR_SHIFT scaled by t, each step reparameterized against the previous
+    # step's solution angles, so every step's flat start is the previous step's angle field. Nothing but the start
+    # changes; if the published case had a solution reachable this way, the last step would find it.
+    att["shift_continuation"] = dict(
+        rule="BR_SHIFT * t, reparameterized against the previous step's angles (exact), flat start each step",
+        steps=[])
+    a_abs = None
+    for t in (0.0, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 0.85, 1.0):
+        c = copy.deepcopy(pub)
+        c["branch"][:, 9] = pub["branch"][:, 9] * t
+        a0 = np.zeros(pub["bus"].shape[0]) if a_abs is None else a_abs
+        c2, a0 = reparameterize_shifts(c, a0=a0)
+        r = solve_full(c2)
+        rec = dict(t=t, ok=r["ok"], error=r.get("error"))
+        if r["ok"]:
+            a_abs = r["a"] + a0
+            rec["u_min"] = round(float(r["u"].min()), 4)
+            rec["u_max"] = round(float(r["u"].max()), 4)
+        att["shift_continuation"]["steps"].append(rec)
+        print("continuation", rec, flush=True)
+        if not r["ok"]:
+            break
+    att["shift_continuation"]["reached_published"] = float(t) == 1.0 and bool(att["shift_continuation"]["steps"][-1]["ok"])
 
     att["one_shift_at_a_time"] = {}
     for r_ in SHIFTED:

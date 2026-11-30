@@ -93,7 +93,7 @@
     "vmax": 1.089
    }
   },
-  "note": "Power Grid Model is run through gridengine.cases.reparameterize_shifts, which is exact (it only moves the angle reference of each branch, so the AC model and its flows are unchanged). Every attempt on the published case raises SparseMatrixError from the factorization, or IterationDiverge when one shift is removed. Zeroing the shifts is not an equivalent model: it moves voltages and flows far more than the published solution, so no security number is reported for this grid.",
+  "note": "Power Grid Model is run through gridengine.cases.reparameterize_shifts, which is exact (it only moves the angle reference of each branch, so the AC model and its flows are unchanged). Every attempt on the published case raises SparseMatrixError from the factorization, under every initialization Power Grid Model offers and with the reference field taken from the DC solution, from PYPOWER's solved angles, or from nothing (flat). Newton is the only method this case accepts; the shift continuation walks BR_SHIFT from zero to the published value and never reaches it. Zeroing the shifts is not an equivalent model: it moves voltages and flows far more than the published solution, so no security number is reported for this grid.",
   "variants": {
    "published_for_flat_start": {
     "ok": false,
@@ -107,6 +107,129 @@
     "ok": false,
     "error": "SparseMatrixError"
    }
+  },
+  "initializations": {
+   "published_for_flat_start": {
+    "flat": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "linear": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "average_source": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "default": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    }
+   },
+   "published_reparameterized_with_pypower_angles": {
+    "flat": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "linear": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "average_source": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "default": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    }
+   },
+   "published_reparameterized_with_dc_angles": {
+    "flat": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "linear": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "average_source": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    },
+    "default": {
+     "ok": false,
+     "error": "SparseMatrixError"
+    }
+   }
+  },
+  "methods": {
+   "iterative_current": {
+    "ok": false,
+    "error": "InvalidCalculationMethod"
+   },
+   "linear_current": {
+    "ok": false,
+    "error": "InvalidCalculationMethod"
+   },
+   "iterative_linear": {
+    "ok": false,
+    "error": "InvalidCalculationMethod"
+   }
+  },
+  "shift_continuation": {
+   "rule": "BR_SHIFT * t, reparameterized against the previous step's angles (exact), flat start each step",
+   "steps": [
+    {
+     "t": 0.0,
+     "ok": true,
+     "error": null,
+     "u_min": 0.9572,
+     "u_max": 1.089
+    },
+    {
+     "t": 0.02,
+     "ok": true,
+     "error": null,
+     "u_min": 0.9572,
+     "u_max": 1.089
+    },
+    {
+     "t": 0.05,
+     "ok": true,
+     "error": null,
+     "u_min": 0.9572,
+     "u_max": 1.089
+    },
+    {
+     "t": 0.1,
+     "ok": true,
+     "error": null,
+     "u_min": 0.9572,
+     "u_max": 1.089
+    },
+    {
+     "t": 0.2,
+     "ok": true,
+     "error": null,
+     "u_min": 0.9572,
+     "u_max": 1.089
+    },
+    {
+     "t": 0.35,
+     "ok": true,
+     "error": null,
+     "u_min": 0.0,
+     "u_max": 1.089
+    },
+    {
+     "t": 0.5,
+     "ok": false,
+     "error": "SparseMatrixError"
+    }
+   ],
+   "reached_published": false
   },
   "one_shift_at_a_time": {
    "1087": {
