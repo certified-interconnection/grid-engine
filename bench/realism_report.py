@@ -398,6 +398,9 @@ A("- `gridengine/redispatch.py` (`MeritOrder`): merit-order redispatch by margin
 A("- `gridengine/capacity.py`: new optional parameters `balance` in {gens, slack, merit} and `pf_load` / `pf_gen` "
   "split power factor; defaults reproduce Step 2 exactly (`tests/test_realism.py`).")
 A("- `gridengine/dc.py`: `best_subset(..., balance=)` including the merit-order path.")
+A("- `gridengine/engine.py`: a batch scenario that Power Grid Model leaves at all zeros is now a failed scenario, "
+  "not a converged case with zero loading. That defect produced the only records where a contingency set admitted "
+  "more than the base case (RESULT_REALISM.md 1h), and it is the dropped-outage check the IEEE 300 run waits on.")
 A("- `bench/sensitivity_study.py` (part 1) and `bench/breaker_study.py` (part 2), both writing `results/*.json`.")
 A("")
 A("## Runs")
