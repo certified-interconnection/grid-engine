@@ -38,6 +38,11 @@ from power_grid_model import CalculationMethod
 PROBE0 = 700000
 
 
+def _set_key(conts):
+    """Hashable form of a contingency list (a branch index or a tuple of them per contingency)."""
+    return tuple(tuple(int(b) for b in (c if isinstance(c, (tuple, list)) else (c,))) for c in conts)
+
+
 def usable_contingencies(study, conts):
     """Split `conts` into the cases the grid as it is can pass and the ones it cannot.
 
@@ -50,7 +55,9 @@ def usable_contingencies(study, conts):
     What is left is the set every reported capacity, admitted set and certification is checked against.
 
     Returns (keep, dropped); dropped is a list of dicts(branches, contingency, reason). Uses the study's baseline
-    cache, so a study sharing a baseline (`share_baseline=True`) pays for it once.
+    cache, so a study sharing a baseline (`share_baseline=True`) pays for it once. The answer is also memoized on the
+    engine (`_usable_sets`), keyed by the contingency set, so every study on that engine filters the same way for
+    free; the kept set is registered as passing unchanged, so filtering an already-kept set costs nothing.
     """
     allc = [()] + list(conts)
     z = study._baseline(allc)
@@ -67,19 +74,32 @@ def usable_contingencies(study, conts):
         # solve the cleaned set once here, so every study sharing this engine's baseline gets it for free
         # (otherwise each one would re-solve [()] + keep)
         study._baseline([()] + keep)
+    eng = getattr(study, "eng", None)
+    if eng is not None:
+        cache = eng.__dict__.setdefault("_usable_sets", {})
+        cache[_set_key(conts)] = (keep, dropped)
+        cache[_set_key(keep)] = (keep, [])      # an already-usable set filters to itself, at no cost
     return keep, dropped
 
 
 class CapacityStudy:
-    def __init__(self, engine, buses, balance="gens", pf=1.0, share_baseline=False, cache_cases=False):
+    def __init__(self, engine, buses, balance="gens", pf=1.0, share_baseline=False, cache_cases=False,
+                 drop_unusable=True):
         """share_baseline: reuse the no-request baseline across studies on the same Engine (zero-MW probe loads at
         other buses add nothing, so it is the same grid); off by default.
         cache_cases: remember each case's AC result per (requests, scale), so a case already solved at that injection
         is not solved again (for example the P1 part of a P1+P7 check, or a bisection point revisited). The power flow
-        is deterministic, so verdicts are unchanged; only `solves` drops. Off by default."""
+        is deterministic, so verdicts are unchanged; only `solves` drops. Off by default.
+        drop_unusable: every public study method first removes the contingencies the no-request grid cannot pass
+        (`usable_contingencies`), whatever set the caller passes (raw or already cleaned). On by default: the rule is
+        structural, so no path (bus map, clusters, options, baselines) can evaluate a dropped outage and report it as
+        the binding case. `self.dropped` holds the last filter's list; `self.dropped_ids` its branch ids."""
         self.eng = engine
         self.share_baseline = bool(share_baseline)
         self.cache_cases = bool(cache_cases)
+        self.drop_unusable = bool(drop_unusable)
+        self.dropped = []
+        self.dropped_ids = set()
         self.balance = balance
         self.buses = [int(b) for b in buses]
         self.pos = {b: k for k, b in enumerate(self.buses)}
@@ -136,6 +156,22 @@ class CapacityStudy:
         out, failed = self.eng.run(model=self.model, update=upd, n=n)   # engine options apply (e.g. q_limits)
         self.solves += n
         return self.eng._summarize(out, single=False, failed=failed)
+
+    def keep(self, conts):
+        """The contingencies this study is allowed to measure against: `conts` minus the ones the no-request grid
+        already fails (`usable_contingencies`). Memoized on the engine, and an already-kept set passes unchanged."""
+        conts = list(conts)
+        if not self.drop_unusable or not conts:
+            return conts
+        cache = self.eng.__dict__.setdefault("_usable_sets", {})
+        key = _set_key(conts)
+        if key not in cache:
+            cache[key] = usable_contingencies(self, conts)
+            cache[_set_key(cache[key][0])] = (cache[key][0], [])
+        keep, dropped = cache[key]
+        self.dropped = dropped
+        self.dropped_ids = {int(i) for d in dropped for i in d["contingency"]}
+        return list(keep)
 
     # --------------------------------------------------------------- incremental security
     def _baseline(self, allc):
@@ -212,13 +248,14 @@ class CapacityStudy:
         return None
 
     def secure(self, requests, scale, conts):
+        conts = self.keep(conts)
         ok, r = self._check(requests, scale, [()] + list(conts))
         return bool(ok.all()), r
 
     def baseline_stats(self, conts):
         """What the grid already is before any request, on [()] + conts: cases, non-converged and insecure counts.
         Non-converged cases are not charged to a request (see _ok), so these counts are reported with every study."""
-        allc = [()] + list(conts)
+        allc = [()] + list(self.keep(conts))
         z = self._baseline(allc)
         return dict(cases=len(allc), diverged=int((~z["converged"]).sum()), insecure=int((~z["secure"]).sum()))
 
@@ -227,6 +264,7 @@ class CapacityStudy:
         """Largest t in [0, 1] with t * mix passing (see _ok). Returns dict with t, mw, binding."""
         k = len(requests)
         mix = np.ones(k) if mix is None else np.asarray(mix, float)
+        conts = self.keep(conts)
         allc = [()] + list(conts)
         total = float(sum(m * r["mw"] for m, r in zip(mix, requests)))
         ok, full = self._check(requests, mix, allc)
@@ -264,6 +302,7 @@ class CapacityStudy:
 
     # --------------------------------------------------------------- studies
     def individual(self, requests, conts, tol=0.01):
+        conts = self.keep(conts)
         out = []
         for r in requests:
             c = self.capacity([r], conts, tol=tol)
@@ -272,12 +311,13 @@ class CapacityStudy:
         return out
 
     def joint(self, requests, conts, tol=0.01):
-        return self.capacity(requests, conts, tol=tol)
+        return self.capacity(requests, self.keep(conts), tol=tol)
 
     def admit(self, requests, conts, order=None, screen=None):
         """All-or-nothing admission in a fixed order: order=None is largest first; pass a queue order for first-come.
         screen: optional Screen (same answer, fewer AC solves; see secure_screened)."""
         k = len(requests)
+        conts = self.keep(conts)
         order = list(np.argsort([-r["mw"] for r in requests])) if order is None else list(order)
         a = np.zeros(k)
         for j in order:
@@ -292,6 +332,7 @@ class CapacityStudy:
         Subsets are tried in decreasing MW; the first that passes is optimal. Up to 2^K checks (K <= max_k).
         screen: optional Screen; same answer (tests/test_screen.py), most rejections found on a few cases."""
         k = len(requests)
+        conts = self.keep(conts)
         if k > max_k:
             raise ValueError("too many requests for exact search")
         mw = np.array([r["mw"] for r in requests])
@@ -304,6 +345,7 @@ class CapacityStudy:
 
     def bus_map(self, conts, kind="gen", mw_max=500.0, tol=0.02, buses=None):
         """Hosting capacity (MW, capped at mw_max) at each bus for one new request of `kind`."""
+        conts = self.keep(conts)
         res = {}
         for b in (self.buses if buses is None else buses):
             c = self.capacity([dict(bus=b, mw=mw_max, kind=kind)], conts, tol=tol)
@@ -401,6 +443,7 @@ def _check_ordered(self, requests, scale, allc, order, sizes=(16, 64, 256, 1024)
 def _secure_screened(self, requests, scale, conts, screen):
     """Same verdict as secure(requests, scale, conts)[0]; cases run in screen order with early exit. Verdicts are
     cached per (requests, scale, conts), so a set checked by one decision rule is free for the next."""
+    conts = self.keep(conts)
     allc = [()] + list(conts)
     a = np.asarray(scale, float)
     key = (_rkey(requests), tuple(np.round(a, 12)), len(allc), hash(tuple(allc)))
@@ -426,6 +469,7 @@ def _capacity_screened(self, requests, conts, mix=None, tol=0.01, screen=None, n
     `binding` is the worst failing case at hi among the screened cases (capacity() takes it from a full run at hi)."""
     k = len(requests)
     mix = np.ones(k) if mix is None else np.asarray(mix, float)
+    conts = self.keep(conts)
     allc = [()] + list(conts)
     n = len(allc)
     total = float(sum(m * r["mw"] for m, r in zip(mix, requests)))
@@ -467,6 +511,7 @@ def _capacity_screened(self, requests, conts, mix=None, tol=0.01, screen=None, n
 
 def _individual_screened(self, requests, conts, tol=0.01, screen=None):
     """individual() through capacity_screened; each request gets its own DC ranking (plus the shared recent fails)."""
+    conts = self.keep(conts)
     out = []
     for r in requests:
         sc = Screen(self.dc_rank([r], conts, combos=[np.ones(1)]))

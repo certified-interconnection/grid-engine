@@ -340,6 +340,30 @@ for c, n in GRIDS:
         rows.append(row)
 table(["grid", "season", "P1", "P1+P7"], rows)
 
+W("### G0c. Every map row was measured against the kept set, and no binding case was a dropped outage")
+W("The 2026-11-30 audit failure: the IEEE 300 map recorded 202 of 300 summer-load buses at 0 MW with the binding case"
+  " among the dropped outages (100176, 100181, 100180, 100115). Each row now records `n_kept`, the number of outages"
+  " it was measured against, so this table can check every row against the season's drop list.")
+W("")
+rows = []
+for c, n in GRIDS:
+    mp_ = G[c][0]
+    if not mp_ or not mp_.get("map"):
+        continue
+    dd = mp_.get("dropped_contingencies") or {}
+    for s in SEAS:
+        v = (dd.get(s) or {}).get("P1")
+        if not v:
+            continue
+        m = [x for x in mp_["map"] if x["season"] == s and x["kind"] == "gen"]
+        drop_ids = {int(i) for d in v["contingency"] for i in (d if isinstance(d, list) else [d])}
+        bad = sum(1 for x in m if x["P1"]["binding"] not in (None, "base")
+                  and (set(x["P1"]["binding"]["contingency"]) & drop_ids))
+        rows.append([n, SEAS[s], len(m), sum(x.get("n_kept", v["n_kept"]) == v["n_kept"] for x in m),
+                     bad, v["n_kept"], v["n_dropped"]])
+table(["grid", "season", "gen map rows", "rows measured on the kept set", "rows binding a dropped outage",
+       "kept outages", "dropped"], rows)
+
 W("### G1. Bus capacity lost to single outages (median over buses, N-0 vs P1)")
 rows = []
 for kind in ("gen", "load"):

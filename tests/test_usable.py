@@ -86,3 +86,25 @@ def test_case300_summer_capacity_is_not_zero(eng300, bus):
     c = cs.capacity(req, keep, tol=0.02)
     assert c["mw"] > 0
     assert cs.secure(req, [c["t"]], keep)[0]                 # the answer passes the full retained set
+
+
+@pytest.mark.parametrize("bus", [4, 153])                     # buses that were 0 MW in the wrong map
+@pytest.mark.parametrize("kind", ["gen", "load"])
+def test_no_binding_contingency_is_ever_dropped(eng300, bus, kind):
+    """The map path's failure of 2026-11-30: 202 of 300 summer-load buses scored 0 MW and the binding case was
+    often one of the dropped outages (100176, 100181, 100180, 100115). The rule is now structural: whatever set a
+    caller passes, CapacityStudy measures against the usable part only, so a raw set and the kept set give the same
+    answer and the binding case is never one that was dropped. Every answer is checked against the retained set."""
+    E = eng300["summer_peak"]
+    raw = p1(E.branches)
+    cs = CapacityStudy(E, [bus], share_baseline=True)
+    keep, dropped = usable_contingencies(cs, raw)
+    dropped_ids = {i for d in dropped for i in d["contingency"]}
+    assert cs.keep(raw) == keep and cs.dropped_ids == dropped_ids
+    req = [dict(bus=bus, mw=500.0, kind=kind)]
+    c_raw = cs.capacity_screened(req, raw, tol=0.02)          # raw set: what the old map path passed
+    c_kept = cs.capacity_screened(req, keep, tol=0.02)
+    assert c_raw["mw"] == c_kept["mw"]
+    b = c_raw["binding"]
+    assert b is None or b == "base" or not (set(b["contingency"]) & dropped_ids)
+    assert cs.secure(req, [c_raw["t"]], raw)[0]              # the answer passes every retained case

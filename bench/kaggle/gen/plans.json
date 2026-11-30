@@ -17,7 +17,7 @@
    "--screen=1",
    "--recheck=1",
    "--nomap=1",
-   "--budget=14400",
+   "--budget=7200",
    "--out=results/capacity_case300.json"
   ],
   [
@@ -65,7 +65,7 @@
    "--screen=1",
    "--recheck=1",
    "--nomap=1",
-   "--budget=16200",
+   "--budget=28800",
    "--out=results/capacity_case_ACTIVSg2000.json"
   ],
   [
@@ -79,7 +79,7 @@
    "case_ACTIVSg2000",
    "{n}",
    "--screen=1",
-   "--budget=2700"
+   "--budget=5400"
   ]
  ],
  "tx_map": [
@@ -90,8 +90,16 @@
    "{n}",
    "--buses=150",
    "--screen=1",
-   "--budget=16200",
+   "--budget=27000",
    "--out=results/capacity_case_ACTIVSg2000_map.json"
+  ],
+  [
+   "bench/cluster_baselines.py",
+   "case_ACTIVSg2000",
+   "{n}",
+   "--screen=1",
+   "--src=results/capacity_case_ACTIVSg2000_map.json",
+   "--out=results/baselines_case_ACTIVSg2000_map.json"
   ]
  ]
 }

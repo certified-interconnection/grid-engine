@@ -99,13 +99,15 @@ def map_job(a):
     season, bus, kind, mw_max = a
     E = engines()[season]
     cs = CapacityStudy(E, [bus], share_baseline=SCREEN, cache_cases=SCREEN)
+    p1_keep = usable(season, ("P1",))["P1"][0]
     out = {}
-    for name, conts in (("N0", []), ("P1", usable(season, ("P1",))["P1"][0])):
+    for name, conts in (("N0", []), ("P1", p1_keep)):
         req = [dict(bus=bus, mw=mw_max, kind=kind)]
         c = (cs.capacity_screened(req, conts, tol=0.02) if SCREEN and name == "P1"
              else cs.capacity(req, conts, tol=0.02))
         out[name] = dict(mw=c["mw"], capped=bool(c.get("censored")), binding=c["binding"])
-    return dict(season=season, bus=bus, kind=kind, **out)
+    # n_kept: the outages this row was measured against (the report audits every row against it)
+    return dict(season=season, bus=bus, kind=kind, n_kept=len(p1_keep), **out)
 
 
 def cluster_requests(seed, season, total_load):
@@ -156,6 +158,7 @@ def cluster_job(a):
         res["max_hops"] = spec["max_hops"]
     for name in SETS:
         conts = usable(season)[name][0]
+        res.setdefault("n_kept", {})[name] = len(conts)
         if SCREEN:
             scr = Screen(cs.dc_rank(reqs, conts))
             ind = cs.individual_screened(reqs, conts, screen=scr)
