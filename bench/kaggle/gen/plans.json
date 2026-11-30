@@ -92,14 +92,6 @@
    "--screen=1",
    "--budget=16200",
    "--out=results/capacity_case_ACTIVSg2000_map.json"
-  ],
-  [
-   "bench/cluster_baselines.py",
-   "case_ACTIVSg2000",
-   "{n}",
-   "--screen=1",
-   "--src=results/capacity_case_ACTIVSg2000_map.json",
-   "--out=results/baselines_case_ACTIVSg2000_map.json"
   ]
  ]
 }

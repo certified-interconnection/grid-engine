@@ -298,9 +298,10 @@ W("The same Step 2 and Step 3 experiments on three grids. IEEE 118 and IEEE 300:
   "sampled buses for the map, clusters with real PJM active-queue sizes, co-located (`--queue=1`, "
   "`bench/queue_requests.py`). Large runs use the screened mode (most-at-risk outages first); a request set is only "
   "declared secure after every outage of the set has been solved in AC, and with `--recheck=1` every final cluster "
-  "answer is solved again on the full set by a fresh, unscreened study. Outages that do not converge before any request "
-  "is added are not charged to the requests (see `CapacityStudy._ok`); their counts are in each cluster's `baseline` "
-  "field. A dash means the run did not produce that number.")
+  "answer is solved again on the full set by a fresh, unscreened study. Outages the no-request grid already fails "
+  "(no AC solution, or converged but already insecure) are dropped before any request is added "
+  "(`gridengine.capacity.usable_contingencies`) and counted per season in G0b, so every answer here is measured "
+  "against a set the grid as it is can pass. A dash means the run did not produce that number.")
 W("")
 G = {c: gen_files(c) for c, _ in GRIDS}
 W("### G0. What ran on each grid")
