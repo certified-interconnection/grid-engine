@@ -318,11 +318,13 @@ for c, n in GRIDS:
                  ("yes" if caps and all(B for _, _, B in caps) else "no")])
 table(["grid", "Step 2 bus map", "Step 2 clusters", "Step 3 options", "DC baselines"], rows)
 
-W("### G0b. Outages dropped before any request (no AC solution on the grid as it is)")
-W("A contingency whose no-request AC power flow has no solution cannot be secured by any admitted set, so it is "
-  "dropped before any request is added (`gridengine.capacity.usable_contingencies`); keeping it zeroed every bus on "
-  "IEEE 300 summer. Cases that converge but are already insecure are kept and charged only for what a request causes "
-  "or worsens. Counts are per season and set, from each grid's `dropped_contingencies` field.")
+W("### G0b. Outages dropped before any request (no AC solution, or already insecure on the grid as it is)")
+W("A contingency the no-request grid already fails cannot be secured by any admitted set, so it is dropped before "
+  "any request is added (`gridengine.capacity.usable_contingencies`): either its AC power flow has no solution, or it "
+  "converges with a thermal or voltage violation. Keeping them zeroed every bus on IEEE 300 summer (16 outages with "
+  "no solution plus 17 already insecure after the diverged ones were counted). Every reported capacity, admitted set "
+  "and re-check in this section is measured against what is left. Counts are per season and set, from each grid's "
+  "`dropped_contingencies` field.")
 W("")
 rows = []
 for c, n in GRIDS:
@@ -332,7 +334,8 @@ for c, n in GRIDS:
         row = [n, SEAS[s]]
         for cond in ("P1", "P1+P7"):
             v = (dd.get(s) or {}).get(cond)
-            row.append("-" if v is None else f"{v['n_dropped']} dropped, {v['n_kept']} kept")
+            row.append("-" if v is None else (f"{v['n_dropped']} dropped ({v.get('n_no_solution', 0)} no solution, "
+                                              f"{v.get('n_insecure', 0)} insecure), {v['n_kept']} kept"))
         rows.append(row)
 table(["grid", "season", "P1", "P1+P7"], rows)
 
