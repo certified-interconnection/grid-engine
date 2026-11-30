@@ -1,0 +1,29 @@
+{
+ "case": "case_ACTIVSg10k",
+ "n_sample": 0,
+ "n_rating": 0,
+ "chunk": 100,
+ "power_grid_model": "1.13.217",
+ "seasons": {},
+ "security_rule": "no branch above its rating and every voltage inside the engine band (0.90, 1.10) pu",
+ "incremental_rule": "secure, or the base case was already insecure and this outage makes nothing worse (tolerance 0.005 on loading and on voltage)",
+ "n_bus": 10000,
+ "n_branch": 12706,
+ "total_load_mw": 150916.9,
+ "n_shifted_branches": 5,
+ "angle_reparameterization": {
+  "rule": "shift_new = BR_SHIFT - (a0_f - a0_t) with a0 the DC angle field of the case; exact, the AC model and every branch flow are unchanged, and a power flow of the returned case has solution angles a_new where the original case has a_new + a0",
+  "a0_range_deg": [
+   -21.63,
+   104.88
+  ]
+ },
+ "p1_count": 8729,
+ "n_engine_branches": 12706,
+ "failed": {
+  "stage": "build",
+  "error": "IterationDiverge",
+  "message": "Iteration failed to converge after 30 iterations! Max deviation: 21817.10970443072, error tolerance: 1e-08.\n\nTry validate_input_data() or validate_batch_data() to validate your data.\n",
+  "traceback": " ~~~~~~~~~~~~~~~~~~~~^\n        calculation_type=calculation_type,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        experimental_features=experimental_features,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/power_grid_model/_core/power_grid_model.py\", line 362, in _calculate_impl\n    self._handle_errors(\n    ~~~~~~~~~~~~~~~~~~~^\n        continue_on_batch_error=continue_on_batch_error,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        batch_size=batch_size,\n        ^^^^^^^^^^^^^^^^^^^^^^\n        decode_error=decode_error,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/power_grid_model/_core/power_grid_model.py\", line 294, in _handle_errors\n    self._batch_error = handle_errors(\n                        ~~~~~~~~~~~~~^\n        continue_on_batch_error=continue_on_batch_error,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        batch_size=batch_size,\n        ^^^^^^^^^^^^^^^^^^^^^^\n        decode_error=decode_error,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/power_grid_model/_core/error_handling.py\", line 226, in handle_errors\n    raise error\npower_grid_model._core.errors.IterationDiverge: Iteration failed to converge after 30 iterations! Max deviation: 21817.10970443072, error tolerance: 1e-08.\n\nTry validate_input_data() or validate_batch_data() to validate your data.\n\n"
+ }
+}

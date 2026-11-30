@@ -40,9 +40,12 @@ def q(x):
 
 def main():
     t0 = time.time()
-    case, a0 = reparameterize_shifts(load_case(CASE))
+    pub = load_case(CASE)                     # the case as published: PYPOWER is run on this one
+    case, a0 = reparameterize_shifts(pub)     # the exact reparameterization the engine solves
     out = dict(case=CASE, season=SEASON, n_sample=0, p1_count=None,
                sample_seed=0, power_grid_model=pgm_version,
+               pypower_runs="the published case, so the angles compared are the published angles; the engine case "
+                            "is the shift reparameterization of the same grid",
                angle_reparameterization=dict(rule="shift_new = BR_SHIFT - (a0_f - a0_t), exact",
                                              a0_range_deg=[round(float(a0.min()), 2), round(float(a0.max()), 2)]))
     try:
@@ -59,6 +62,7 @@ def main():
     conts = [P1[i] for i in idx]
     eng = Engine(apply_season(case, SEASON))
     c = eng.case
+    ref_case = apply_season(pub, SEASON)              # same loads, published shifts: what PYPOWER solves
     ref = int(np.nonzero(c["bus"][:, 1] == 3)[0][0])
     on = np.nonzero(c["branch"][:, 10] > 0)[0]        # engine branch k <-> case branch row on[k]
 
@@ -71,7 +75,8 @@ def main():
     dv, da, both, pgm_only, pyp_only, neither = [], [], 0, 0, 0, 0
     t = time.perf_counter()
     for s, cont in enumerate(conts):
-        ppc = dict(version="2", baseMVA=c["baseMVA"], bus=c["bus"].copy(), gen=c["gen"].copy(), branch=c["branch"].copy())
+        ppc = dict(version="2", baseMVA=ref_case["baseMVA"], bus=ref_case["bus"].copy(),
+                   gen=ref_case["gen"].copy(), branch=ref_case["branch"].copy())
         ppc["bus"][:, 0] += 1; ppc["gen"][:, 0] += 1; ppc["branch"][:, 0] += 1; ppc["branch"][:, 1] += 1
         for bi in cont:
             ppc["branch"][on[bi], 10] = 0
