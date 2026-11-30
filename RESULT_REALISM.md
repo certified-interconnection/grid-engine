@@ -221,13 +221,13 @@ The two cluster headlines pooled over the three seasons in 1c and 1d, split by s
 | slack | P1 | summer peak | 8 | 76.4% | [10.3, 310.6] | 12.5% [2.2, 47.1] |
 | slack | P1 | winter peak | 8 | 21.4% | [3.6, 40.5] | 25.0% [7.1, 59.1] |
 | slack | P1 | light load | 8 | 8.6% | [0.0, 18.6] | 0.0% [0.0, 32.4] |
-| slack | P1+P7 | summer peak | 8 | 367.0% | n/a | 12.5% [2.2, 47.1] |
+| slack | P1+P7 | summer peak | 8 | 367.0% | [0.0, 666.7] | 12.5% [2.2, 47.1] |
 | slack | P1+P7 | winter peak | 8 | 98.5% | [16.9, 287.5] | 0.0% [0.0, 32.4] |
 | slack | P1+P7 | light load | 8 | 25.2% | [4.1, 62.9] | 0.0% [0.0, 32.4] |
 | merit | P1 | summer peak | 8 | 52.1% | [3.3, 204.2] | 12.5% [2.2, 47.1] |
 | merit | P1 | winter peak | 8 | 52.0% | [6.0, 199.8] | 12.5% [2.2, 47.1] |
 | merit | P1 | light load | 8 | 3.5% | [0.0, 8.1] | 12.5% [2.2, 47.1] |
-| merit | P1+P7 | summer peak | 8 | 567.8% | n/a | 25.0% [7.1, 59.1] |
+| merit | P1+P7 | summer peak | 8 | 567.8% | [109.5, 1470.1] | 25.0% [7.1, 59.1] |
 | merit | P1+P7 | winter peak | 8 | 68.6% | [20.9, 225.9] | 0.0% [0.0, 32.4] |
 | merit | P1+P7 | light load | 8 | 24.0% | [3.4, 68.1] | 12.5% [2.2, 47.1] |
 | q_limits | P1 | summer peak | 8 | 41.2% | [8.1, 140.4] | 12.5% [2.2, 47.1] |

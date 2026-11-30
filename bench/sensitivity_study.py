@@ -182,12 +182,17 @@ def boot_median(x, B=2000, seed=0):
 
 
 def boot_ratio(a, b, B=2000, seed=0):
-    """Bootstrap interval for sum(a) / sum(b) - 1 over the same resampled rows."""
+    """Bootstrap interval for sum(a) / sum(b) - 1 over the same resampled rows. A resample whose first-come total is
+    zero (possible when a cluster admitted nothing) has no ratio, so it is dropped instead of turning the interval into
+    nan. The number of draws used is not reported; any cell with such clusters has a wide interval anyway."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     if len(a) == 0:
         return (float("nan"),) * 2
     i = _idx(len(a), B, seed)
-    return _pct(np.sum(a[i], axis=1) / np.sum(b[i], axis=1) - 1.0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        r = np.sum(a[i], axis=1) / np.sum(b[i], axis=1) - 1.0
+    r = r[np.isfinite(r)]
+    return _pct(r) if len(r) else (float("nan"),) * 2
 
 
 def boot_sum_diff(a, b, B=2000, seed=0):
