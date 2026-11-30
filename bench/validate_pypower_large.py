@@ -41,7 +41,19 @@ def q(x):
 def main():
     t0 = time.time()
     case, a0 = reparameterize_shifts(load_case(CASE))
-    eng = Engine(case, rating_sample=500)
+    out = dict(case=CASE, season=SEASON, n_sample=0, p1_count=None,
+               sample_seed=0, power_grid_model=pgm_version,
+               angle_reparameterization=dict(rule="shift_new = BR_SHIFT - (a0_f - a0_t), exact",
+                                             a0_range_deg=[round(float(a0.min()), 2), round(float(a0.max()), 2)]))
+    try:
+        eng = Engine(case, rating_sample=500)
+    except Exception as ex:
+        # A grid Power Grid Model cannot solve still gets a JSON: the failure is the result, never a crash.
+        out["failed"] = dict(stage="build", error=type(ex).__name__, message=str(ex)[:400])
+        os.makedirs("results", exist_ok=True)
+        json.dump(out, open(f"results/validate_pypower_large_{CASE}.json", "w"), indent=1)
+        print("FAILED to build", CASE, type(ex).__name__, str(ex)[:200], flush=True)
+        return
     P1 = p1(eng.branches)
     idx = np.sort(np.random.default_rng(0).choice(len(P1), size=min(NS, len(P1)), replace=False))
     conts = [P1[i] for i in idx]
@@ -50,10 +62,7 @@ def main():
     ref = int(np.nonzero(c["bus"][:, 1] == 3)[0][0])
     on = np.nonzero(c["branch"][:, 10] > 0)[0]        # engine branch k <-> case branch row on[k]
 
-    out = dict(case=CASE, season=SEASON, n_sample=len(conts), p1_count=len(P1),
-               sample_seed=0, ratings=eng.ratings, q_limits=eng.q_limits, power_grid_model=pgm_version,
-               angle_reparameterization=dict(rule="shift_new = BR_SHIFT - (a0_f - a0_t), exact",
-                                             a0_range_deg=[round(float(a0.min()), 2), round(float(a0.max()), 2)]))
+    out.update(n_sample=len(conts), p1_count=len(P1), ratings=eng.ratings, q_limits=eng.q_limits)
     t = time.perf_counter()
     o, failed = eng.run(update=eng._update(conts), n=len(conts), tol=1e-10)
     out["pgm_seconds"] = round(time.perf_counter() - t, 2)

@@ -4,16 +4,23 @@
   ["bench/timing_probe.py", "case_ACTIVSg10k", "case_ACTIVSg25k"]
  ],
  "scale": [
-  ["bench/engine_scaling.py", "case_ACTIVSg2000", "0", "0", "100"],
   ["bench/engine_scaling.py", "case_ACTIVSg10k", "0", "500", "100"],
+  ["bench/engine_scaling.py", "case_ACTIVSg25k", "3000", "500", "100"],
+  ["bench/validate_pypower_large.py", "case_ACTIVSg25k", "200", "summer_peak", "100"],
   ["bench/validate_pypower_large.py", "case_ACTIVSg10k", "200", "summer_peak", "100"],
-  ["bench/engine_scaling.py", "case_ACTIVSg25k", "3000", "500", "100"]
+  ["bench/figures_large.py"]
  ],
  "scale10k": [
   ["bench/engine_scaling.py", "case_ACTIVSg10k", "0", "500", "100"]
  ],
  "queue": [
   ["bench/queue_study_large.py", "case_ACTIVSg25k", "8", "0", "50", "100", "5000"]
+ ],
+ "queueA": [
+  ["bench/queue_study_large.py", "case_ACTIVSg25k", "3", "0", "50", "100", "5000"]
+ ],
+ "queueB": [
+  ["bench/queue_study_large.py", "case_ACTIVSg25k", "3", "3", "50", "100", "5000"]
  ],
  "queue10k": [
   ["bench/queue_study_large.py", "case_ACTIVSg10k", "20", "0", "50", "100", "0"]

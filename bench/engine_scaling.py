@@ -37,6 +37,8 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from gridengine import Engine, SEASONS, apply_season, load_case, p1
 from gridengine.cases import reparameterize_shifts
+from gridengine.contingencies import branch_table
+from gridengine.engine import _convert
 from power_grid_model import __version__ as pgm_version
 
 CASE = sys.argv[1]
@@ -80,6 +82,10 @@ def main():
              "every branch flow are unchanged, and a power flow of the returned case has solution angles a_new "
              "where the original case has a_new + a0",
         a0_range_deg=[round(float(a0.min()), 2), round(float(a0.max()), 2)])
+    # Count the P1 set without solving anything, so a grid whose published case cannot be solved still reports it.
+    pre = branch_table(_convert(case))
+    out["p1_count"] = len(p1(pre))
+    out["n_engine_branches"] = len(pre)
     try:
         t = time.perf_counter()
         base = Engine(case, rating_sample=(NR or None))
