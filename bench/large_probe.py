@@ -60,10 +60,15 @@ def solve(case, a0=None):
         return dict(ok=False, error=type(ex).__name__)
 
 
+def branch_mva(branch):
+    """Apparent power at each end of a MATPOWER branch result (columns 13,14 and 15,16 are PF,QF and PT,QT)."""
+    return np.maximum(np.hypot(branch[:, 13], branch[:, 14]), np.hypot(branch[:, 15], branch[:, 16]))
+
+
 def deviation(r, ref):
     """How far a solved variant is from the published PYPOWER solution."""
     on = ref["branch"][:, 10] > 0
-    s0 = np.hypot(ref["branch"][:, 13], ref["branch"][:, 15])[on]
+    s0 = branch_mva(ref["branch"])[on]
     rate = ref["branch"][on, 5]
     rated = rate > 0
     loading = r["s"] / np.maximum(rate, 1e-9)
@@ -83,7 +88,7 @@ def main():
         rate = case["branch"][on, 5]
         r, ok = pypower(case)
         refs[name] = r
-        s = np.hypot(r["branch"][:, 13], r["branch"][:, 15])[on]
+        s = branch_mva(r["branch"])[on]
         res["cases"][name] = dict(
             n_bus=int(case["bus"].shape[0]), n_branch=int(case["branch"].shape[0]),
             n_shifted=int((case["branch"][:, 9] != 0).sum()), n_unrated=int((rate <= 0).sum()),
@@ -107,7 +112,7 @@ def main():
                               x_pu=float(pub["branch"][r_, 3]), rate_a=float(pub["branch"][r_, 5]),
                               shift_deg=float(pub["branch"][r_, 9])) for r_ in SHIFTED]
     att["pypower_published"] = dict(deviation=deviation(
-        dict(ok=True, u=ref["bus"][:, 7], s=np.hypot(ref["branch"][:, 13], ref["branch"][:, 15])[ref["branch"][:, 10] > 0]),
+        dict(ok=True, u=ref["bus"][:, 7], s=branch_mva(ref["branch"])[ref["branch"][:, 10] > 0]),
         ref))
     att["note"] = ("Power Grid Model is run through gridengine.cases.reparameterize_shifts, which is exact (it only "
                    "moves the angle reference of each branch, so the AC model and its flows are unchanged). Every "

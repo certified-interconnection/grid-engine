@@ -12,9 +12,9 @@
     0.9572,
     1.089
    ],
-   "pypower_max_abs_s_mva": 3918.9,
-   "pypower_rated_branches_over_100": 34,
-   "pypower_max_loading_rated": 1.1436,
+   "pypower_max_abs_s_mva": 3530.5,
+   "pypower_rated_branches_over_100": 18,
+   "pypower_max_loading_rated": 15.8681,
    "pypower_va_range_deg": [
     -90.42,
     17.32
@@ -31,9 +31,9 @@
     0.9643,
     1.0903
    ],
-   "pypower_max_abs_s_mva": 3396.5,
-   "pypower_rated_branches_over_100": 156,
-   "pypower_max_loading_rated": 1.2912,
+   "pypower_max_abs_s_mva": 2411.0,
+   "pypower_rated_branches_over_100": 2,
+   "pypower_max_loading_rated": 3.9265,
    "pypower_va_range_deg": [
     -102.71,
     29.17
@@ -87,8 +87,8 @@
    "deviation": {
     "max_dvm_pu": 0.0,
     "max_ds_mva": 0.0,
-    "rated_branches_over_100": 34,
-    "max_loading_rated": 1.1436,
+    "rated_branches_over_100": 18,
+    "max_loading_rated": 15.8681,
     "vmin": 0.9572,
     "vmax": 1.089
    }
@@ -134,7 +134,7 @@
    "ok": true,
    "error": null,
    "max_dvm_pu": 0.04253,
-   "max_ds_mva": 4849.1,
+   "max_ds_mva": 1404.5,
    "rated_branches_over_100": 105,
    "max_loading_rated": 22.1808,
    "vmin": 0.9572,
@@ -144,7 +144,7 @@
    "ok": true,
    "error": null,
    "max_dvm_pu": 0.03168,
-   "max_ds_mva": 4849.1,
+   "max_ds_mva": 1404.5,
    "rated_branches_over_100": 107,
    "max_loading_rated": 22.1809,
    "vmin": 0.9572,
