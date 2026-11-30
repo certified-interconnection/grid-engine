@@ -1,0 +1,154 @@
+{
+ "power_grid_model": "1.13.217",
+ "cases": {
+  "case_ACTIVSg10k": {
+   "n_bus": 10000,
+   "n_branch": 12706,
+   "n_shifted": 5,
+   "n_unrated": 2462,
+   "total_load_mw": 150916.9,
+   "pypower_converged": true,
+   "pypower_vm_range": [
+    0.9572,
+    1.089
+   ],
+   "pypower_max_abs_s_mva": 3918.9,
+   "pypower_rated_branches_over_100": 34,
+   "pypower_max_loading_rated": 1.1436,
+   "pypower_va_range_deg": [
+    -90.42,
+    17.32
+   ]
+  },
+  "case_ACTIVSg25k": {
+   "n_bus": 25000,
+   "n_branch": 32230,
+   "n_shifted": 0,
+   "n_unrated": 8899,
+   "total_load_mw": 234527.5,
+   "pypower_converged": true,
+   "pypower_vm_range": [
+    0.9643,
+    1.0903
+   ],
+   "pypower_max_abs_s_mva": 3396.5,
+   "pypower_rated_branches_over_100": 156,
+   "pypower_max_loading_rated": 1.2912,
+   "pypower_va_range_deg": [
+    -102.71,
+    29.17
+   ]
+  }
+ },
+ "activsg10k_attempts": {
+  "shift_rows": [
+   {
+    "row": 1087,
+    "from_bus": 783,
+    "to_bus": 787,
+    "x_pu": 0.001108,
+    "rate_a": 0.0,
+    "shift_deg": -12.0
+   },
+   {
+    "row": 7087,
+    "from_bus": 5581,
+    "to_bus": 5589,
+    "x_pu": 0.000963,
+    "rate_a": 7500.0,
+    "shift_deg": -7.696
+   },
+   {
+    "row": 9693,
+    "from_bus": 7612,
+    "to_bus": 7616,
+    "x_pu": 0.024164,
+    "rate_a": 847.81,
+    "shift_deg": -20.0
+   },
+   {
+    "row": 12559,
+    "from_bus": 9857,
+    "to_bus": 9865,
+    "x_pu": 0.001237,
+    "rate_a": 0.0,
+    "shift_deg": -26.0
+   },
+   {
+    "row": 12560,
+    "from_bus": 9857,
+    "to_bus": 9865,
+    "x_pu": 0.001237,
+    "rate_a": 0.0,
+    "shift_deg": -26.0
+   }
+  ],
+  "pypower_published": {
+   "deviation": {
+    "max_dvm_pu": 0.0,
+    "max_ds_mva": 0.0,
+    "rated_branches_over_100": 34,
+    "max_loading_rated": 1.1436,
+    "vmin": 0.9572,
+    "vmax": 1.089
+   }
+  },
+  "note": "Power Grid Model is run through gridengine.cases.reparameterize_shifts, which is exact (it only moves the angle reference of each branch, so the AC model and its flows are unchanged). Every attempt on the published case raises SparseMatrixError from the factorization, or IterationDiverge when one shift is removed. Zeroing the shifts is not an equivalent model: it moves voltages and flows far more than the published solution, so no security number is reported for this grid.",
+  "variants": {
+   "published_for_flat_start": {
+    "ok": false,
+    "error": "SparseMatrixError"
+   },
+   "published_reparameterized_with_pypower_angles": {
+    "ok": false,
+    "error": "SparseMatrixError"
+   },
+   "published_reparameterized_with_dc_angles": {
+    "ok": false,
+    "error": "SparseMatrixError"
+   }
+  },
+  "one_shift_at_a_time": {
+   "1087": {
+    "ok": true,
+    "error": null
+   },
+   "7087": {
+    "ok": false,
+    "error": "SparseMatrixError"
+   },
+   "9693": {
+    "ok": true,
+    "error": null
+   },
+   "12559": {
+    "ok": false,
+    "error": "SparseMatrixError"
+   },
+   "12560": {
+    "ok": true,
+    "error": null
+   }
+  },
+  "shifts_zeroed_on_all_five": {
+   "ok": true,
+   "error": null,
+   "max_dvm_pu": 0.04253,
+   "max_ds_mva": 4849.1,
+   "rated_branches_over_100": 105,
+   "max_loading_rated": 22.1808,
+   "vmin": 0.9572,
+   "vmax": 1.089
+  },
+  "shifts_zeroed_on_the_three_that_block": {
+   "ok": true,
+   "error": null,
+   "max_dvm_pu": 0.03168,
+   "max_ds_mva": 4849.1,
+   "rated_branches_over_100": 107,
+   "max_loading_rated": 22.1809,
+   "vmin": 0.9572,
+   "vmax": 1.089
+  }
+ }
+}
