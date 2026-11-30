@@ -12,8 +12,8 @@
    "converged": 2756,
    "secure_share": 0.9917,
    "secure_incremental_share": 0.9917,
-   "seconds": 664.93,
-   "ms_per_case": 241.27,
+   "seconds": 95.65,
+   "ms_per_case": 34.71,
    "overloaded_cases": 20,
    "low_voltage_cases": 2,
    "high_voltage_cases": 1,
@@ -24,7 +24,49 @@
     "vmax": 1.04,
     "max_loading": 0.9242
    },
-   "season_seconds": 665.4
+   "season_seconds": 95.7
+  },
+  "winter_peak": {
+   "n": 2756,
+   "secure": 2755,
+   "secure_incremental": 2755,
+   "converged": 2756,
+   "secure_share": 0.9996,
+   "secure_incremental_share": 0.9996,
+   "seconds": 95.88,
+   "ms_per_case": 34.79,
+   "overloaded_cases": 0,
+   "low_voltage_cases": 0,
+   "high_voltage_cases": 1,
+   "base_case": {
+    "converged": true,
+    "secure": true,
+    "vmin": 0.9803,
+    "vmax": 1.0421,
+    "max_loading": 0.8302
+   },
+   "season_seconds": 95.9
+  },
+  "light_load": {
+   "n": 2756,
+   "secure": 2755,
+   "secure_incremental": 2755,
+   "converged": 2756,
+   "secure_share": 0.9996,
+   "secure_incremental_share": 0.9996,
+   "seconds": 90.88,
+   "ms_per_case": 32.98,
+   "overloaded_cases": 0,
+   "low_voltage_cases": 0,
+   "high_voltage_cases": 1,
+   "base_case": {
+    "converged": true,
+    "secure": true,
+    "vmin": 0.99,
+    "vmax": 1.0605,
+    "max_loading": 0.5682
+   },
+   "season_seconds": 90.9
   }
  },
  "security_rule": "no branch above its rating and every voltage inside the engine band (0.90, 1.10) pu",
@@ -40,13 +82,14 @@
    41.73
   ]
  },
- "build_seconds": 0.1,
+ "p1_count": 2756,
+ "n_engine_branches": 3206,
+ "build_seconds": 0.0,
  "ratings": "published",
  "q_limits": false,
  "unrated_branches": 0,
- "p1_count": 2756,
- "n_engine_branches": 3206,
  "p1_run": 2756,
  "p1_sampled": false,
- "p1_sample_seed": 0
+ "p1_sample_seed": 0,
+ "wall_seconds": 283.4
 }

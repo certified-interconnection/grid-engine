@@ -7,14 +7,14 @@
  "seasons": {
   "summer_peak": {
    "n": 322,
-   "secure": 289,
-   "secure_incremental": 289,
-   "converged": 306,
-   "secure_share": 0.8975,
-   "secure_incremental_share": 0.8975,
-   "seconds": 9.16,
-   "ms_per_case": 28.44,
-   "overloaded_cases": 0,
+   "secure": 294,
+   "secure_incremental": 294,
+   "converged": 314,
+   "secure_share": 0.913,
+   "secure_incremental_share": 0.913,
+   "seconds": 0.81,
+   "ms_per_case": 2.51,
+   "overloaded_cases": 3,
    "low_voltage_cases": 16,
    "high_voltage_cases": 2,
    "base_case": {
@@ -24,17 +24,17 @@
     "vmax": 1.0735,
     "max_loading": 0.7
    },
-   "season_seconds": 9.2
+   "season_seconds": 0.8
   },
   "winter_peak": {
    "n": 322,
-   "secure": 296,
-   "secure_incremental": 296,
-   "converged": 312,
-   "secure_share": 0.9193,
-   "secure_incremental_share": 0.9193,
-   "seconds": 18.39,
-   "ms_per_case": 57.11,
+   "secure": 302,
+   "secure_incremental": 302,
+   "converged": 318,
+   "secure_share": 0.9379,
+   "secure_incremental_share": 0.9379,
+   "seconds": 0.8,
+   "ms_per_case": 2.49,
    "overloaded_cases": 4,
    "low_voltage_cases": 15,
    "high_voltage_cases": 3,
@@ -45,7 +45,7 @@
     "vmax": 1.0735,
     "max_loading": 0.7107
    },
-   "season_seconds": 18.4
+   "season_seconds": 0.8
   },
   "light_load": {
    "n": 322,
@@ -54,8 +54,8 @@
    "converged": 322,
    "secure_share": 0.9565,
    "secure_incremental_share": 0.9565,
-   "seconds": 8.01,
-   "ms_per_case": 24.89,
+   "seconds": 0.74,
+   "ms_per_case": 2.29,
    "overloaded_cases": 8,
    "low_voltage_cases": 7,
    "high_voltage_cases": 4,
@@ -66,7 +66,7 @@
     "vmax": 1.0927,
     "max_loading": 0.7539
    },
-   "season_seconds": 8.1
+   "season_seconds": 0.7
   }
  },
  "security_rule": "no branch above its rating and every voltage inside the engine band (0.90, 1.10) pu",
@@ -82,14 +82,14 @@
    56.63
   ]
  },
- "build_seconds": 15.8,
+ "p1_count": 322,
+ "n_engine_branches": 411,
+ "build_seconds": 0.8,
  "ratings": "synthetic: worst N-1 flow / 0.7 for 411 unrated branches",
  "q_limits": false,
  "unrated_branches": 0,
- "p1_count": 322,
- "n_engine_branches": 411,
  "p1_run": 322,
  "p1_sampled": false,
  "p1_sample_seed": 0,
- "wall_seconds": 88.4
+ "wall_seconds": 3.9
 }

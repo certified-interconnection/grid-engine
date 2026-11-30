@@ -1,0 +1,38 @@
+{
+ "case": "case_ACTIVSg25k",
+ "season": "summer_peak",
+ "n_sample": 200,
+ "p1_count": 21290,
+ "sample_seed": 0,
+ "power_grid_model": "1.13.217",
+ "pypower_runs": "the published case, so the angles compared are the published angles; the engine case is the shift reparameterization of the same grid",
+ "angle_reparameterization": {
+  "rule": "shift_new = BR_SHIFT - (a0_f - a0_t), exact",
+  "a0_range_deg": [
+   -12.25,
+   147.65
+  ]
+ },
+ "ratings": "published",
+ "q_limits": false,
+ "pgm_seconds": 45.07,
+ "pgm_ms_per_case": 225.35,
+ "pypower_seconds": 152.5,
+ "compared": 200,
+ "converged_pgm_only": 0,
+ "converged_pypower_only": 0,
+ "converged_neither": 0,
+ "max_dv": {
+  "0.5": 5.651035195342047e-13,
+  "0.9": 7.672973367789382e-13,
+  "0.99": 9.21061005243473e-13,
+  "1.0": 1.0249578963339445e-12
+ },
+ "max_dangle_deg": {
+  "0.5": 9.950262835900503e-11,
+  "0.9": 1.1098428842615249e-10,
+  "0.99": 1.2064639065556547e-10,
+  "1.0": 1.2821033124055248e-10
+ },
+ "seconds": 314.0
+}
