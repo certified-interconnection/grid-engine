@@ -7,7 +7,8 @@
    "{n}",
    "--screen=1",
    "--budget=5400",
-   "--out=results/capacity_case300_map.json"
+   "--out=results/capacity_case300_map.json",
+   "--tolmw=5"
   ],
   [
    "bench/capacity_study.py",
@@ -90,8 +91,10 @@
    "{n}",
    "--buses=150",
    "--screen=1",
-   "--budget=27000",
-   "--out=results/capacity_case_ACTIVSg2000_map.json"
+   "--out=results/capacity_case_ACTIVSg2000_map.json",
+   "--mapcap=2000",
+   "--tolmw=10",
+   "--budget=36000"
   ],
   [
    "bench/cluster_baselines.py",

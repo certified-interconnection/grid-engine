@@ -62,6 +62,7 @@ OUT = flag("out", f"results/capacity_{CASE}.json")
 KMIN = flag("kmin", 5, int)
 KMAX = flag("kmax", 8, int)
 MAPCAP = flag("mapcap", None, float)
+TOLMW = flag("tolmw", None, float)   # map resolution in MW (bisection tolerance = tolmw / mw_max); default 2% of mw_max
 NOMAP = bool(flag("nomap", 0, int))
 RECHECK = bool(flag("recheck", 0, int))
 _E = {}
@@ -115,8 +116,9 @@ def map_job(a):
     out = {}
     for name, conts in (("N0", []), ("P1", p1_keep)):
         req = [dict(bus=bus, mw=mw_max, kind=kind)]
-        c = (cs.capacity_screened(req, conts, tol=0.02) if SCREEN and name == "P1"
-             else cs.capacity(req, conts, tol=0.02))
+        tol = min(0.02, TOLMW / mw_max) if TOLMW else 0.02
+        c = (cs.capacity_screened(req, conts, tol=tol) if SCREEN and name == "P1"
+             else cs.capacity(req, conts, tol=tol))
         out[name] = dict(mw=c["mw"], capped=bool(c.get("censored")), binding=c["binding"])
     # n_kept: the outages this row was measured against (the report audits every row against it)
     return dict(season=season, bus=bus, kind=kind, n_kept=len(p1_keep), **flags, **out)
@@ -215,7 +217,7 @@ def main():
     out = dict()
     if RESUME and os.path.exists(OUT):
         out = json.load(open(OUT))
-    out.update(case=CASE, n_bus=nb, total_load_mw=float(total_load), map_cap_mw=mw_max, ratings=E["base"].ratings,
+    out.update(case=CASE, n_bus=nb, total_load_mw=float(total_load), map_cap_mw=mw_max, map_resolution_mw=(min(0.02, TOLMW / mw_max) if TOLMW else 0.02) * mw_max, ratings=E["base"].ratings,
                q_limits=E["base"].q_limits,
                balance="new generation displaces existing generators pro rata; new load served pro rata",
                seasons=list(seasons), screened=SCREEN, bus_sample=buses, seed=SEED, sets=list(SETS),
