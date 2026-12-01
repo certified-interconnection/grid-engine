@@ -96,10 +96,22 @@ def usable(season, names=("P1", "P1+P7")):
 
 
 def map_job(a):
-    season, bus, kind, mw_max = a
+    """One map row. The main process passes the season's kept P1 set and the season's total load, so a worker can
+    neither measure against another season's outage list nor run on another season's grid without it being recorded:
+    `keep_mismatch` / `season_mismatch` flag any row where the worker's own view disagrees (the main list is used)."""
+    if len(a) == 6:
+        season, bus, kind, mw_max, main_keep, main_load = a
+    else:
+        season, bus, kind, mw_max = a
+        main_keep, main_load = None, None
     E = engines()[season]
     cs = CapacityStudy(E, [bus], share_baseline=SCREEN, cache_cases=SCREEN)
-    p1_keep = usable(season, ("P1",))["P1"][0]
+    own_keep = usable(season, ("P1",))["P1"][0]
+    p1_keep = [tuple(c) for c in main_keep] if main_keep is not None else own_keep
+    flags = {}
+    if main_keep is not None:
+        flags["keep_mismatch"] = sorted(map(tuple, own_keep)) != sorted(p1_keep)
+        flags["season_mismatch"] = abs(float(E.case["bus"][:, 2].sum()) - main_load) > 1e-6
     out = {}
     for name, conts in (("N0", []), ("P1", p1_keep)):
         req = [dict(bus=bus, mw=mw_max, kind=kind)]
@@ -107,7 +119,7 @@ def map_job(a):
              else cs.capacity(req, conts, tol=0.02))
         out[name] = dict(mw=c["mw"], capped=bool(c.get("censored")), binding=c["binding"])
     # n_kept: the outages this row was measured against (the report audits every row against it)
-    return dict(season=season, bus=bus, kind=kind, n_kept=len(p1_keep), **out)
+    return dict(season=season, bus=bus, kind=kind, n_kept=len(p1_keep), **flags, **out)
 
 
 def cluster_requests(seed, season, total_load):
@@ -228,8 +240,10 @@ def main():
 
     ctx = mp.get_context("spawn")
     # seasons and kinds interleaved, so a run cut short by --budget still covers every season (same results)
-    jobs_m = [] if NOMAP else [(s, b, k, mw_max) for b in buses for s in seasons for k in ("gen", "load")
-                               if (s, b, k) not in seen_m]
+    keep_main = {s: [tuple(int(x) for x in c) for c in usable(s, ("P1",))["P1"][0]] for s in seasons}
+    load_main = {s: float(engines()[s].case["bus"][:, 2].sum()) for s in seasons}
+    jobs_m = [] if NOMAP else [(s, b, k, mw_max, keep_main[s], load_main[s]) for b in buses for s in seasons
+                               for k in ("gen", "load") if (s, b, k) not in seen_m]
     print(f"map jobs {len(jobs_m)}, cluster jobs {len(seasons) * NCL}", flush=True)
     with ctx.Pool(NPROC) as p:
         for i, r in enumerate(p.imap_unordered(map_job, jobs_m, chunksize=1), 1):
