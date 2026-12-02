@@ -117,5 +117,17 @@
    "--out=results/capacity_case300_map_keepdiag.json",
    "--tolmw=5"
   ]
+ ],
+ "case300_keepdiag3": [
+  [
+   "bench/capacity_study.py",
+   "case300",
+   "0",
+   "{n}",
+   "--screen=1",
+   "--budget=5400",
+   "--out=results/capacity_case300_map_keepdiag3.json",
+   "--tolmw=5"
+  ]
  ]
 }
