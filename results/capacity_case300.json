@@ -3,6 +3,7 @@
  "n_bus": 300,
  "total_load_mw": 23525.85,
  "map_cap_mw": 3530.0,
+ "map_resolution_mw": 70.60000000000001,
  "ratings": "synthetic: worst N-1 flow / 0.7 for 411 unrated branches",
  "q_limits": false,
  "balance": "new generation displaces existing generators pro rata; new load served pro rata",
@@ -631,19 +632,13 @@
     "reason": "dropped before any request: no AC solution or already insecure"
    },
    "P1+P7": {
-    "n_kept": 296,
-    "n_dropped": 27,
-    "n_no_solution": 10,
-    "n_insecure": 17,
+    "n_kept": 304,
+    "n_dropped": 19,
+    "n_no_solution": 0,
+    "n_insecure": 19,
     "contingency": [
      [
       100065
-     ],
-     [
-      100113
-     ],
-     [
-      100115
      ],
      [
       100175
@@ -652,13 +647,7 @@
       100176
      ],
      [
-      100180
-     ],
-     [
       100181
-     ],
-     [
-      100186
      ],
      [
       100236
@@ -670,22 +659,10 @@
       100256
      ],
      [
-      100267
-     ],
-     [
       100283
      ],
      [
-      100293
-     ],
-     [
       100304
-     ],
-     [
-      100308
-     ],
-     [
-      100349
      ],
      [
       100363
@@ -1190,7 +1167,7 @@
     }
    },
    "solves": 7600,
-   "seconds": 42.34989833831787
+   "seconds": 43.9563102722168
   },
   {
    "seed": 1,
@@ -1399,7 +1376,7 @@
     }
    },
    "solves": 2856,
-   "seconds": 21.60529375076294
+   "seconds": 22.63662314414978
   },
   {
    "seed": 2,
@@ -1440,7 +1417,7 @@
    "requested_mw": 2796.6,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 289
+    "P1+P7": 299
    },
    "P1": {
     "individual": [
@@ -1586,114 +1563,114 @@
       "bus": 150,
       "kind": "load",
       "mw": 915.7,
-      "capacity_mw": 7.15390625,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100362
+        100113
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7004713132793162,
-       "vmin": 0.8990034244441992,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1.0,
+       "vmin": -267.74147200211956,
+       "vmax": 105.70412958865371
       }
      },
      {
       "bus": 125,
       "kind": "gen",
       "mw": 261.5,
-      "capacity_mw": 26.55859375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100293
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7385131645930921,
-       "vmin": 0.8997732198911457,
-       "vmax": 1.0735
+       "reason": "high voltage",
+       "max_loading": -0.02857166396648227,
+       "vmin": 46.96960999763716,
+       "vmax": 1372.951758698819
       }
      },
      {
       "bus": 160,
       "kind": "gen",
       "mw": 302.6,
-      "capacity_mw": 21.2765625,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100308
        ],
-       "reason": "low voltage",
-       "max_loading": 0.719861599892066,
-       "vmin": 0.8997606306768103,
-       "vmax": 1.0735
+       "reason": "high voltage",
+       "max_loading": -0.27196016903884157,
+       "vmin": 46.96960999763716,
+       "vmax": 116.1767994940282
       }
      },
      {
       "bus": 123,
       "kind": "gen",
       "mw": 327.4,
-      "capacity_mw": 28.135937499999997,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100308
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7306478837747764,
-       "vmin": 0.8996176433968991,
-       "vmax": 1.0735
+       "reason": "high voltage",
+       "max_loading": -0.2963560524589171,
+       "vmin": 46.96960999763716,
+       "vmax": 116.1767994940282
       }
      },
      {
       "bus": 119,
       "kind": "load",
       "mw": 458.9,
-      "capacity_mw": 211.52421875,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100213
+        100115
        ],
-       "reason": "overload",
-       "max_loading": 1.0058915896195884,
-       "vmin": 0.9080640479223745,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 64.79179334954583,
+       "vmin": -7.515412619947962,
+       "vmax": 11.866958617044679
       }
      },
      {
       "bus": 152,
       "kind": "gen",
       "mw": 530.5,
-      "capacity_mw": 21.3702392578125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100180
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7214154170536121,
-       "vmin": 0.8997157523458408,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 23.49087627157003,
+       "vmin": -7.515412619947962,
+       "vmax": 11.866958617044679
       }
      }
     ],
-    "joint_mw": 87.39375000000001,
-    "joint_t": 0.03125,
+    "joint_mw": 65.54531250000001,
+    "joint_t": 0.0234375,
     "joint_binding": {
      "contingency": [
-      100248
+      100065
      ],
-     "reason": "low voltage",
-     "max_loading": 0.6999999999999986,
-     "vmin": 0.8999037272059127,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 1019200000.0,
+     "vmin": -113700000.0,
+     "vmax": 1019200000.0
     },
     "baseline": {
-     "cases": 290,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 300,
+     "diverged": 10,
+     "insecure": 10
     },
     "cluster": {
      "admitted": [],
@@ -1708,18 +1685,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 316.0194580078125,
+    "sum_individual_mw": 0.0,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 290
+     "cases": 300
     }
    },
-   "solves": 6436,
-   "seconds": 30.03201913833618
+   "solves": 8296,
+   "seconds": 45.62936735153198
   },
   {
    "seed": 3,
@@ -2002,7 +1979,7 @@
     }
    },
    "solves": 5526,
-   "seconds": 25.443401098251343
+   "seconds": 26.456356525421143
   },
   {
    "seed": 4,
@@ -2038,7 +2015,7 @@
    "requested_mw": 1641.9,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 300
+    "P1+P7": 299
    },
    "P1": {
     "individual": [
@@ -2172,12 +2149,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100186
        ],
        "reason": "diverged",
-       "max_loading": 800000000.0,
-       "vmin": -1.0,
-       "vmax": 1.0000000000000009
+       "max_loading": 0.2425829327596936,
+       "vmin": -235.0,
+       "vmax": 101.00000000000009
       }
      },
      {
@@ -2188,12 +2165,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100065
+        100308
        ],
-       "reason": "diverged",
-       "max_loading": 945.9490321809584,
-       "vmin": 0.0,
-       "vmax": 4856.427157565688
+       "reason": "overload",
+       "max_loading": 1372.9517586988188,
+       "vmin": 0.1114004498329848,
+       "vmax": 1825.2510105302542
       }
      },
      {
@@ -2204,12 +2181,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100181
        ],
-       "reason": "overload",
-       "max_loading": 1941.5629809947166,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": -0.0969902076306751,
+       "vmin": -1.0,
+       "vmax": 1.0
       }
      },
      {
@@ -2220,28 +2197,28 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100308
        ],
-       "reason": "overload",
-       "max_loading": 1656.7118245981762,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": -0.29906198388523036,
+       "vmin": 0.0,
+       "vmax": 1824.772994793131
       }
      },
      {
       "bus": 212,
       "kind": "gen",
       "mw": 354.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 174.38203125,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100065
        ],
        "reason": "overload",
-       "max_loading": 1372.9517586988188,
-       "vmin": 0.9206967039677229,
-       "vmax": 1.0734999999999997
+       "max_loading": 1019200000.0,
+       "vmin": 6.64209087057116e-310,
+       "vmax": 1125.0947995132026
       }
      }
     ],
@@ -2249,17 +2226,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100267
+      100181
      ],
      "reason": "diverged",
-     "max_loading": 352369412.84722716,
-     "vmin": -113700000.0,
-     "vmax": 1019200000.0
+     "max_loading": 625200397.8573936,
+     "vmin": 0.0,
+     "vmax": 0.0
     },
     "baseline": {
-     "cases": 301,
-     "diverged": 0,
-     "insecure": 1
+     "cases": 300,
+     "diverged": 10,
+     "insecure": 10
     },
     "cluster": {
      "admitted": [],
@@ -2274,18 +2251,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 174.38203125,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 301
+     "cases": 300
     }
    },
-   "solves": 8143,
-   "seconds": 37.80232834815979
+   "solves": 7974,
+   "seconds": 33.880390882492065
   },
   {
    "seed": 5,
@@ -2568,7 +2545,7 @@
     }
    },
    "solves": 5105,
-   "seconds": 24.21035623550415
+   "seconds": 28.781378269195557
   },
   {
    "seed": 6,
@@ -2888,7 +2865,7 @@
     }
    },
    "solves": 5954,
-   "seconds": 32.34895730018616
+   "seconds": 33.36454725265503
   },
   {
    "seed": 7,
@@ -3037,12 +3014,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100113
        ],
-       "reason": "overload",
-       "max_loading": 10.461912483204312,
-       "vmin": 108.96777555132313,
-       "vmax": 1861.6800307646752
+       "reason": "diverged",
+       "max_loading": 65.94985783087154,
+       "vmin": -1.0,
+       "vmax": 0.7964615198116703
       }
      },
      {
@@ -3053,12 +3030,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100180
        ],
-       "reason": "overload",
-       "max_loading": 10.461912483204312,
-       "vmin": 108.96777555132313,
-       "vmax": 1861.6800307646752
+       "reason": "diverged",
+       "max_loading": 18.184308562856693,
+       "vmin": -0.6862174600803764,
+       "vmax": 0.6527317009122333
       }
      },
      {
@@ -3069,12 +3046,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100113
        ],
-       "reason": "overload",
-       "max_loading": 10.461912483204312,
-       "vmin": 108.96777555132313,
-       "vmax": 1861.6800307646752
+       "reason": "diverged",
+       "max_loading": 14.666840969336645,
+       "vmin": -1.0,
+       "vmax": 0.7964615198116703
       }
      },
      {
@@ -3085,12 +3062,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100113
        ],
-       "reason": "overload",
-       "max_loading": 10.461912483204312,
-       "vmin": 108.96777555132313,
-       "vmax": 1861.6800307646752
+       "reason": "diverged",
+       "max_loading": 33.55039871735757,
+       "vmin": -1.0,
+       "vmax": 0.7964615198116703
       }
      }
     ],
@@ -3098,17 +3075,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100267
+      100113
      ],
-     "reason": "overload",
-     "max_loading": 10.461912483204312,
-     "vmin": 108.96777555132313,
-     "vmax": 1861.6800307646752
+     "reason": "diverged",
+     "max_loading": 33.55039871735757,
+     "vmin": -1.0,
+     "vmax": 0.7964615198116703
     },
     "baseline": {
      "cases": 300,
-     "diverged": 0,
-     "insecure": 1
+     "diverged": 10,
+     "insecure": 10
     },
     "cluster": {
      "admitted": [],
@@ -3133,8 +3110,8 @@
      "cases": 300
     }
    },
-   "solves": 4550,
-   "seconds": 27.570836782455444
+   "solves": 4726,
+   "seconds": 25.610137701034546
   },
   {
    "seed": 8,
@@ -3165,7 +3142,7 @@
    "requested_mw": 1230.4,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 300
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -3279,82 +3256,82 @@
       "bus": 54,
       "kind": "gen",
       "mw": 113.8,
-      "capacity_mw": 0.0,
+      "capacity_mw": 99.575,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 464.28737510189893,
-       "vmin": -0.6862174600803764,
-       "vmax": 0.6527317009122333
+       "reason": "low voltage",
+       "max_loading": 0.7783263901329398,
+       "vmin": 0.8999963475244291,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 235,
       "kind": "gen",
       "mw": 362.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 87.69609375,
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 464.28737510189893,
-       "vmin": -29331.988865310588,
-       "vmax": 20588.173582103198
+       "reason": "low voltage",
+       "max_loading": 0.7759913722005263,
+       "vmin": 0.899914331649332,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 55,
       "kind": "load",
       "mw": 552.9,
-      "capacity_mw": 0.0,
+      "capacity_mw": 86.390625,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100111
        ],
-       "reason": "diverged",
-       "max_loading": 351328548.7047714,
-       "vmin": -113700000.0,
-       "vmax": 1019200000.0
+       "reason": "overload",
+       "max_loading": 1.006339530563133,
+       "vmin": 0.9280161435516946,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 48,
       "kind": "gen",
       "mw": 201.6,
-      "capacity_mw": 0.0,
+      "capacity_mw": 102.375,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100098
        ],
-       "reason": "diverged",
-       "max_loading": 0.7132128750819525,
-       "vmin": -113699999.99999999,
-       "vmax": 1019199999.9999999
+       "reason": "overload",
+       "max_loading": 1.0005704192015088,
+       "vmin": 0.9173046583801419,
+       "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 740.1624999999999,
+    "joint_t": 0.6015625,
     "joint_binding": {
      "contingency": [
-      100267
+      100098
      ],
-     "reason": "diverged",
-     "max_loading": 0.7001197425195842,
-     "vmin": 0.0,
-     "vmax": 0.9994203523387152
+     "reason": "overload",
+     "max_loading": 1.0016930507932673,
+     "vmin": 0.9179438054777324,
+     "vmax": 1.0734999999999997
     },
     "baseline": {
-     "cases": 301,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -3369,18 +3346,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 376.03671875,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 301
+     "cases": 290
     }
    },
-   "solves": 5914,
-   "seconds": 26.001744270324707
+   "solves": 3674,
+   "seconds": 18.514511346817017
   },
   {
    "seed": 9,
@@ -3416,7 +3393,7 @@
    "requested_mw": 3836.1,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 299
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -3546,47 +3523,47 @@
       "bus": 206,
       "kind": "gen",
       "mw": 1882.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 220.55859375,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100265
        ],
-       "reason": "diverged",
-       "max_loading": 394.22642697055477,
-       "vmin": -113699999.99999999,
-       "vmax": 1019199999.9999999
+       "reason": "overload",
+       "max_loading": 1.0057578208245328,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 210,
       "kind": "load",
       "mw": 432.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 99.7371826171875,
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 913.5056457111385,
-       "vmin": -17334.362785371883,
-       "vmax": 913825268.2861984
+       "reason": "low voltage",
+       "max_loading": 0.8079298872041332,
+       "vmin": 0.8999019994849005,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 215,
       "kind": "gen",
       "mw": 703.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 302.28515625,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100300
        ],
        "reason": "overload",
-       "max_loading": 147.38925676309847,
-       "vmin": 0.9286682929674359,
+       "max_loading": 1.0018297263109017,
+       "vmin": 0.929,
        "vmax": 1.0735
       }
      },
@@ -3594,50 +3571,50 @@
       "bus": 168,
       "kind": "gen",
       "mw": 369.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 205.06796875,
       "fits": false,
       "binding": {
        "contingency": [
-        100065
+        100265
        ],
        "reason": "overload",
-       "max_loading": 30.914773349766445,
-       "vmin": 0.928865712511193,
-       "vmax": 1.0735
+       "max_loading": 1.0020824430438502,
+       "vmin": 0.929,
+       "vmax": 1.0734999999999997
       }
      },
      {
       "bus": 202,
       "kind": "load",
       "mw": 448.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 98.109375,
       "fits": false,
       "binding": {
        "contingency": [
-        100065
+        100204
        ],
-       "reason": "overload",
-       "max_loading": 147.31891213864102,
-       "vmin": 0.9288145478969289,
+       "reason": "low voltage",
+       "max_loading": 0.7345481134566807,
+       "vmin": 0.8999837280905689,
        "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 391.477001953125,
+    "joint_t": 0.10205078125,
     "joint_binding": {
      "contingency": [
-      100115
+      100265
      ],
-     "reason": "diverged",
-     "max_loading": 343283303.2793764,
-     "vmin": -113700000.0,
-     "vmax": 1019200000.0
+     "reason": "overload",
+     "max_loading": 1.023327584299661,
+     "vmin": 0.929,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 300,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -3652,18 +3629,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 925.7582763671875,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 300
+     "cases": 290
     }
    },
-   "solves": 8578,
-   "seconds": 34.75987529754639
+   "solves": 6204,
+   "seconds": 27.669451236724854
   },
   {
    "seed": 10,
@@ -3942,7 +3919,7 @@
     }
    },
    "solves": 7686,
-   "seconds": 40.31196880340576
+   "seconds": 42.34089374542236
   },
   {
    "seed": 11,
@@ -3983,7 +3960,7 @@
    "requested_mw": 3075.9,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 300
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -4119,31 +4096,31 @@
       "bus": 46,
       "kind": "gen",
       "mw": 1454.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 79.54296875,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100097
        ],
-       "reason": "diverged",
-       "max_loading": 708.0861382705837,
-       "vmin": -271.10948351124205,
-       "vmax": 222.2246152198004
+       "reason": "overload",
+       "max_loading": 1.0393491973180076,
+       "vmin": 0.929,
+       "vmax": 1.0734999999999997
       }
      },
      {
       "bus": 40,
       "kind": "gen",
       "mw": 323.9,
-      "capacity_mw": 0.0,
+      "capacity_mw": 126.52343749999999,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100350
        ],
        "reason": "overload",
-       "max_loading": 1941.5629809947166,
-       "vmin": 0.9234524411817351,
+       "max_loading": 1.0032929635197658,
+       "vmin": 0.929,
        "vmax": 1.0735
       }
      },
@@ -4151,31 +4128,23 @@
       "bus": 37,
       "kind": "gen",
       "mw": 105.1,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100349
-       ],
-       "reason": "overload",
-       "max_loading": 1861.6800307646752,
-       "vmin": 0.929,
-       "vmax": 1.0735
-      }
+      "capacity_mw": 105.1,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 36,
       "kind": "gen",
       "mw": 457.8,
-      "capacity_mw": 0.0,
+      "capacity_mw": 278.971875,
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100093
        ],
        "reason": "overload",
-       "max_loading": 1535.251091179931,
-       "vmin": 0.9287973599685527,
+       "max_loading": 1.0077668913475148,
+       "vmin": 0.929,
        "vmax": 1.0735
       }
      },
@@ -4183,76 +4152,74 @@
       "bus": 31,
       "kind": "gen",
       "mw": 277.2,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100267
-       ],
-       "reason": "overload",
-       "max_loading": 1656.7118245981762,
-       "vmin": 0.9285295601833773,
-       "vmax": 1.0735
-      }
+      "capacity_mw": 277.2,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 41,
       "kind": "load",
       "mw": 457.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 71.46875,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100088
        ],
        "reason": "overload",
-       "max_loading": 987.8074215230787,
-       "vmin": 0.9286642350261403,
+       "max_loading": 1.0140118652235532,
+       "vmin": 0.929,
        "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 168.21328125,
+    "joint_t": 0.0546875,
     "joint_binding": {
      "contingency": [
-      100293
+      100097
      ],
-     "reason": "diverged",
-     "max_loading": 348280309.0620025,
-     "vmin": -113700000.0,
-     "vmax": 1019200000.0
+     "reason": "overload",
+     "max_loading": 1.0047903998709975,
+     "vmin": 0.9289999999999999,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 301,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
-     "admitted": [],
-     "mw": 0.0,
-     "checks": 64
+     "admitted": [
+      4
+     ],
+     "mw": 277.2,
+     "checks": 62
     },
     "largest_first": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      4
+     ],
+     "mw": 277.2
     },
     "queue": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      2
+     ],
+     "mw": 105.1
     },
-    "sum_individual_mw": 0.0,
-    "fits_alone_mw": 0.0,
+    "sum_individual_mw": 938.80703125,
+    "fits_alone_mw": 382.29999999999995,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 301
+     "cases": 290
     }
    },
-   "solves": 8205,
-   "seconds": 39.250032901763916
+   "solves": 5908,
+   "seconds": 35.11787796020508
   },
   {
    "seed": 12,
@@ -4293,7 +4260,7 @@
    "requested_mw": 1775.5,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 299
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -4421,140 +4388,122 @@
       "bus": 169,
       "kind": "gen",
       "mw": 480.6,
-      "capacity_mw": 0.0,
+      "capacity_mw": 130.9447265625,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100307
        ],
-       "reason": "diverged",
-       "max_loading": 0.9894970442454789,
-       "vmin": 0.0,
-       "vmax": 0.0
+       "reason": "low voltage",
+       "max_loading": 0.9427265825839334,
+       "vmin": 0.8996478226195118,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 202,
       "kind": "gen",
       "mw": 259.1,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100115
-       ],
-       "reason": "overload",
-       "max_loading": 60.692612899313175,
-       "vmin": 0.9099049007199177,
-       "vmax": 1.0735
-      }
+      "capacity_mw": 259.1,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 201,
       "kind": "gen",
       "mw": 209.4,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100065
-       ],
-       "reason": "diverged",
-       "max_loading": 40.38761210749134,
-       "vmin": -36.9721474632428,
-       "vmax": 3.6994787977848573
-      }
+      "capacity_mw": 209.4,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 170,
       "kind": "gen",
       "mw": 405.0,
-      "capacity_mw": 0.0,
+      "capacity_mw": 98.0859375,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100385
        ],
-       "reason": "diverged",
-       "max_loading": -0.09936931263608725,
-       "vmin": -35.83593105531084,
-       "vmax": 11.331774396165521
+       "reason": "overload",
+       "max_loading": 1.0061779066730858,
+       "vmin": 0.9289999999999999,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 203,
       "kind": "gen",
       "mw": 236.8,
-      "capacity_mw": 0.0,
+      "capacity_mw": 138.40312500000002,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100385
        ],
-       "reason": "diverged",
-       "max_loading": 1372.9517586988188,
-       "vmin": -8.637228585732013,
-       "vmax": 6.576040970947462
+       "reason": "overload",
+       "max_loading": 1.0014654292699356,
+       "vmin": 0.929,
+       "vmax": 1.0734999999999997
       }
      },
      {
       "bus": 204,
       "kind": "gen",
       "mw": 184.6,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100065
-       ],
-       "reason": "diverged",
-       "max_loading": 35.60642632859164,
-       "vmin": -32.599941320529474,
-       "vmax": 3.2613251672481938
-      }
+      "capacity_mw": 184.6,
+      "fits": true,
+      "binding": null
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 221.93749999999997,
+    "joint_t": 0.125,
     "joint_binding": {
      "contingency": [
-      100065
+      100078
      ],
-     "reason": "diverged",
-     "max_loading": -0.8488032591633382,
-     "vmin": -2.8943533575838516,
-     "vmax": 1.7024617272138343
+     "reason": "overload",
+     "max_loading": 1.0041579707676354,
+     "vmin": 0.9289999999999999,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 300,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
-     "admitted": [],
-     "mw": 0.0,
-     "checks": 64
+     "admitted": [
+      1
+     ],
+     "mw": 259.1,
+     "checks": 60
     },
     "largest_first": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      1
+     ],
+     "mw": 259.1
     },
     "queue": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      1
+     ],
+     "mw": 259.1
     },
-    "sum_individual_mw": 0.0,
-    "fits_alone_mw": 0.0,
+    "sum_individual_mw": 1020.5337890625001,
+    "fits_alone_mw": 653.1,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 300
+     "cases": 290
     }
    },
-   "solves": 9229,
-   "seconds": 41.55465340614319
+   "solves": 6579,
+   "seconds": 37.09261965751648
   },
   {
    "seed": 13,
@@ -4932,7 +4881,7 @@
     }
    },
    "solves": 10184,
-   "seconds": 48.087634563446045
+   "seconds": 50.53162121772766
   },
   {
    "seed": 14,
@@ -4973,7 +4922,7 @@
    "requested_mw": 3836.2,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 289
+    "P1+P7": 299
    },
    "P1": {
     "individual": [
@@ -5119,96 +5068,96 @@
       "bus": 166,
       "kind": "gen",
       "mw": 848.2,
-      "capacity_mw": 19.879687500000003,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100267
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7226534561389207,
-       "vmin": 0.8990554816687425,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1648.668540946135,
+       "vmin": 0.0,
+       "vmax": 1.1420113327360437
       }
      },
      {
       "bus": 165,
       "kind": "gen",
       "mw": 495.4,
-      "capacity_mw": 19.3515625,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100293
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7197095293217333,
-       "vmin": 0.8997498508385108,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1535.251091179931,
+       "vmin": -0.7613958782522731,
+       "vmax": 5.0869624139817
       }
      },
      {
       "bus": 115,
       "kind": "gen",
       "mw": 955.7,
-      "capacity_mw": 14.9328125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100308
        ],
-       "reason": "low voltage",
-       "max_loading": 0.719241025175627,
-       "vmin": 0.899889896526693,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1535.251091179931,
+       "vmin": -0.7613958782522731,
+       "vmax": 5.0869624139817
       }
      },
      {
       "bus": 164,
       "kind": "gen",
       "mw": 621.0,
-      "capacity_mw": 19.40625,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100115
        ],
-       "reason": "low voltage",
-       "max_loading": 0.720545326034197,
-       "vmin": 0.8995497417257285,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 338.00632256358824,
+       "vmin": -113699999.99999999,
+       "vmax": 1019199999.9999999
       }
      },
      {
       "bus": 159,
       "kind": "load",
       "mw": 361.6,
-      "capacity_mw": 299.45000000000005,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100258
+        100065
        ],
-       "reason": "overload",
-       "max_loading": 1.00174917809968,
-       "vmin": 0.9285833692190021,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 945.9490321809584,
+       "vmin": -113699999.99999999,
+       "vmax": 1019199999.9999999
       }
      },
      {
       "bus": 116,
       "kind": "gen",
       "mw": 554.3,
-      "capacity_mw": 21.65234375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100186
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7223449386546289,
-       "vmin": 0.8991411271611915,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1372.9517586988188,
+       "vmin": -113699999.99999999,
+       "vmax": 1019199999.9999999
       }
      }
     ],
@@ -5216,17 +5165,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100204
+      100065
      ],
-     "reason": "low voltage",
-     "max_loading": 0.7207775960678484,
-     "vmin": 0.8995085556031284,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 1019199999.9999999,
+     "vmin": -113700000.0,
+     "vmax": 1019200000.0
     },
     "baseline": {
-     "cases": 290,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 300,
+     "diverged": 10,
+     "insecure": 10
     },
     "cluster": {
      "admitted": [],
@@ -5241,18 +5190,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 394.67265625000005,
+    "sum_individual_mw": 0.0,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 290
+     "cases": 300
     }
    },
-   "solves": 5870,
-   "seconds": 21.90810537338257
+   "solves": 7116,
+   "seconds": 30.01998519897461
   },
   {
    "seed": 15,
@@ -5293,7 +5242,7 @@
    "requested_mw": 3871.1,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 299
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -5439,96 +5388,96 @@
       "bus": 125,
       "kind": "gen",
       "mw": 214.9,
-      "capacity_mw": 0.0,
+      "capacity_mw": 26.8625,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 18.05826206172798,
-       "vmin": 0.0,
-       "vmax": 0.0
+       "reason": "low voltage",
+       "max_loading": 0.738432068851346,
+       "vmin": 0.8997830662303604,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 141,
       "kind": "gen",
       "mw": 438.2,
-      "capacity_mw": 0.0,
+      "capacity_mw": 20.540625,
       "fits": false,
       "binding": {
        "contingency": [
-        100181
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 379.432737617412,
-       "vmin": -1.6289477822770748,
-       "vmax": 3.9770650416114197
+       "reason": "low voltage",
+       "max_loading": 0.7171899309422831,
+       "vmin": 0.899448225416663,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 119,
       "kind": "load",
       "mw": 322.2,
-      "capacity_mw": 0.0,
+      "capacity_mw": 211.44375,
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100213
        ],
-       "reason": "diverged",
-       "max_loading": 913.5056457111385,
-       "vmin": -20.655979725759824,
-       "vmax": 2.7749477656420782
+       "reason": "overload",
+       "max_loading": 1.0034168649449493,
+       "vmin": 0.9081444962768112,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 118,
       "kind": "gen",
       "mw": 1306.2,
-      "capacity_mw": 0.0,
+      "capacity_mw": 20.409375,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 533.1608060729943,
-       "vmin": -22.20391963730365,
-       "vmax": 10.145197474804801
+       "reason": "low voltage",
+       "max_loading": 0.7256582293913802,
+       "vmin": 0.8983824618500056,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 116,
       "kind": "gen",
       "mw": 881.2,
-      "capacity_mw": 0.0,
+      "capacity_mw": 20.653125000000003,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 386.5814621083418,
-       "vmin": -7.950225720384515,
-       "vmax": 7.572752928459427
+       "reason": "low voltage",
+       "max_loading": 0.7236817536227095,
+       "vmin": 0.89882067528128,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 111,
       "kind": "load",
       "mw": 708.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 33.20625,
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 1941.5629809947166,
-       "vmin": -44.89423838059338,
-       "vmax": 2.1917595294190395
+       "reason": "low voltage",
+       "max_loading": 0.736798921240309,
+       "vmin": 0.8994357825098064,
+       "vmax": 1.0735
       }
      }
     ],
@@ -5536,17 +5485,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100267
+      100204
      ],
-     "reason": "diverged",
-     "max_loading": 1019200000.0,
-     "vmin": -113246272.00596435,
-     "vmax": 1006633472.0477144
+     "reason": "low voltage",
+     "max_loading": 0.71820634107008,
+     "vmin": 0.89979036079258,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 300,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -5561,18 +5510,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 333.115625,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 300
+     "cases": 290
     }
    },
-   "solves": 6842,
-   "seconds": 27.377212524414062
+   "solves": 5596,
+   "seconds": 21.856009483337402
   },
   {
    "seed": 16,
@@ -5608,7 +5557,7 @@
    "requested_mw": 3269.0,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 289
+    "P1+P7": 299
    },
    "P1": {
     "individual": [
@@ -5738,80 +5687,80 @@
       "bus": 161,
       "kind": "gen",
       "mw": 1351.1,
-      "capacity_mw": 10.55546875,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100267
        ],
-       "reason": "low voltage",
-       "max_loading": 0.715098370357752,
-       "vmin": 0.899484324095626,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1948479753.980399,
+       "vmin": -690.38123825307,
+       "vmax": 501.3146352782278
       }
      },
      {
       "bus": 139,
       "kind": "gen",
       "mw": 291.8,
-      "capacity_mw": 18.2375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100115
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7142896575171658,
-       "vmin": 0.899745394989102,
-       "vmax": 1.0734999999999997
+       "reason": "diverged",
+       "max_loading": 62.0106809869813,
+       "vmin": -1.0,
+       "vmax": 0.0
       }
      },
      {
       "bus": 130,
       "kind": "gen",
       "mw": 427.1,
-      "capacity_mw": 16.68359375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100115
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7156879804209864,
-       "vmin": 0.8993029764492488,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 57.86542062986185,
+       "vmin": -1.0,
+       "vmax": 1.0
       }
      },
      {
       "bus": 131,
       "kind": "gen",
       "mw": 677.5,
-      "capacity_mw": 15.87890625,
+      "capacity_mw": 5.29296875,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100065
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7150327632675048,
-       "vmin": 0.8995060318341568,
-       "vmax": 1.0735
+       "reason": "overload",
+       "max_loading": 1019200000.0,
+       "vmin": 6.64209087057195e-310,
+       "vmax": 1006.6428415580369
       }
      },
      {
       "bus": 114,
       "kind": "gen",
       "mw": 521.5,
-      "capacity_mw": 16.296875,
+      "capacity_mw": 12.22265625,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100065
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7150433079559756,
-       "vmin": 0.8999012520851021,
-       "vmax": 1.0735
+       "reason": "overload",
+       "max_loading": 1972555226.5389855,
+       "vmin": 3.837406844e-315,
+       "vmax": 1006.6428415580369
       }
      }
     ],
@@ -5819,17 +5768,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100204
+      100065
      ],
-     "reason": "low voltage",
-     "max_loading": 0.7184921473323743,
-     "vmin": 0.8984267502622658,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 1971972917.9634578,
+     "vmin": NaN,
+     "vmax": NaN
     },
     "baseline": {
-     "cases": 290,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 300,
+     "diverged": 10,
+     "insecure": 10
     },
     "cluster": {
      "admitted": [],
@@ -5844,18 +5793,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 77.65234375,
+    "sum_individual_mw": 17.515625,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 290
+     "cases": 300
     }
    },
-   "solves": 4394,
-   "seconds": 17.18475103378296
+   "solves": 5718,
+   "seconds": 24.92380666732788
   },
   {
    "seed": 17,
@@ -5891,7 +5840,7 @@
    "requested_mw": 3214.2,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 300
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -6021,98 +5970,98 @@
       "bus": 49,
       "kind": "load",
       "mw": 770.0,
-      "capacity_mw": 0.0,
+      "capacity_mw": 90.234375,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100348
        ],
-       "reason": "diverged",
-       "max_loading": -13.762879470560875,
-       "vmin": -0.02746972644129641,
-       "vmax": 0.03286851880455961
+       "reason": "overload",
+       "max_loading": 1.0218723342742517,
+       "vmin": 0.928529391910095,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 258,
       "kind": "gen",
       "mw": 902.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 98.7109375,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100098
        ],
-       "reason": "diverged",
-       "max_loading": 351185856.3912285,
-       "vmin": -113700000.0,
-       "vmax": 1019200000.0
+       "reason": "overload",
+       "max_loading": 1.022183625786346,
+       "vmin": 0.9171450302035177,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 54,
       "kind": "gen",
       "mw": 433.0,
-      "capacity_mw": 0.0,
+      "capacity_mw": 98.1015625,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 6.579195344482031,
-       "vmin": 0.0,
-       "vmax": 0.0
+       "reason": "low voltage",
+       "max_loading": 0.7791050941630161,
+       "vmin": 0.8999508696634461,
+       "vmax": 1.0735000000000001
       }
      },
      {
       "bus": 258,
       "kind": "gen",
       "mw": 363.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 96.52812499999999,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100114
        ],
-       "reason": "diverged",
-       "max_loading": 0.6999999999999987,
-       "vmin": -27293.261387878032,
-       "vmax": 157368377.73223993
+       "reason": "overload",
+       "max_loading": 1.001625787335075,
+       "vmin": 0.9188572873486068,
+       "vmax": 1.0734999999999997
       }
      },
      {
       "bus": 47,
       "kind": "gen",
       "mw": 745.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 145.56640625,
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100097
        ],
-       "reason": "diverged",
-       "max_loading": 348261871.2922756,
-       "vmin": -113700000.0,
-       "vmax": 1019200000.0
+       "reason": "overload",
+       "max_loading": 1.0112267925255918,
+       "vmin": 0.9276875418269924,
+       "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 251.109375,
+    "joint_t": 0.078125,
     "joint_binding": {
      "contingency": [
-      100115
+      100346
      ],
-     "reason": "diverged",
-     "max_loading": 0.6999999999999991,
-     "vmin": -515145794.4410959,
-     "vmax": 724847466.8632945
+     "reason": "overload",
+     "max_loading": 1.0071361335762141,
+     "vmin": 0.9231052932634395,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 301,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -6127,18 +6076,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 529.14140625,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 301
+     "cases": 290
     }
    },
-   "solves": 7559,
-   "seconds": 32.26280999183655
+   "solves": 4684,
+   "seconds": 23.717183589935303
   },
   {
    "seed": 18,
@@ -6304,32 +6253,32 @@
       "bus": 221,
       "kind": "gen",
       "mw": 250.6,
-      "capacity_mw": 0.0,
+      "capacity_mw": 29.3671875,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100113
        ],
        "reason": "diverged",
-       "max_loading": 524.3981354761437,
-       "vmin": 0.0,
-       "vmax": 0.0
+       "max_loading": 1.0,
+       "vmin": -676.5650631112495,
+       "vmax": 483.86701765100605
       }
      },
      {
       "bus": 223,
       "kind": "load",
       "mw": 241.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 13.2015625,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100065
        ],
        "reason": "overload",
-       "max_loading": 945.9490321809584,
-       "vmin": 0.9287711389729116,
-       "vmax": 1.0735
+       "max_loading": 1970532245.8450866,
+       "vmin": 6.64209087057116e-310,
+       "vmax": 1006.6428415580369
       }
      },
      {
@@ -6340,12 +6289,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100180
        ],
        "reason": "diverged",
-       "max_loading": 1470.1480947216455,
-       "vmin": -24.57821316757783,
-       "vmax": 31.753246505285105
+       "max_loading": 443.9718112807609,
+       "vmin": -141.01248789102735,
+       "vmax": 61.20365022899319
       }
      },
      {
@@ -6356,12 +6305,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100176
        ],
        "reason": "diverged",
-       "max_loading": 1470.1480947216455,
-       "vmin": -30.438236066669837,
-       "vmax": 39.32396575866612
+       "max_loading": 549.8251116373799,
+       "vmin": -141.01248789102735,
+       "vmax": 61.20365022899319
       }
      },
      {
@@ -6375,7 +6324,7 @@
         100293
        ],
        "reason": "diverged",
-       "max_loading": 524.3981354761437,
+       "max_loading": 619.8445493007649,
        "vmin": -28.106324955373797,
        "vmax": 13.827690876652158
       }
@@ -6385,17 +6334,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100293
+      100267
      ],
      "reason": "diverged",
-     "max_loading": 1019199999.9999999,
-     "vmin": -320231821.7191148,
-     "vmax": 727484182.3309958
+     "max_loading": 3.489443865020587,
+     "vmin": -21.164038325364334,
+     "vmax": 24.12283468767574
     },
     "baseline": {
      "cases": 300,
-     "diverged": 0,
-     "insecure": 1
+     "diverged": 10,
+     "insecure": 10
     },
     "cluster": {
      "admitted": [],
@@ -6410,7 +6359,7 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 42.56875,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
@@ -6420,8 +6369,8 @@
      "cases": 300
     }
    },
-   "solves": 6236,
-   "seconds": 25.91852855682373
+   "solves": 6904,
+   "seconds": 31.06191372871399
   },
   {
    "seed": 19,
@@ -6457,7 +6406,7 @@
    "requested_mw": 3627.2,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 299
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -6587,98 +6536,98 @@
       "bus": 50,
       "kind": "load",
       "mw": 595.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 88.36484374999999,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100348
        ],
-       "reason": "diverged",
-       "max_loading": -0.20834860694969812,
-       "vmin": -38.72354462302198,
-       "vmax": 21.67750982654688
+       "reason": "overload",
+       "max_loading": 1.0098866825511101,
+       "vmin": 0.9285440162625833,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 52,
       "kind": "gen",
       "mw": 444.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 121.43359375,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 1019199999.9999999,
-       "vmin": -21193139.794992615,
-       "vmax": 56252516.49675536
+       "reason": "low voltage",
+       "max_loading": 0.7846979576753859,
+       "vmin": 0.899991616293277,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 48,
       "kind": "gen",
       "mw": 806.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 100.7625,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100098
        ],
-       "reason": "diverged",
-       "max_loading": 611.8686464292633,
-       "vmin": -92.44088965881576,
-       "vmax": 46.932100448531685
+       "reason": "overload",
+       "max_loading": 1.0094507824162093,
+       "vmin": 0.9172055254435196,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 49,
       "kind": "load",
       "mw": 1078.0,
-      "capacity_mw": 0.0,
+      "capacity_mw": 92.640625,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100348
        ],
-       "reason": "diverged",
-       "max_loading": 1179.9805124887794,
-       "vmin": -140.64991737375664,
-       "vmax": 56.296870223063614
+       "reason": "overload",
+       "max_loading": 1.0549313595261391,
+       "vmin": 0.9283921458778807,
+       "vmax": 1.0734999999999997
       }
      },
      {
       "bus": 259,
       "kind": "gen",
       "mw": 703.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 120.604833984375,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 1372.951758698819,
-       "vmin": -238.36984828941328,
-       "vmax": 10.439785216920416
+       "reason": "low voltage",
+       "max_loading": 0.8300353065243463,
+       "vmin": 0.8999033835660513,
+       "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 396.72499999999997,
+    "joint_t": 0.109375,
     "joint_binding": {
      "contingency": [
-      100267
+      100110
      ],
-     "reason": "diverged",
-     "max_loading": 681673449.0909107,
-     "vmin": 0.0,
-     "vmax": 1971710518.033764
+     "reason": "overload",
+     "max_loading": 1.0044402126632335,
+     "vmin": 0.9279363581113018,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 300,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -6693,18 +6642,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 523.806396484375,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 300
+     "cases": 290
     }
    },
-   "solves": 7158,
-   "seconds": 30.620577812194824
+   "solves": 5170,
+   "seconds": 25.415289402008057
   },
   {
    "seed": 20,
@@ -6750,7 +6699,7 @@
    "requested_mw": 2934.2,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 300
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -6887,79 +6836,55 @@
       "bus": 212,
       "kind": "gen",
       "mw": 578.2,
-      "capacity_mw": 0.0,
+      "capacity_mw": 216.82500000000002,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100303
        ],
-       "reason": "diverged",
-       "max_loading": 77.73697340464479,
-       "vmin": -113699999.99999999,
-       "vmax": 1019199999.9999999
+       "reason": "overload",
+       "max_loading": 1.0026722751722617,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 168,
       "kind": "gen",
       "mw": 111.6,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100113
-       ],
-       "reason": "overload",
-       "max_loading": 104.92245750860194,
-       "vmin": 0.926789524981848,
-       "vmax": 1.0735
-      }
+      "capacity_mw": 111.6,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 204,
       "kind": "gen",
       "mw": 230.7,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100065
-       ],
-       "reason": "diverged",
-       "max_loading": 48.18499085796664,
-       "vmin": -113700000.0,
-       "vmax": 1019200000.0
-      }
+      "capacity_mw": 230.7,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 210,
       "kind": "gen",
       "mw": 140.6,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100065
-       ],
-       "reason": "diverged",
-       "max_loading": 29.368516266435982,
-       "vmin": -113700000.0,
-       "vmax": 1019200000.0
-      }
+      "capacity_mw": 140.6,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 214,
       "kind": "gen",
       "mw": 1358.2,
-      "capacity_mw": 0.0,
+      "capacity_mw": 212.21875,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100303
        ],
        "reason": "overload",
-       "max_loading": 182.60525298891122,
-       "vmin": 0.9259707239144698,
+       "max_loading": 1.007748690294847,
+       "vmin": 0.929,
        "vmax": 1.0735
       }
      },
@@ -6967,76 +6892,75 @@
       "bus": 205,
       "kind": "gen",
       "mw": 220.0,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100065
-       ],
-       "reason": "overload",
-       "max_loading": 45.953581640227,
-       "vmin": 0.9288999232201326,
-       "vmax": 1.0735
-      }
+      "capacity_mw": 220.0,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 207,
       "kind": "gen",
       "mw": 294.9,
-      "capacity_mw": 0.0,
+      "capacity_mw": 237.30234374999998,
       "fits": false,
       "binding": {
        "contingency": [
-        100065
+        100265
        ],
-       "reason": "diverged",
-       "max_loading": 55.924707852753414,
-       "vmin": -26.0935360994771,
-       "vmax": 20.076611721189458
+       "reason": "overload",
+       "max_loading": 1.0025024591589398,
+       "vmin": 0.929,
+       "vmax": 1.0734999999999997
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 298.00468750000005,
+    "joint_t": 0.1015625,
     "joint_binding": {
      "contingency": [
-      100181
+      100300
      ],
-     "reason": "diverged",
-     "max_loading": 1121173965.2326193,
-     "vmin": -113700000.0,
-     "vmax": 1019200000.0
+     "reason": "overload",
+     "max_loading": 1.0205901510180442,
+     "vmin": 0.9290000000000002,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 301,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
-     "admitted": [],
-     "mw": 0.0,
-     "checks": 128
+     "admitted": [
+      1,
+      3
+     ],
+     "mw": 252.2,
+     "checks": 123
     },
     "largest_first": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      2
+     ],
+     "mw": 230.7
     },
     "queue": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      5
+     ],
+     "mw": 220.0
     },
-    "sum_individual_mw": 0.0,
-    "fits_alone_mw": 0.0,
+    "sum_individual_mw": 1369.24609375,
+    "fits_alone_mw": 702.9,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 301
+     "cases": 290
     }
    },
-   "solves": 10232,
-   "seconds": 45.14670157432556
+   "solves": 7000,
+   "seconds": 37.6964852809906
   },
   {
    "seed": 21,
@@ -7356,7 +7280,7 @@
     }
    },
    "solves": 5886,
-   "seconds": 25.60458540916443
+   "seconds": 26.692091703414917
   },
   {
    "seed": 22,
@@ -7392,7 +7316,7 @@
    "requested_mw": 1724.3,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 300
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -7523,124 +7447,124 @@
       "bus": 219,
       "kind": "gen",
       "mw": 503.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 259.1393142700195,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100316
        ],
-       "reason": "diverged",
-       "max_loading": 46.96960999763716,
-       "vmin": -126.49088930499227,
-       "vmax": 1824.8032635771153
+       "reason": "overload",
+       "max_loading": 1.0041616846995247,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 197,
       "kind": "load",
       "mw": 466.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 98.36015625,
       "fits": false,
       "binding": {
        "contingency": [
-        100065
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 193.03869234614876,
-       "vmin": -113699999.99999999,
-       "vmax": 1019199999.9999999
+       "reason": "low voltage",
+       "max_loading": 0.7346682487562366,
+       "vmin": 0.8999625731674852,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 209,
       "kind": "gen",
       "mw": 200.1,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100065
-       ],
-       "reason": "overload",
-       "max_loading": 41.79687130095192,
-       "vmin": 0.9289999999999999,
-       "vmax": 1.0735
-      }
+      "capacity_mw": 200.1,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 212,
       "kind": "gen",
       "mw": 370.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 217.03125,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100303
        ],
        "reason": "overload",
-       "max_loading": 44.27664972179622,
-       "vmin": 0.920147901358926,
-       "vmax": 1.0734999999999997
+       "max_loading": 1.0001549135553582,
+       "vmin": 0.9290000000000002,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 215,
       "kind": "load",
       "mw": 184.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 100.6796875,
       "fits": false,
       "binding": {
        "contingency": [
-        100065
+        100204
        ],
-       "reason": "overload",
-       "max_loading": 106.57789406431405,
-       "vmin": 0.928815272905037,
+       "reason": "low voltage",
+       "max_loading": 0.7347087171720214,
+       "vmin": 0.8999586223939255,
        "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 484.9593749999999,
+    "joint_t": 0.28125,
     "joint_binding": {
      "contingency": [
-      100308
+      100300
      ],
-     "reason": "diverged",
-     "max_loading": 425385028.2984303,
-     "vmin": -113700000.0,
-     "vmax": 1019200000.0
+     "reason": "overload",
+     "max_loading": 1.0125763887623431,
+     "vmin": 0.927880683483107,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 301,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
-     "admitted": [],
-     "mw": 0.0,
-     "checks": 32
+     "admitted": [
+      2,
+      4
+     ],
+     "mw": 384.2,
+     "checks": 28
     },
     "largest_first": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      2,
+      4
+     ],
+     "mw": 384.2
     },
     "queue": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      2
+     ],
+     "mw": 200.1
     },
-    "sum_individual_mw": 0.0,
-    "fits_alone_mw": 0.0,
+    "sum_individual_mw": 875.3104080200195,
+    "fits_alone_mw": 200.1,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 301
+     "cases": 290
     }
    },
-   "solves": 8330,
-   "seconds": 37.29233431816101
+   "solves": 6092,
+   "seconds": 34.152592182159424
   },
   {
    "seed": 23,
@@ -7960,7 +7884,7 @@
     }
    },
    "solves": 6902,
-   "seconds": 32.56616258621216
+   "seconds": 34.31844210624695
   },
   {
    "seed": 24,
@@ -8286,7 +8210,7 @@
     }
    },
    "solves": 6144,
-   "seconds": 29.089320421218872
+   "seconds": 30.04787826538086
   },
   {
    "seed": 25,
@@ -8436,9 +8360,9 @@
         100065
        ],
        "reason": "diverged",
-       "max_loading": -0.3022390517149704,
-       "vmin": -0.027469725709157053,
-       "vmax": 0.04324063670094282
+       "max_loading": 117.80174175888746,
+       "vmin": -1.0,
+       "vmax": 0.0
       }
      },
      {
@@ -8449,44 +8373,44 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100181
+        100186
        ],
        "reason": "diverged",
-       "max_loading": -42.59960999763719,
-       "vmin": -0.027469684187699583,
-       "vmax": 0.04345145751478551
+       "max_loading": -0.2857940939966502,
+       "vmin": -1.0,
+       "vmax": 1.0
       }
      },
      {
       "bus": 170,
       "kind": "load",
       "mw": 224.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 54.32265625,
       "fits": false,
       "binding": {
        "contingency": [
         100065
        ],
        "reason": "diverged",
-       "max_loading": -42.59960999763719,
-       "vmin": -0.027469684187699583,
-       "vmax": 0.04345145751478551
+       "max_loading": 1019200000.0,
+       "vmin": -113700000.0,
+       "vmax": 1019200000.0
       }
      },
      {
       "bus": 169,
       "kind": "gen",
       "mw": 257.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 126.68906249999999,
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100065
        ],
-       "reason": "diverged",
-       "max_loading": 30.075853533972616,
-       "vmin": -15488.86737657309,
-       "vmax": 941242818.090506
+       "reason": "overload",
+       "max_loading": 1977564787.1682255,
+       "vmin": 6.64209087057116e-310,
+       "vmax": 1006.6428415580369
       }
      }
     ],
@@ -8496,15 +8420,15 @@
      "contingency": [
       100065
      ],
-     "reason": "diverged",
-     "max_loading": -33.791541486569656,
-     "vmin": -113699999.99999999,
-     "vmax": 1019199999.9999999
+     "reason": "overload",
+     "max_loading": 1019199999.9999999,
+     "vmin": 0.01069570017945768,
+     "vmax": 0.8567778600262032
     },
     "baseline": {
      "cases": 300,
-     "diverged": 0,
-     "insecure": 1
+     "diverged": 10,
+     "insecure": 10
     },
     "cluster": {
      "admitted": [],
@@ -8519,7 +8443,7 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 181.01171875,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
@@ -8529,8 +8453,8 @@
      "cases": 300
     }
    },
-   "solves": 6491,
-   "seconds": 29.855565309524536
+   "solves": 6596,
+   "seconds": 31.608436346054077
   },
   {
    "seed": 26,
@@ -8566,7 +8490,7 @@
    "requested_mw": 2449.9,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 300
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -8696,98 +8620,98 @@
       "bus": 263,
       "kind": "gen",
       "mw": 373.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 20.41484375,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 79.33031943947903,
-       "vmin": -1.0,
-       "vmax": 1.0
+       "reason": "low voltage",
+       "max_loading": 0.7195139455721522,
+       "vmin": 0.8998331012126153,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 150,
       "kind": "gen",
       "mw": 361.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 22.56875,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 423911344.7339523,
-       "vmin": -113700000.0,
-       "vmax": 1019200000.0
+       "reason": "low voltage",
+       "max_loading": 0.7221568114720778,
+       "vmin": 0.8995145890319833,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 125,
       "kind": "gen",
       "mw": 302.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 26.01328125,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": -0.2293373563274133,
-       "vmin": -7534.713946556485,
-       "vmax": 1.1094766113887883e+34
+       "reason": "low voltage",
+       "max_loading": 0.7382119536332723,
+       "vmin": 0.8998097889364866,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 117,
       "kind": "gen",
       "mw": 886.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 22.498632812500002,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 186.1115257243388,
-       "vmin": NaN,
-       "vmax": NaN
+       "reason": "low voltage",
+       "max_loading": 0.7235356836417556,
+       "vmin": 0.8988840542936796,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 120,
       "kind": "gen",
       "mw": 526.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 24.689062500000002,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 265.6329911465724,
-       "vmin": -113700000.0,
-       "vmax": 1019200000.0
+       "reason": "low voltage",
+       "max_loading": 0.7287764893724035,
+       "vmin": 0.8997939228194388,
+       "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 16.747363281250003,
+    "joint_t": 0.0068359375,
     "joint_binding": {
      "contingency": [
-      100115
+      100204
      ],
-     "reason": "diverged",
-     "max_loading": 110.63137765366189,
-     "vmin": NaN,
-     "vmax": NaN
+     "reason": "low voltage",
+     "max_loading": 0.72896008540063,
+     "vmin": 0.8982181077938542,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 301,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -8802,18 +8726,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 116.1845703125,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 301
+     "cases": 290
     }
    },
-   "solves": 7603,
-   "seconds": 31.45936346054077
+   "solves": 6075,
+   "seconds": 27.851540088653564
   },
   {
    "seed": 27,
@@ -9092,7 +9016,7 @@
     }
    },
    "solves": 4494,
-   "seconds": 27.330872774124146
+   "seconds": 27.54641318321228
   },
   {
    "seed": 28,
@@ -9449,7 +9373,7 @@
     }
    },
    "solves": 7536,
-   "seconds": 36.25484561920166
+   "seconds": 37.51546239852905
   },
   {
    "seed": 29,
@@ -9500,7 +9424,7 @@
    "requested_mw": 4122.7,
    "n_kept": {
     "P1": 289,
-    "P1+P7": 299
+    "P1+P7": 289
    },
    "P1": {
     "individual": [
@@ -9678,47 +9602,47 @@
       "bus": 147,
       "kind": "load",
       "mw": 435.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 34.015625,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 1535.251091179931,
-       "vmin": -231738496.39029187,
-       "vmax": 1272521665.2107053
+       "reason": "low voltage",
+       "max_loading": 0.7358111727574479,
+       "vmin": 0.8996558552935353,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 141,
       "kind": "gen",
       "mw": 996.6,
-      "capacity_mw": 0.0,
+      "capacity_mw": 15.571875,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 1535.251091179931,
-       "vmin": -231738496.39029187,
-       "vmax": 1272521665.2107053
+       "reason": "low voltage",
+       "max_loading": 0.7167536580681032,
+       "vmin": 0.8995753807272624,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 164,
       "kind": "gen",
       "mw": 452.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 21.192187500000003,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100204
        ],
-       "reason": "overload",
-       "max_loading": 1648.668540946135,
-       "vmin": 0.9287131004920892,
+       "reason": "low voltage",
+       "max_loading": 0.7209402645626819,
+       "vmin": 0.8994550196259294,
        "vmax": 1.0735
       }
      },
@@ -9726,15 +9650,15 @@
       "bus": 106,
       "kind": "load",
       "mw": 545.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 34.06875,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100204
        ],
-       "reason": "overload",
-       "max_loading": 1941.5629809947166,
-       "vmin": 0.929,
+       "reason": "low voltage",
+       "max_loading": 0.7353999594257621,
+       "vmin": 0.8994929298019979,
        "vmax": 1.0735
       }
      },
@@ -9742,15 +9666,15 @@
       "bus": 145,
       "kind": "gen",
       "mw": 480.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 288.99062499999997,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100140
        ],
        "reason": "overload",
-       "max_loading": 1372.951758698819,
-       "vmin": 0.9038526142801205,
+       "max_loading": 1.00076132976986,
+       "vmin": 0.9243493078604982,
        "vmax": 1.0735
       }
      },
@@ -9758,15 +9682,15 @@
       "bus": 105,
       "kind": "gen",
       "mw": 359.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 289.44609375,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100140
        ],
        "reason": "overload",
-       "max_loading": 1372.951758698819,
-       "vmin": 0.9038526142801205,
+       "max_loading": 1.0002051611115264,
+       "vmin": 0.9244707646582618,
        "vmax": 1.0735
       }
      },
@@ -9774,15 +9698,15 @@
       "bus": 114,
       "kind": "gen",
       "mw": 349.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 19.091406250000002,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100204
        ],
-       "reason": "overload",
-       "max_loading": 1648.668540946135,
-       "vmin": 0.9287179670391194,
+       "reason": "low voltage",
+       "max_loading": 0.7161115130271887,
+       "vmin": 0.8995747825249524,
        "vmax": 1.0735
       }
      },
@@ -9790,34 +9714,34 @@
       "bus": 104,
       "kind": "gen",
       "mw": 504.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 291.54843750000003,
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100140
        ],
        "reason": "overload",
-       "max_loading": 1179.9805124887794,
-       "vmin": 0.9286675724793311,
+       "max_loading": 1.003828772506866,
+       "vmin": 0.9244589032135536,
        "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 34.221630859375,
+    "joint_t": 0.00830078125,
     "joint_binding": {
      "contingency": [
-      100267
+      100204
      ],
-     "reason": "overload",
-     "max_loading": 716.4052374917718,
-     "vmin": 0.928438940326739,
+     "reason": "low voltage",
+     "max_loading": 0.7206777249149489,
+     "vmin": 0.8992251641573054,
      "vmax": 1.0735
     },
     "baseline": {
-     "cases": 300,
+     "cases": 290,
      "diverged": 0,
-     "insecure": 1
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -9832,18 +9756,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 993.925,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 300
+     "cases": 290
     }
    },
-   "solves": 13357,
-   "seconds": 49.93012523651123
+   "solves": 11033,
+   "seconds": 47.17711877822876
   },
   {
    "seed": 0,
@@ -9889,7 +9813,7 @@
    "requested_mw": 2797.6,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 296
    },
    "P1": {
     "individual": [
@@ -10051,130 +9975,130 @@
       "bus": 231,
       "kind": "gen",
       "mw": 1060.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 41.41015625,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100073
        ],
        "reason": "overload",
-       "max_loading": 193.58365875750962,
-       "vmin": 54.402413435341614,
-       "vmax": 527.5942307246485
+       "max_loading": 1.045580752426406,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 20,
       "kind": "gen",
       "mw": 181.8,
-      "capacity_mw": 89.47968750000001,
+      "capacity_mw": 122.14687500000001,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100063
        ],
-       "reason": "diverged",
-       "max_loading": 917280000.0000001,
-       "vmin": 0.0,
-       "vmax": 1775004052.6257982
+       "reason": "overload",
+       "max_loading": 1.0001815647958883,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 24,
       "kind": "load",
       "mw": 179.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 5.615625,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100067
        ],
-       "reason": "diverged",
-       "max_loading": -59.8961478991115,
-       "vmin": -8.459107483820734,
-       "vmax": 3.6262106172132276
+       "reason": "low voltage",
+       "max_loading": 0.710737054917035,
+       "vmin": 0.8972452876413144,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 25,
       "kind": "gen",
       "mw": 248.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 176.66796875,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100062
        ],
-       "reason": "diverged",
-       "max_loading": -33.022258984820375,
-       "vmin": -47.19350632208951,
-       "vmax": 11.907139018752323
+       "reason": "high voltage",
+       "max_loading": 0.8133551754808653,
+       "vmin": 0.9289999999999999,
+       "vmax": 1.1005168602801294
       }
      },
      {
       "bus": 18,
       "kind": "load",
       "mw": 423.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 195.29921875,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100052
        ],
-       "reason": "diverged",
-       "max_loading": -26.15818688320249,
-       "vmin": -7.2581032732502635,
-       "vmax": 394.7525251041304
+       "reason": "overload",
+       "max_loading": 1.004089670913729,
+       "vmin": 0.9290000000000002,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 19,
       "kind": "gen",
       "mw": 350.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 276.40859375,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100092
        ],
-       "reason": "diverged",
-       "max_loading": -77.79096452085122,
-       "vmin": -56.916212909117945,
-       "vmax": 92.59454196612994
+       "reason": "low voltage",
+       "max_loading": 0.8017560863285428,
+       "vmin": 0.8998376791415656,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 23,
       "kind": "gen",
       "mw": 353.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 160.1796875,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100063
        ],
-       "reason": "diverged",
-       "max_loading": -60.86739237214047,
-       "vmin": -17.876143570414005,
-       "vmax": 21.298351464282035
+       "reason": "overload",
+       "max_loading": 1.0007547093538716,
+       "vmin": 0.9289999999999999,
+       "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 65.56875,
-    "joint_t": 0.0234375,
+    "joint_mw": 109.28125,
+    "joint_t": 0.0390625,
     "joint_binding": {
      "contingency": [
-      100113
+      100076
      ],
-     "reason": "diverged",
-     "max_loading": 917280000.0000001,
-     "vmin": 0.0,
-     "vmax": 1775467930.0096405
+     "reason": "overload",
+     "max_loading": 1.045580752426406,
+     "vmin": 0.9289999999999999,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "cases": 297,
+     "diverged": 0,
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -10189,18 +10113,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 89.47968750000001,
+    "sum_individual_mw": 977.728125,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
-     "joint": false,
-     "cases": 305
+     "joint": true,
+     "cases": 297
     }
    },
-   "solves": 10618,
-   "seconds": 56.2714056968689
+   "solves": 7784,
+   "seconds": 44.66512203216553
   },
   {
    "seed": 1,
@@ -10226,7 +10150,7 @@
    "requested_mw": 967.5,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 296
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -10324,66 +10248,66 @@
       "bus": 228,
       "kind": "gen",
       "mw": 170.1,
-      "capacity_mw": 21.179443359375,
+      "capacity_mw": 19.93359375,
       "fits": false,
       "binding": {
        "contingency": [
-        100331
+        100186
        ],
-       "reason": "high voltage",
-       "max_loading": 0.9824460372079593,
-       "vmin": 0.929,
-       "vmax": 1.1011484939804566
+       "reason": "diverged",
+       "max_loading": 141040.16494881178,
+       "vmin": -103.69065120909661,
+       "vmax": 99.87997096685889
       }
      },
      {
       "bus": 226,
       "kind": "load",
       "mw": 446.3,
-      "capacity_mw": 31.380468750000002,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100331
+        100267
        ],
-       "reason": "overload",
-       "max_loading": 1.0002062880092246,
-       "vmin": 0.9144343174686387,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 46.96960999763716,
+       "vmin": -8.616201155464411,
+       "vmax": 4.047520820779208
       }
      },
      {
       "bus": 227,
       "kind": "load",
       "mw": 351.1,
-      "capacity_mw": 32.915625000000006,
+      "capacity_mw": 19.200781250000002,
       "fits": false,
       "binding": {
        "contingency": [
-        100331
+        100308
        ],
-       "reason": "overload",
-       "max_loading": 1.0044103798511697,
-       "vmin": 0.9077521565695112,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1775992992.4659054,
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      }
     ],
-    "joint_mw": 52.91015625,
-    "joint_t": 0.0546875,
+    "joint_mw": 22.67578125,
+    "joint_t": 0.0234375,
     "joint_binding": {
      "contingency": [
-      100331
+      100113
      ],
-     "reason": "overload",
-     "max_loading": 1.0485983010900781,
-     "vmin": 0.902648736755879,
-     "vmax": 1.0735000000000001
+     "reason": "diverged",
+     "max_loading": 1777313460.863669,
+     "vmin": 0.0,
+     "vmax": 1777313460.863669
     },
     "baseline": {
-     "cases": 297,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 304,
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
      "admitted": [],
@@ -10398,18 +10322,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 85.47553710937501,
+    "sum_individual_mw": 39.134375000000006,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 297
+     "cases": 304
     }
    },
-   "solves": 3376,
-   "seconds": 20.42626690864563
+   "solves": 4976,
+   "seconds": 29.75589156150818
   },
   {
    "seed": 2,
@@ -10450,7 +10374,7 @@
    "requested_mw": 2516.8,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -10600,12 +10524,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100186
        ],
        "reason": "diverged",
-       "max_loading": 174.80555052071227,
-       "vmin": -323.9552390542981,
-       "vmax": 290.2582965938296
+       "max_loading": 373.4148750373628,
+       "vmin": -1.0,
+       "vmax": 1.0
       }
      },
      {
@@ -10616,12 +10540,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100113
        ],
        "reason": "diverged",
-       "max_loading": 966.1123769029036,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "max_loading": 100.2518028356634,
+       "vmin": -1.0,
+       "vmax": 0.0
       }
      },
      {
@@ -10632,12 +10556,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100115
        ],
        "reason": "diverged",
-       "max_loading": 1861.6800307646752,
-       "vmin": -0.9921397562025529,
-       "vmax": 1827.8244245615888
+       "max_loading": 10.063687728754509,
+       "vmin": -2.0855860118650664,
+       "vmax": 5.876213050436376
       }
      },
      {
@@ -10648,12 +10572,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100115
        ],
-       "reason": "overload",
-       "max_loading": 1656.7118245981762,
-       "vmin": 0.9290000000000002,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 65.898117281441,
+       "vmin": -6.890768023112792,
+       "vmax": 3.2310610797337627
       }
      },
      {
@@ -10664,12 +10588,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100113
        ],
-       "reason": "overload",
-       "max_loading": 1861.6800307646752,
-       "vmin": 0.9289999999999999,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 34.704803310812835,
+       "vmin": -4.319291446951428,
+       "vmax": 9.211597877812327
       }
      },
      {
@@ -10680,12 +10604,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100186
        ],
-       "reason": "overload",
-       "max_loading": 810.8966310716828,
-       "vmin": 0.929,
-       "vmax": 1.0734999999999997
+       "reason": "diverged",
+       "max_loading": 106.79116370080536,
+       "vmin": -10.678971930202973,
+       "vmax": 5.007338871300631
       }
      }
     ],
@@ -10693,17 +10617,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100113
+      100115
      ],
      "reason": "diverged",
-     "max_loading": 810.8966310716828,
-     "vmin": -276604577.4431891,
-     "vmax": 664174853.0502379
+     "max_loading": 17.755661135420596,
+     "vmin": -3.6549529383960744,
+     "vmax": 10.127000594189296
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 304,
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
      "admitted": [],
@@ -10725,11 +10649,11 @@
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 304
     }
    },
-   "solves": 8281,
-   "seconds": 40.46832776069641
+   "solves": 8273,
+   "seconds": 37.67579007148743
   },
   {
    "seed": 3,
@@ -10765,7 +10689,7 @@
    "requested_mw": 2759.9,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 303
+    "P1+P7": 304
    },
    "P1": {
     "individual": [
@@ -10897,12 +10821,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100349
        ],
        "reason": "diverged",
-       "max_loading": 1656.7118245981762,
-       "vmin": -16.556618422173376,
-       "vmax": 11.730388285033357
+       "max_loading": -0.1578809199945201,
+       "vmin": -1.0050000000000001,
+       "vmax": 0.7107370549169897
       }
      },
      {
@@ -10913,12 +10837,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100186
        ],
        "reason": "diverged",
-       "max_loading": 60.26107102857716,
-       "vmin": -1.005,
-       "vmax": -0.4399117706660319
+       "max_loading": 1470.1480947216455,
+       "vmin": -15.951282168765804,
+       "vmax": 4.326340119841096
       }
      },
      {
@@ -10932,7 +10856,7 @@
         100115
        ],
        "reason": "diverged",
-       "max_loading": 6.364877399280418,
+       "max_loading": 5.284098205963037,
        "vmin": -102330000.0,
        "vmax": 917280000.0000001
       }
@@ -10948,9 +10872,9 @@
         100113
        ],
        "reason": "diverged",
-       "max_loading": -87.51936321460082,
-       "vmin": -22.827076220464292,
-       "vmax": 78.82553410429915
+       "max_loading": 1372.9517586988188,
+       "vmin": -344.0255807842391,
+       "vmax": 310.1056461754906
       }
      },
      {
@@ -10961,12 +10885,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100349
        ],
-       "reason": "diverged",
-       "max_loading": 1941.5629809947166,
-       "vmin": -52.6781176521597,
-       "vmax": 0.6930622343283901
+       "reason": "overload",
+       "max_loading": 913.5056457111385,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      }
     ],
@@ -10977,12 +10901,12 @@
       100113
      ],
      "reason": "diverged",
-     "max_loading": 720000000.0,
-     "vmin": -15488.86737657309,
-     "vmax": 941242818.090506
+     "max_loading": 1372.9517586988188,
+     "vmin": 0.0,
+     "vmax": 2.71385e-319
     },
     "baseline": {
-     "cases": 304,
+     "cases": 305,
      "diverged": 0,
      "insecure": 0
     },
@@ -11006,11 +10930,11 @@
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 304
+     "cases": 305
     }
    },
-   "solves": 6823,
-   "seconds": 37.475860595703125
+   "solves": 6833,
+   "seconds": 38.590163707733154
   },
   {
    "seed": 4,
@@ -11046,7 +10970,7 @@
    "requested_mw": 1477.7,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -11180,12 +11104,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100115
        ],
-       "reason": "overload",
-       "max_loading": 1941.5629809947166,
-       "vmin": 57.382777260562584,
-       "vmax": 373.3184580866614
+       "reason": "diverged",
+       "max_loading": 0.17400728264171667,
+       "vmin": -0.01847606050843102,
+       "vmax": 0.017072824518371946
       }
      },
      {
@@ -11196,12 +11120,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100113
        ],
-       "reason": "overload",
-       "max_loading": 1941.5629809947166,
-       "vmin": 57.382777260562584,
-       "vmax": 373.3184580866614
+       "reason": "diverged",
+       "max_loading": 1372.9517586988188,
+       "vmin": -8179.279767772275,
+       "vmax": 24370.234096726363
       }
      },
      {
@@ -11212,12 +11136,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100308
        ],
        "reason": "diverged",
-       "max_loading": 1656.7118245981762,
-       "vmin": -9.693960237026657,
-       "vmax": 13.167360694244737
+       "max_loading": 499197854.87218034,
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      },
      {
@@ -11228,12 +11152,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100115
        ],
        "reason": "diverged",
-       "max_loading": 1941.5629809947166,
-       "vmin": -7.725898695456601,
-       "vmax": 53.416054013183796
+       "max_loading": 0.1651536301757011,
+       "vmin": -2.278422786743845,
+       "vmax": 1.5166054835859333
       }
      },
      {
@@ -11244,30 +11168,30 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100113
        ],
        "reason": "diverged",
-       "max_loading": 1372.951758698819,
-       "vmin": -0.9310200492618329,
-       "vmax": 1.4705503335441192
+       "max_loading": 44.24250208813355,
+       "vmin": -8.397247023049706,
+       "vmax": 11.964382454219049
       }
      }
     ],
-    "joint_mw": 173.16796874999997,
-    "joint_t": 0.1171875,
+    "joint_mw": 0.0,
+    "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100308
+      100293
      ],
      "reason": "diverged",
-     "max_loading": 1775490644.6395314,
-     "vmin": -102330000.0,
-     "vmax": 917280000.0000001
+     "max_loading": 887630208.6893159,
+     "vmin": 0.0,
+     "vmax": 1783099145.0277653
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "cases": 304,
+     "diverged": 0,
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -11289,11 +11213,11 @@
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 304
     }
    },
-   "solves": 7997,
-   "seconds": 35.097713232040405
+   "solves": 8773,
+   "seconds": 41.48000526428223
   },
   {
    "seed": 5,
@@ -11329,7 +11253,7 @@
    "requested_mw": 2965.8999999999996,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -11463,12 +11387,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100180
        ],
        "reason": "diverged",
-       "max_loading": 1941.5629809947166,
-       "vmin": -1.0,
-       "vmax": 0.7311968469457151
+       "max_loading": 1656.1098220167726,
+       "vmin": -23.51598336509136,
+       "vmax": 29.582284172077262
       }
      },
      {
@@ -11479,12 +11403,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100113
        ],
        "reason": "diverged",
-       "max_loading": 1861.6800307646752,
-       "vmin": -62.64684431870798,
-       "vmax": 17.54348289789376
+       "max_loading": 524.3981354761437,
+       "vmin": -190849469.5012827,
+       "vmax": 652278527.768597
       }
      },
      {
@@ -11495,12 +11419,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100115
        ],
        "reason": "diverged",
-       "max_loading": 1941.5629809947166,
-       "vmin": -56.345272629216375,
-       "vmax": 6.470055307849912
+       "max_loading": -0.3844558062786321,
+       "vmin": -43.57743222456084,
+       "vmax": 61.91825560288356
       }
      },
      {
@@ -11511,12 +11435,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100186
        ],
        "reason": "diverged",
-       "max_loading": 1491.4140653158754,
-       "vmin": -17.646676725770707,
-       "vmax": 3.138507620939989
+       "max_loading": 25.825360455766344,
+       "vmin": -5.322835592320697,
+       "vmax": 4.101371347198503
       }
      },
      {
@@ -11527,12 +11451,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100180
        ],
        "reason": "diverged",
-       "max_loading": 1941.5629809947166,
-       "vmin": -148.6166656087943,
-       "vmax": 17.521417882281714
+       "max_loading": 175.94733448380651,
+       "vmin": -9.561080437484925,
+       "vmax": 5.730324147605047
       }
      }
     ],
@@ -11540,17 +11464,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100349
+      100267
      ],
      "reason": "diverged",
-     "max_loading": 1941.5629809947166,
-     "vmin": -148.6166656087943,
-     "vmax": 17.521417882281714
+     "max_loading": -5.712465025343718,
+     "vmin": -69.05866490299569,
+     "vmax": 70.7036840332154
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "cases": 304,
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
      "admitted": [],
@@ -11572,11 +11496,11 @@
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 304
     }
    },
-   "solves": 7066,
-   "seconds": 30.829134702682495
+   "solves": 7051,
+   "seconds": 31.709375619888306
   },
   {
    "seed": 6,
@@ -11760,28 +11684,28 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100267
        ],
        "reason": "diverged",
-       "max_loading": 109.673198691612,
-       "vmin": -1.0,
-       "vmax": 0.0
+       "max_loading": 1491.4140653158754,
+       "vmin": -0.00449395932350501,
+       "vmax": 1063.0227264746309
       }
      },
      {
       "bus": 108,
       "kind": "gen",
       "mw": 976.8,
-      "capacity_mw": 0.0,
+      "capacity_mw": 236.56875,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100180
        ],
-       "reason": "diverged",
-       "max_loading": 316.4808876867503,
-       "vmin": -1.0,
-       "vmax": 0.0
+       "reason": "overload",
+       "max_loading": 1155399680.047741,
+       "vmin": 108.42564731474938,
+       "vmax": 1852.4179410593783
       }
      },
      {
@@ -11792,12 +11716,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100293
        ],
-       "reason": "overload",
-       "max_loading": 33.56197359236664,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1491.4140653158754,
+       "vmin": -576.0004883267583,
+       "vmax": 1755820891.1907146
       }
      },
      {
@@ -11808,12 +11732,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100293
        ],
-       "reason": "overload",
-       "max_loading": 10.038667076139257,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1491.4140653158754,
+       "vmin": -576.0004883267583,
+       "vmax": 1755820891.1907146
       }
      },
      {
@@ -11824,12 +11748,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100267
        ],
-       "reason": "overload",
-       "max_loading": 117.0656780064369,
-       "vmin": 0.9290000000000002,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1941.5629809947166,
+       "vmin": -11.817888036578589,
+       "vmax": 50.67487073649313
       }
      },
      {
@@ -11840,12 +11764,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100267
        ],
        "reason": "diverged",
-       "max_loading": 31.94794364724295,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "max_loading": 1535.251091179931,
+       "vmin": -3.293685469727073,
+       "vmax": 41.40298935750755
       }
      }
     ],
@@ -11853,17 +11777,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100267
+      100180
      ],
      "reason": "diverged",
-     "max_loading": 906101248.0119679,
-     "vmin": 0.0,
-     "vmax": 0.0
+     "max_loading": 160.40339499361323,
+     "vmin": -3.699090988193877,
+     "vmax": 5.487502090990695
     },
     "baseline": {
      "cases": 304,
-     "diverged": 0,
-     "insecure": 0
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
      "admitted": [],
@@ -11878,7 +11802,7 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 236.56875,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
@@ -11888,8 +11812,8 @@
      "cases": 304
     }
    },
-   "solves": 9395,
-   "seconds": 41.758851528167725
+   "solves": 9157,
+   "seconds": 41.92328429222107
   },
   {
    "seed": 7,
@@ -11920,7 +11844,7 @@
    "requested_mw": 1203.6,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 296
+    "P1+P7": 304
    },
    "P1": {
     "individual": [
@@ -12034,80 +11958,80 @@
       "bus": 273,
       "kind": "load",
       "mw": 582.8,
-      "capacity_mw": 27.318749999999998,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100054
+        100113
        ],
-       "reason": "overload",
-       "max_loading": 1.0904030492980172,
-       "vmin": 0.929,
-       "vmax": 1.0788572424801957
+       "reason": "diverged",
+       "max_loading": 1372.9517586988188,
+       "vmin": -0.0995302759734047,
+       "vmax": 1.0000000000000002
       }
      },
      {
       "bus": 276,
       "kind": "gen",
       "mw": 194.8,
-      "capacity_mw": 15.21875,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100089
+        100113
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7107370549170573,
-       "vmin": 0.8950420859727513,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1372.9517586988188,
+       "vmin": -0.0995302759734047,
+       "vmax": 1.0000000000000002
       }
      },
      {
       "bus": 273,
       "kind": "load",
       "mw": 129.6,
-      "capacity_mw": 27.3375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100054
+        100113
        ],
-       "reason": "overload",
-       "max_loading": 1.0022896965760746,
-       "vmin": 0.929,
-       "vmax": 1.0788892885711439
+       "reason": "diverged",
+       "max_loading": 1372.9517586988188,
+       "vmin": -0.0995302759734047,
+       "vmax": 1.0000000000000002
       }
      },
      {
       "bus": 273,
       "kind": "load",
       "mw": 296.4,
-      "capacity_mw": 26.050781249999996,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100012
+        100113
        ],
-       "reason": "overload",
-       "max_loading": 1.005492983443727,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 945.9490321809584,
+       "vmin": -3.191893313576968e-16,
+       "vmax": 8.049121164091675e-16
       }
      }
     ],
-    "joint_mw": 37.6125,
-    "joint_t": 0.03125,
+    "joint_mw": 0.0,
+    "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100054
+      100115
      ],
-     "reason": "overload",
-     "max_loading": 1.1024595459828124,
-     "vmin": 0.9290000000000002,
-     "vmax": 1.0788526819299562
+     "reason": "diverged",
+     "max_loading": 945.9490321809584,
+     "vmin": -3.191893313576968e-16,
+     "vmax": 8.049121164091675e-16
     },
     "baseline": {
-     "cases": 297,
+     "cases": 305,
      "diverged": 0,
      "insecure": 0
     },
@@ -12124,18 +12048,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 95.92578125,
+    "sum_individual_mw": 0.0,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 297
+     "cases": 305
     }
    },
-   "solves": 4204,
-   "seconds": 23.663716793060303
+   "solves": 5336,
+   "seconds": 26.88992929458618
   },
   {
    "seed": 8,
@@ -12284,28 +12208,28 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100113
        ],
        "reason": "diverged",
-       "max_loading": 1535.251091179931,
-       "vmin": -0.5341473055813902,
-       "vmax": 6.712656439975212
+       "max_loading": 2.993909650663272,
+       "vmin": -250.0,
+       "vmax": 0.01586429147559466
       }
      },
      {
       "bus": 235,
       "kind": "gen",
       "mw": 325.9,
-      "capacity_mw": 0.0,
+      "capacity_mw": 160.40390624999998,
       "fits": false,
       "binding": {
        "contingency": [
         100113
        ],
-       "reason": "diverged",
-       "max_loading": 1372.951758698819,
-       "vmin": -0.647859373167206,
-       "vmax": 0.7576051438249344
+       "reason": "overload",
+       "max_loading": 917280000.0000001,
+       "vmin": 6.7582912183045e-310,
+       "vmax": 819.8431289714459
       }
      },
      {
@@ -12319,9 +12243,9 @@
         100113
        ],
        "reason": "diverged",
-       "max_loading": 1372.9517586988188,
-       "vmin": -15.126677744496774,
-       "vmax": 10.416289150798876
+       "max_loading": 10.59650937011673,
+       "vmin": -4.44515025474836,
+       "vmax": 1.4194503473410922
       }
      },
      {
@@ -12332,12 +12256,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100113
        ],
        "reason": "diverged",
-       "max_loading": 1535.251091179931,
-       "vmin": -27.325516815094502,
-       "vmax": 6.180729259612228
+       "max_loading": 49.837715221794454,
+       "vmin": -1.1563694687189718,
+       "vmax": 1.4305452295220744
       }
      }
     ],
@@ -12345,17 +12269,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100308
+      100180
      ],
      "reason": "diverged",
-     "max_loading": 303531711.01374,
-     "vmin": -160403906.24999997,
-     "vmax": 917280000.0000001
+     "max_loading": 917280000.0000001,
+     "vmin": -562243953.856974,
+     "vmax": 660766363.4948457
     },
     "baseline": {
      "cases": 304,
-     "diverged": 0,
-     "insecure": 0
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
      "admitted": [],
@@ -12370,7 +12294,7 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 160.40390624999998,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
@@ -12380,8 +12304,8 @@
      "cases": 304
     }
    },
-   "solves": 6420,
-   "seconds": 30.903096437454224
+   "solves": 6030,
+   "seconds": 30.015568256378174
   },
   {
    "seed": 9,
@@ -12417,7 +12341,7 @@
    "requested_mw": 3452.6000000000004,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 296
    },
    "P1": {
     "individual": [
@@ -12547,96 +12471,96 @@
       "bus": 206,
       "kind": "gen",
       "mw": 1693.9,
-      "capacity_mw": 0.0,
+      "capacity_mw": 279.1461181640625,
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100265
        ],
-       "reason": "diverged",
-       "max_loading": 1535.251091179931,
-       "vmin": -498.8784922940548,
-       "vmax": 648.9057782198254
+       "reason": "overload",
+       "max_loading": 1.0004725722664807,
+       "vmin": 0.9289999999999999,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 210,
       "kind": "load",
       "mw": 389.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 150.18728027343752,
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100092
        ],
-       "reason": "diverged",
-       "max_loading": 810.8966310716828,
-       "vmin": 0.0,
-       "vmax": 0.9999984439287967
+       "reason": "low voltage",
+       "max_loading": 0.7963131709125876,
+       "vmin": 0.8998088833541095,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 215,
       "kind": "gen",
       "mw": 633.2,
-      "capacity_mw": 0.0,
+      "capacity_mw": 326.49375000000003,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100273
        ],
-       "reason": "diverged",
-       "max_loading": 810.8966310716828,
-       "vmin": -0.9972928232358302,
-       "vmax": -0.6278636032329645
+       "reason": "overload",
+       "max_loading": 1.0045568174173252,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 168,
       "kind": "gen",
       "mw": 332.8,
-      "capacity_mw": 0.0,
+      "capacity_mw": 260.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100265
        ],
-       "reason": "diverged",
-       "max_loading": 1656.1098220167726,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "reason": "overload",
+       "max_loading": 1.002224836623227,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 202,
       "kind": "load",
       "mw": 403.6,
-      "capacity_mw": 0.0,
+      "capacity_mw": 151.35000000000002,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100092
        ],
-       "reason": "overload",
-       "max_loading": 1861.6800307646752,
-       "vmin": 0.9275777579789738,
+       "reason": "low voltage",
+       "max_loading": 0.7925999369042419,
+       "vmin": 0.8991914065720615,
        "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 482.1501953125,
+    "joint_t": 0.1396484375,
     "joint_binding": {
      "contingency": [
-      100180
+      100265
      ],
-     "reason": "diverged",
-     "max_loading": 412366847.2220342,
-     "vmin": -561713279.110118,
-     "vmax": 606367897.5298132
+     "reason": "overload",
+     "max_loading": 1.0086714743598433,
+     "vmin": 0.929,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 305,
+     "cases": 297,
      "diverged": 0,
      "insecure": 0
     },
@@ -12653,18 +12577,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 1167.1771484375001,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 297
     }
    },
-   "solves": 8412,
-   "seconds": 34.734243631362915
+   "solves": 6245,
+   "seconds": 28.097368478775024
   },
   {
    "seed": 10,
@@ -12832,12 +12756,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100293
        ],
        "reason": "diverged",
-       "max_loading": 307.4737534958298,
-       "vmin": -0.09253530033910487,
-       "vmax": 0.060744606833451974
+       "max_loading": 1941.5629809947166,
+       "vmin": -69.46886662606947,
+       "vmax": 79.95865774837631
       }
      },
      {
@@ -12850,42 +12774,42 @@
        "contingency": [
         100113
        ],
-       "reason": "overload",
-       "max_loading": 137.40748774362717,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 22.478966140622298,
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      },
      {
       "bus": 118,
       "kind": "load",
       "mw": 162.3,
-      "capacity_mw": 161.03203125000002,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100267
        ],
        "reason": "diverged",
-       "max_loading": 917280000.0000001,
-       "vmin": 0.0,
-       "vmax": 1776015772.7450156
+       "max_loading": -0.39849612485235364,
+       "vmin": -0.7253193033696423,
+       "vmax": 0.9999971835516993
       }
      },
      {
       "bus": 156,
       "kind": "load",
       "mw": 152.7,
-      "capacity_mw": 19.0875,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100180
        ],
        "reason": "diverged",
-       "max_loading": -0.32214536550087913,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "max_loading": -0.2770980141222542,
+       "vmin": -0.40207544307084825,
+       "vmax": 0.4168551844600753
       }
      },
      {
@@ -12896,12 +12820,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100115
        ],
        "reason": "diverged",
-       "max_loading": 523.5338218032599,
-       "vmin": 0.0,
-       "vmax": 1777303941.7268646
+       "max_loading": 259.8412602531114,
+       "vmin": -6.216169711726569,
+       "vmax": 4.530507763874333
       }
      }
     ],
@@ -12909,17 +12833,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100115
+      100186
      ],
      "reason": "diverged",
-     "max_loading": 58.058092491323535,
-     "vmin": -102330000.0,
-     "vmax": 917280000.0000001
+     "max_loading": 1774942473.6580594,
+     "vmin": -154165647.7077546,
+     "vmax": 668699134.6900463
     },
     "baseline": {
      "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "diverged": 0,
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -12934,7 +12858,7 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 180.11953125000002,
+    "sum_individual_mw": 0.0,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
@@ -12944,8 +12868,8 @@
      "cases": 305
     }
    },
-   "solves": 7735,
-   "seconds": 37.39094042778015
+   "solves": 7291,
+   "seconds": 36.549089193344116
   },
   {
    "seed": 11,
@@ -12986,7 +12910,7 @@
    "requested_mw": 2768.2999999999997,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 303
+    "P1+P7": 296
    },
    "P1": {
     "individual": [
@@ -13125,63 +13049,55 @@
       "bus": 46,
       "kind": "gen",
       "mw": 1309.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 92.04609375,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100097
        ],
-       "reason": "diverged",
-       "max_loading": 1470.1480947216455,
-       "vmin": -56.86445205296445,
-       "vmax": 13.361838661440125
+       "reason": "overload",
+       "max_loading": 1.0515476594926492,
+       "vmin": 0.929,
+       "vmax": 1.0734999999999997
       }
      },
      {
       "bus": 40,
       "kind": "gen",
       "mw": 291.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 157.13671875,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100350
        ],
-       "reason": "diverged",
-       "max_loading": 64.92789452015806,
-       "vmin": 0.0,
-       "vmax": 0.6399661462797939
+       "reason": "overload",
+       "max_loading": 1.0022109417039453,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 37,
       "kind": "gen",
       "mw": 94.6,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100115
-       ],
-       "reason": "diverged",
-       "max_loading": 21.143799446508034,
-       "vmin": 0.0,
-       "vmax": 0.6399661462797939
-      }
+      "capacity_mw": 94.6,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 36,
       "kind": "gen",
       "mw": 412.0,
-      "capacity_mw": 0.0,
+      "capacity_mw": 283.25,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100092
        ],
        "reason": "overload",
-       "max_loading": 81.65392474997611,
-       "vmin": 0.9289999999999999,
+       "max_loading": 1.0027952505095272,
+       "vmin": 0.929,
        "vmax": 1.0735
       }
      },
@@ -13189,76 +13105,77 @@
       "bus": 31,
       "kind": "gen",
       "mw": 249.5,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100180
-       ],
-       "reason": "overload",
-       "max_loading": 12.61236066453905,
-       "vmin": 0.9289999999999999,
-       "vmax": 1.0735
-      }
+      "capacity_mw": 249.5,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 41,
       "kind": "load",
       "mw": 411.6,
-      "capacity_mw": 0.0,
+      "capacity_mw": 77.17500000000001,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100088
        ],
        "reason": "overload",
-       "max_loading": 10.921338380020275,
-       "vmin": 0.9290000000000002,
+       "max_loading": 1.0037417753736382,
+       "vmin": 0.9289999999999999,
        "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 194.64609374999998,
+    "joint_t": 0.0703125,
     "joint_binding": {
      "contingency": [
-      100113
+      100097
      ],
-     "reason": "diverged",
-     "max_loading": 375877940.63977283,
-     "vmin": -156367465.9947093,
-     "vmax": 663877352.107753
+     "reason": "overload",
+     "max_loading": 1.0128091221286066,
+     "vmin": 0.9289999999999999,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 304,
+     "cases": 297,
      "diverged": 0,
      "insecure": 0
     },
     "cluster": {
-     "admitted": [],
-     "mw": 0.0,
-     "checks": 64
+     "admitted": [
+      2,
+      4
+     ],
+     "mw": 344.1,
+     "checks": 60
     },
     "largest_first": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      2,
+      4
+     ],
+     "mw": 344.1
     },
     "queue": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      2,
+      4
+     ],
+     "mw": 344.1
     },
-    "sum_individual_mw": 0.0,
-    "fits_alone_mw": 0.0,
+    "sum_individual_mw": 953.7078125,
+    "fits_alone_mw": 344.1,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 304
+     "cases": 297
     }
    },
-   "solves": 8383,
-   "seconds": 39.83127760887146
+   "solves": 6259,
+   "seconds": 36.54435753822327
   },
   {
    "seed": 12,
@@ -13299,7 +13216,7 @@
    "requested_mw": 1598.0,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -13431,12 +13348,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100186
        ],
-       "reason": "low voltage",
-       "max_loading": -0.4050465697189905,
-       "vmin": 5.684341886080802e-14,
-       "vmax": 377.99550585459195
+       "reason": "diverged",
+       "max_loading": 1372.951758698819,
+       "vmin": 0.0,
+       "vmax": 567.9209585983639
       }
      },
      {
@@ -13447,12 +13364,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100267
        ],
-       "reason": "overload",
-       "max_loading": 9.284361830440764,
-       "vmin": 0.929,
-       "vmax": 1.0790828435463067
+       "reason": "diverged",
+       "max_loading": 171.8240769268277,
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      },
      {
@@ -13463,28 +13380,28 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100267
        ],
-       "reason": "overload",
-       "max_loading": 8.76624315245872,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1389.199908321423,
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      },
      {
       "bus": 170,
       "kind": "gen",
       "mw": 364.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 88.27734375,
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100186
        ],
-       "reason": "diverged",
-       "max_loading": 0.45689344403446097,
-       "vmin": 0.0,
-       "vmax": 0.9999699617830274
+       "reason": "overload",
+       "max_loading": 1057685504.0238563,
+       "vmin": 360.4106861025981,
+       "vmax": 1931.903463676335
       }
      },
      {
@@ -13495,12 +13412,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100180
        ],
        "reason": "diverged",
-       "max_loading": 1372.9517586988188,
-       "vmin": -917.2800000000001,
-       "vmax": 1736.7659237655043
+       "max_loading": 1941.5629809947166,
+       "vmin": -19.058865009843398,
+       "vmax": 68.69669432962405
       }
      },
      {
@@ -13511,30 +13428,30 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100267
        ],
-       "reason": "overload",
-       "max_loading": 7.724641123042621,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1389.199908321423,
+       "vmin": -4.1874918399395975,
+       "vmax": 0.5363613195953962
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 187.26562499999997,
+    "joint_t": 0.1171875,
     "joint_binding": {
      "contingency": [
-      100308
+      100115
      ],
      "reason": "diverged",
-     "max_loading": 1372.9517586988188,
-     "vmin": -917.2800000000001,
-     "vmax": 1721.6068385710387
+     "max_loading": 1366163456.0476954,
+     "vmin": 0.0,
+     "vmax": 1775590956.6466796
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 304,
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
      "admitted": [],
@@ -13549,18 +13466,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 88.27734375,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
-     "joint": true,
-     "cases": 305
+     "joint": false,
+     "cases": 304
     }
    },
-   "solves": 10395,
-   "seconds": 45.390530586242676
+   "solves": 10563,
+   "seconds": 50.48187804222107
   },
   {
    "seed": 13,
@@ -13611,7 +13528,7 @@
    "requested_mw": 2621.3,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -13772,9 +13689,9 @@
         100293
        ],
        "reason": "diverged",
-       "max_loading": 1656.7118245981762,
+       "max_loading": 1491.4140653158754,
        "vmin": 0.0,
-       "vmax": 4.233615e-315
+       "vmax": 1.214853e-318
       }
      },
      {
@@ -13788,9 +13705,9 @@
         100267
        ],
        "reason": "diverged",
-       "max_loading": 1656.7118245981762,
+       "max_loading": 1491.4140653158754,
        "vmin": 0.0,
-       "vmax": 0.0
+       "vmax": 1.214853e-318
       }
      },
      {
@@ -13801,12 +13718,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100308
        ],
-       "reason": "overload",
-       "max_loading": 1861.6800307646752,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1535.251091179931,
+       "vmin": 0.0,
+       "vmax": 0.9999868124931778
       }
      },
      {
@@ -13817,12 +13734,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100186
        ],
-       "reason": "diverged",
-       "max_loading": 1491.4140653158754,
-       "vmin": 0.0,
-       "vmax": 5.625473997566013
+       "reason": "overload",
+       "max_loading": 1179.9805124887794,
+       "vmin": 0.929,
+       "vmax": 1.0734999999999997
       }
      },
      {
@@ -13833,12 +13750,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100180
        ],
        "reason": "diverged",
-       "max_loading": 1656.7118245981762,
-       "vmin": -0.006123019578275399,
-       "vmax": 0.08221999999999968
+       "max_loading": 1656.1098220167726,
+       "vmin": -4.360417055472791,
+       "vmax": 117.7000282593186
       }
      },
      {
@@ -13849,12 +13766,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100308
        ],
-       "reason": "overload",
-       "max_loading": 1535.251091179931,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1372.951758698819,
+       "vmin": 0.0,
+       "vmax": 0.9999996607141397
       }
      },
      {
@@ -13865,12 +13782,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100308
        ],
        "reason": "overload",
-       "max_loading": 1656.1098220167726,
-       "vmin": 0.9290000000000002,
-       "vmax": 1.0734999999999997
+       "max_loading": 1656.7118245981762,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
@@ -13881,12 +13798,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100267
        ],
-       "reason": "diverged",
-       "max_loading": 1861.6800307646752,
-       "vmin": 0.0,
-       "vmax": 1753296613.0579512
+       "reason": "overload",
+       "max_loading": 1656.7118245981762,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      }
     ],
@@ -13894,17 +13811,17 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100293
+      100267
      ],
      "reason": "diverged",
-     "max_loading": 1656.7118245981762,
-     "vmin": 0.0,
-     "vmax": 0.0
+     "max_loading": -3.933891986740093,
+     "vmin": -539512403.854395,
+     "vmax": 606340173.1017926
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "cases": 304,
+     "diverged": 0,
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -13926,11 +13843,11 @@
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 304
     }
    },
-   "solves": 13164,
-   "seconds": 56.94871258735657
+   "solves": 13170,
+   "seconds": 59.647486209869385
   },
   {
    "seed": 14,
@@ -13971,7 +13888,7 @@
    "requested_mw": 3452.6,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 296
+    "P1+P7": 304
    },
    "P1": {
     "individual": [
@@ -14117,31 +14034,31 @@
       "bus": 166,
       "kind": "gen",
       "mw": 763.4,
-      "capacity_mw": 220.6703125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100186
        ],
-       "reason": "low voltage",
-       "max_loading": 0.8248242706350909,
-       "vmin": 0.8989673281740136,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 247.33979285428504,
+       "vmin": -1.0,
+       "vmax": 1.0
       }
      },
      {
       "bus": 165,
       "kind": "gen",
       "mw": 445.9,
-      "capacity_mw": 219.46640624999998,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100115
        ],
-       "reason": "low voltage",
-       "max_loading": 0.8204359290775461,
-       "vmin": 0.8999611065024079,
+       "reason": "overload",
+       "max_loading": 100.44265168360386,
+       "vmin": 0.929,
        "vmax": 1.0735
       }
      },
@@ -14149,108 +14066,108 @@
       "bus": 115,
       "kind": "gen",
       "mw": 860.1,
-      "capacity_mw": 215.025,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100180
        ],
-       "reason": "low voltage",
-       "max_loading": 0.82170011178059,
-       "vmin": 0.8999289279884866,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 269.7522229393255,
+       "vmin": -20.25753180549996,
+       "vmax": 25.201679026435627
       }
      },
      {
       "bus": 164,
       "kind": "gen",
       "mw": 558.9,
-      "capacity_mw": 222.68671874999998,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100115
        ],
-       "reason": "low voltage",
-       "max_loading": 0.8235369827264819,
-       "vmin": 0.8991873387950795,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 304.20569030722936,
+       "vmin": -0.756402518877029,
+       "vmax": 1.0
       }
      },
      {
       "bus": 159,
       "kind": "load",
       "mw": 325.5,
-      "capacity_mw": 325.5,
-      "fits": true,
-      "binding": null
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100349
+       ],
+       "reason": "overload",
+       "max_loading": 913.5056457111385,
+       "vmin": 0.11174814980062515,
+       "vmax": 1827.9026700107065
+      }
      },
      {
       "bus": 116,
       "kind": "gen",
       "mw": 498.8,
-      "capacity_mw": 218.225,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100115
        ],
-       "reason": "low voltage",
-       "max_loading": 0.8219880089772211,
-       "vmin": 0.8997561782966379,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 25.007623670490155,
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      }
     ],
-    "joint_mw": 269.734375,
-    "joint_t": 0.078125,
+    "joint_mw": 0.0,
+    "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100204
+      100293
      ],
-     "reason": "low voltage",
-     "max_loading": 0.8368169752556163,
-     "vmin": 0.8959613597174861,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.7107370549170806,
+     "vmin": 0.0,
+     "vmax": 0.9999999529622833
     },
     "baseline": {
-     "cases": 297,
+     "cases": 305,
      "diverged": 0,
      "insecure": 0
     },
     "cluster": {
-     "admitted": [
-      4,
-      5
-     ],
-     "mw": 824.3,
-     "checks": 57
+     "admitted": [],
+     "mw": 0.0,
+     "checks": 64
     },
     "largest_first": {
-     "admitted": [
-      4
-     ],
-     "mw": 325.5
+     "admitted": [],
+     "mw": 0.0
     },
     "queue": {
-     "admitted": [
-      1,
-      4
-     ],
-     "mw": 771.4
+     "admitted": [],
+     "mw": 0.0
     },
-    "sum_individual_mw": 1421.5734375,
-    "fits_alone_mw": 325.5,
+    "sum_individual_mw": 0.0,
+    "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 297
+     "cases": 305
     }
    },
-   "solves": 6314,
-   "seconds": 33.995343923568726
+   "solves": 8649,
+   "seconds": 40.75039744377136
   },
   {
    "seed": 15,
@@ -14291,7 +14208,7 @@
    "requested_mw": 3483.9,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -14441,28 +14358,28 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100267
        ],
        "reason": "diverged",
-       "max_loading": 53.4358302039238,
-       "vmin": -0.01538700516707016,
-       "vmax": 0.0395724501621435
+       "max_loading": -0.0484454511179541,
+       "vmin": -7.105427357601002e-15,
+       "vmax": 89.35028496502726
       }
      },
      {
       "bus": 141,
       "kind": "gen",
       "mw": 394.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 194.11874999999998,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100308
        ],
        "reason": "diverged",
-       "max_loading": 375.23384477391454,
-       "vmin": -0.01538700516707016,
-       "vmax": 0.0395724501621435
+       "max_loading": 1775573034.4098003,
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      },
      {
@@ -14473,12 +14390,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100267
        ],
-       "reason": "overload",
-       "max_loading": 913.5056457111385,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 117.0656780064369,
+       "vmin": -3.797352104010876,
+       "vmax": 25.002992219783216
       }
      },
      {
@@ -14489,12 +14406,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100293
        ],
        "reason": "overload",
-       "max_loading": 368.70214310832625,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "max_loading": 906101248.0119518,
+       "vmin": 4.94273e-319,
+       "vmax": 5.45352967886e-312
       }
      },
      {
@@ -14505,12 +14422,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100113
        ],
        "reason": "diverged",
-       "max_loading": 248.739086168096,
-       "vmin": -537002496.011955,
-       "vmax": 604111360.0119375
+       "max_loading": 0.009994717175864266,
+       "vmin": -151027840.00298536,
+       "vmax": 671220224.011925
       }
      },
      {
@@ -14521,30 +14438,30 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100180
        ],
        "reason": "diverged",
-       "max_loading": 1775179336.0414305,
-       "vmin": -26628.01562536391,
-       "vmax": 1342440448.023923
+       "max_loading": 1745223680.04773,
+       "vmin": 0.0,
+       "vmax": 1775179336.0414305
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 190.52578124999997,
+    "joint_t": 0.0546875,
     "joint_binding": {
      "contingency": [
-      100293
+      100113
      ],
      "reason": "diverged",
-     "max_loading": 295290072.9421382,
+     "max_loading": 1802066367.7166035,
      "vmin": 0.0,
-     "vmax": 1802066367.7166035
+     "vmax": 6.7582912183053e-310
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 304,
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
      "admitted": [],
@@ -14559,18 +14476,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 313.76953125,
+    "sum_individual_mw": 507.88828125,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 304
     }
    },
-   "solves": 8773,
-   "seconds": 36.116055727005005
+   "solves": 9267,
+   "seconds": 41.569557666778564
   },
   {
    "seed": 16,
@@ -14740,12 +14657,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100349
        ],
-       "reason": "diverged",
-       "max_loading": 955.2082288170379,
-       "vmin": -1.0,
-       "vmax": 1.0
+       "reason": "overload",
+       "max_loading": 810.8966310716828,
+       "vmin": 54.402413435341614,
+       "vmax": 607.7422801196133
       }
      },
      {
@@ -14756,12 +14673,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100349
        ],
        "reason": "diverged",
-       "max_loading": 13.163579880799421,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "max_loading": 1861.6800307646752,
+       "vmin": -202.57215887590496,
+       "vmax": 249.11999999999986
       }
      },
      {
@@ -14772,12 +14689,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100349
        ],
-       "reason": "overload",
-       "max_loading": 85.98966075580762,
-       "vmin": 0.9289999999999999,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1861.6800307646752,
+       "vmin": -16216.216216216217,
+       "vmax": 616760745.5729004
       }
      },
      {
@@ -14788,12 +14705,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100293
        ],
-       "reason": "overload",
-       "max_loading": 164.9322578324956,
-       "vmin": 0.9289999999999999,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1535.251091179931,
+       "vmin": 0.0,
+       "vmax": 0.999980890958786
       }
      },
      {
@@ -14804,30 +14721,30 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100308
        ],
        "reason": "diverged",
-       "max_loading": 147.18604607071933,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "max_loading": 1535.251091179931,
+       "vmin": 0.0,
+       "vmax": 0.999980890958786
       }
      }
     ],
-    "joint_mw": 160.890625,
-    "joint_t": 0.0546875,
+    "joint_mw": 0.0,
+    "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100113
+      100308
      ],
      "reason": "diverged",
-     "max_loading": 917280000.0000001,
-     "vmin": 0.0,
-     "vmax": 1775391908.2136471
+     "max_loading": 308395063.0929435,
+     "vmin": -9.076271083681702,
+     "vmax": 25.627857948375656
     },
     "baseline": {
      "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "diverged": 0,
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -14852,8 +14769,8 @@
      "cases": 305
     }
    },
-   "solves": 6807,
-   "seconds": 31.873961448669434
+   "solves": 6979,
+   "seconds": 30.989004850387573
   },
   {
    "seed": 17,
@@ -15026,9 +14943,9 @@
         100115
        ],
        "reason": "diverged",
-       "max_loading": 0.14132772673877625,
-       "vmin": 0.0,
-       "vmax": 1.0
+       "max_loading": 1372.9517586988188,
+       "vmin": -23.632108376527253,
+       "vmax": 8.969773921751424
       }
      },
      {
@@ -15039,12 +14956,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100186
        ],
-       "reason": "overload",
-       "max_loading": 1372.9517586988188,
-       "vmin": 108.96777555132313,
-       "vmax": 1861.6800307646752
+       "reason": "diverged",
+       "max_loading": 1941.5629809947166,
+       "vmin": -96.4502631849007,
+       "vmax": 45.195652105678704
       }
      },
      {
@@ -15055,12 +14972,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100267
        ],
-       "reason": "overload",
-       "max_loading": 5.913521754764805,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 272.95641646588274,
+       "vmin": -2.8025533356453285,
+       "vmax": 29.017806712553895
       }
      },
      {
@@ -15071,12 +14988,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100180
        ],
-       "reason": "overload",
-       "max_loading": 913.5056457111385,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 1941.5629809947166,
+       "vmin": -38.83895246556817,
+       "vmax": 18.199554110264067
       }
      },
      {
@@ -15087,12 +15004,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100308
+        100267
        ],
        "reason": "diverged",
-       "max_loading": 1941.5629809947166,
-       "vmin": -72.6462703851402,
-       "vmax": 35.78586705251097
+       "max_loading": 1535.251091179931,
+       "vmin": -101.04226556326326,
+       "vmax": 22.855750757155555
       }
      }
     ],
@@ -15103,14 +15020,14 @@
       100115
      ],
      "reason": "diverged",
-     "max_loading": 300632948.1112269,
-     "vmin": -102330000.0,
-     "vmax": 917280000.0000001
+     "max_loading": -0.4057921785584541,
+     "vmin": -14.027352924966829,
+     "vmax": 35.009702236931396
     },
     "baseline": {
      "cases": 304,
-     "diverged": 0,
-     "insecure": 0
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
      "admitted": [],
@@ -15135,8 +15052,8 @@
      "cases": 304
     }
    },
-   "solves": 7088,
-   "seconds": 29.825257301330566
+   "solves": 6997,
+   "seconds": 31.231364727020264
   },
   {
    "seed": 18,
@@ -15309,7 +15226,7 @@
         100293
        ],
        "reason": "diverged",
-       "max_loading": 619.8445493007649,
+       "max_loading": -0.34338547342246833,
        "vmin": 0.0,
        "vmax": 0.0
       }
@@ -15322,12 +15239,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100267
+        100113
        ],
-       "reason": "diverged",
-       "max_loading": 947711797.0190428,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "reason": "overload",
+       "max_loading": 6.545689922353813,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
@@ -15338,12 +15255,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100293
+        100180
        ],
        "reason": "diverged",
-       "max_loading": 1246.68969552394,
-       "vmin": -13.187210061487725,
-       "vmax": 20.15476498926097
+       "max_loading": 910378971.2503157,
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      },
      {
@@ -15357,9 +15274,9 @@
         100293
        ],
        "reason": "diverged",
-       "max_loading": 1389.199908321423,
-       "vmin": -9.064901349253748,
-       "vmax": 18.422037235837102
+       "max_loading": -0.4791485281943093,
+       "vmin": -1.741436887487118,
+       "vmax": 6.826978721666532
       }
      },
      {
@@ -15373,9 +15290,9 @@
         100293
        ],
        "reason": "diverged",
-       "max_loading": 524.3981354761437,
-       "vmin": -19.80304803688282,
-       "vmax": 12.445157314295699
+       "max_loading": -0.06715852283444566,
+       "vmin": -13.483494037369695,
+       "vmax": 18.861178347117974
       }
      }
     ],
@@ -15383,12 +15300,12 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100186
+      100293
      ],
      "reason": "diverged",
-     "max_loading": 535500000.0,
-     "vmin": -31410000.0,
-     "vmax": 585000000.0
+     "max_loading": 917280000.0000001,
+     "vmin": -279694338.2661828,
+     "vmax": 660916866.3055549
     },
     "baseline": {
      "cases": 305,
@@ -15418,8 +15335,8 @@
      "cases": 305
     }
    },
-   "solves": 7308,
-   "seconds": 29.896044731140137
+   "solves": 6914,
+   "seconds": 29.710161924362183
   },
   {
    "seed": 19,
@@ -15702,7 +15619,7 @@
     }
    },
    "solves": 4662,
-   "seconds": 22.615171909332275
+   "seconds": 23.3800630569458
   },
   {
    "seed": 20,
@@ -15748,7 +15665,7 @@
    "requested_mw": 2640.7,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 296
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -15878,124 +15795,156 @@
       "bus": 212,
       "kind": "gen",
       "mw": 520.3,
-      "capacity_mw": 252.0203125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100303
+        100180
        ],
-       "reason": "overload",
-       "max_loading": 1.0041581211382384,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 296.4497487125851,
+       "vmin": -126.74932524286083,
+       "vmax": 25.24232529845203
       }
      },
      {
       "bus": 168,
       "kind": "gen",
       "mw": 100.5,
-      "capacity_mw": 100.5,
-      "fits": true,
-      "binding": null
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100113
+       ],
+       "reason": "diverged",
+       "max_loading": 94.65783551220719,
+       "vmin": -1.879571689499005,
+       "vmax": 2.0259627860662186
+      }
      },
      {
       "bus": 204,
       "kind": "gen",
       "mw": 207.6,
-      "capacity_mw": 207.6,
-      "fits": true,
-      "binding": null
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100115
+       ],
+       "reason": "diverged",
+       "max_loading": 12.739789520067822,
+       "vmin": -9.848765645246422,
+       "vmax": 3.913332664552641
+      }
      },
      {
       "bus": 210,
       "kind": "gen",
       "mw": 126.5,
-      "capacity_mw": 126.5,
-      "fits": true,
-      "binding": null
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100115
+       ],
+       "reason": "diverged",
+       "max_loading": 0.004414087268805561,
+       "vmin": -2.8142120758073785,
+       "vmax": 4.802744968660935
+      }
      },
      {
       "bus": 214,
       "kind": "gen",
       "mw": 1222.4,
-      "capacity_mw": 248.3,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100303
+        100186
        ],
-       "reason": "overload",
-       "max_loading": 1.0096431037248288,
-       "vmin": 0.929,
-       "vmax": 1.0735000000000001
+       "reason": "diverged",
+       "max_loading": 1.6984190146016782,
+       "vmin": -37.434936450690145,
+       "vmax": 40.95302873062248
       }
      },
      {
       "bus": 205,
       "kind": "gen",
       "mw": 198.0,
-      "capacity_mw": 198.0,
-      "fits": true,
-      "binding": null
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100113
+       ],
+       "reason": "diverged",
+       "max_loading": -0.3677421392030564,
+       "vmin": -4.768381141848324,
+       "vmax": 37.54980887245452
+      }
      },
      {
       "bus": 207,
       "kind": "gen",
       "mw": 265.4,
-      "capacity_mw": 265.4,
-      "fits": true,
-      "binding": null
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100115
+       ],
+       "reason": "diverged",
+       "max_loading": 0.018566253093265993,
+       "vmin": -5.91316175219646,
+       "vmax": 10.146140343508293
+      }
      }
     ],
-    "joint_mw": 330.08750000000003,
-    "joint_t": 0.125,
+    "joint_mw": 0.0,
+    "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100273
+      100186
      ],
-     "reason": "overload",
-     "max_loading": 1.0419404152755505,
-     "vmin": 0.929,
-     "vmax": 1.0734999999999997
+     "reason": "diverged",
+     "max_loading": 1164898275.2581055,
+     "vmin": -5.365292996423097,
+     "vmax": 16.27544846496143
     },
     "baseline": {
-     "cases": 297,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 304,
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
-     "admitted": [
-      3,
-      5
-     ],
-     "mw": 324.5,
-     "checks": 119
+     "admitted": [],
+     "mw": 0.0,
+     "checks": 128
     },
     "largest_first": {
-     "admitted": [
-      6
-     ],
-     "mw": 265.4
+     "admitted": [],
+     "mw": 0.0
     },
     "queue": {
-     "admitted": [
-      3,
-      5
-     ],
-     "mw": 324.5
+     "admitted": [],
+     "mw": 0.0
     },
-    "sum_individual_mw": 1398.3203125,
-    "fits_alone_mw": 898.0,
+    "sum_individual_mw": 0.0,
+    "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 297
+     "cases": 304
     }
    },
-   "solves": 6933,
-   "seconds": 35.68888974189758
+   "solves": 9907,
+   "seconds": 45.203070878982544
   },
   {
    "seed": 21,
@@ -16036,7 +15985,7 @@
    "requested_mw": 1858.3,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 296
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -16182,31 +16131,31 @@
       "bus": 74,
       "kind": "gen",
       "mw": 279.8,
-      "capacity_mw": 41.5328125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100058
+        100293
        ],
-       "reason": "overload",
-       "max_loading": 1.0102449102618505,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 810.8966310716828,
+       "vmin": -292.0810619257247,
+       "vmax": 299.7502742720249
       }
      },
      {
       "bus": 1,
       "kind": "gen",
       "mw": 300.2,
-      "capacity_mw": 236.87656249999998,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100040
+        100308
        ],
        "reason": "overload",
-       "max_loading": 1.0004116969435515,
-       "vmin": 0.9290000000000002,
+       "max_loading": 834.9711984138147,
+       "vmin": 0.929,
        "vmax": 1.0735
       }
      },
@@ -16214,31 +16163,31 @@
       "bus": 30,
       "kind": "load",
       "mw": 370.4,
-      "capacity_mw": 205.45624999999998,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100082
+        100186
        ],
-       "reason": "overload",
-       "max_loading": 1.0038165682111195,
-       "vmin": 0.9243496013879426,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 906101248.011955,
+       "vmin": -0.5938725471607756,
+       "vmax": 0.5313725471607943
       }
      },
      {
       "bus": 13,
       "kind": "gen",
       "mw": 347.8,
-      "capacity_mw": 266.284375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100092
+        100113
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7876106901012258,
-       "vmin": 0.8997675041648853,
+       "reason": "overload",
+       "max_loading": 853.608441955087,
+       "vmin": 0.929,
        "vmax": 1.0734999999999997
       }
      },
@@ -16246,76 +16195,76 @@
       "bus": 10,
       "kind": "load",
       "mw": 318.5,
-      "capacity_mw": 258.78125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100343
+        100308
        ],
        "reason": "overload",
-       "max_loading": 1.0023230321320036,
+       "max_loading": 1180.3260643039464,
        "vmin": 0.929,
-       "vmax": 1.0739162381546463
+       "vmax": 1.0735
       }
      },
      {
       "bus": 7,
       "kind": "gen",
       "mw": 241.6,
-      "capacity_mw": 241.6,
-      "fits": true,
-      "binding": null
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100180
+       ],
+       "reason": "overload",
+       "max_loading": 1941.5629809947166,
+       "vmin": 0.929,
+       "vmax": 1.0735
+      }
      }
     ],
-    "joint_mw": 188.73359374999998,
-    "joint_t": 0.1015625,
+    "joint_mw": 0.0,
+    "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100058
+      100115
      ],
      "reason": "overload",
-     "max_loading": 1.012572080373263,
+     "max_loading": 1941.5629809947166,
      "vmin": 0.929,
      "vmax": 1.0735
     },
     "baseline": {
-     "cases": 297,
+     "cases": 304,
      "diverged": 0,
      "insecure": 0
     },
     "cluster": {
-     "admitted": [
-      3,
-      4
-     ],
-     "mw": 666.3,
-     "checks": 46
+     "admitted": [],
+     "mw": 0.0,
+     "checks": 64
     },
     "largest_first": {
-     "admitted": [
-      5
-     ],
-     "mw": 241.6
+     "admitted": [],
+     "mw": 0.0
     },
     "queue": {
-     "admitted": [
-      4,
-      5
-     ],
-     "mw": 560.1
+     "admitted": [],
+     "mw": 0.0
     },
-    "sum_individual_mw": 1250.53125,
-    "fits_alone_mw": 241.6,
+    "sum_individual_mw": 0.0,
+    "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 297
+     "cases": 304
     }
    },
-   "solves": 6531,
-   "seconds": 34.41196537017822
+   "solves": 9156,
+   "seconds": 42.62866449356079
   },
   {
    "seed": 22,
@@ -16351,7 +16300,7 @@
    "requested_mw": 1552.0,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 296
    },
    "P1": {
     "individual": [
@@ -16482,124 +16431,124 @@
       "bus": 219,
       "kind": "gen",
       "mw": 453.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 312.0593505859375,
       "fits": false,
       "binding": {
        "contingency": [
-        100349
+        100316
        ],
-       "reason": "diverged",
-       "max_loading": 913.5056457111385,
-       "vmin": -540.0,
-       "vmax": 0.0
+       "reason": "overload",
+       "max_loading": 1.0020450520991735,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 197,
       "kind": "load",
       "mw": 419.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 150.8296875,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100092
        ],
-       "reason": "diverged",
-       "max_loading": 16.948136330005827,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "reason": "low voltage",
+       "max_loading": 0.7899742368162072,
+       "vmin": 0.8995256492937762,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 209,
       "kind": "gen",
       "mw": 180.1,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100113
-       ],
-       "reason": "diverged",
-       "max_loading": 8.375821264387097,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
-      }
+      "capacity_mw": 180.1,
+      "fits": true,
+      "binding": null
      },
      {
       "bus": 212,
       "kind": "gen",
       "mw": 333.4,
-      "capacity_mw": 0.0,
+      "capacity_mw": 252.6546875,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100303
        ],
        "reason": "overload",
-       "max_loading": 77.31569651443084,
+       "max_loading": 1.002689556438872,
        "vmin": 0.929,
-       "vmax": 1.0734999999999997
+       "vmax": 1.0735
       }
      },
      {
       "bus": 215,
       "kind": "load",
       "mw": 165.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 151.46015624999998,
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100092
        ],
-       "reason": "overload",
-       "max_loading": 3.5286205840601754,
-       "vmin": 0.929,
-       "vmax": 1.0734999999999997
+       "reason": "low voltage",
+       "max_loading": 0.7877028191342738,
+       "vmin": 0.8999818408271135,
+       "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 375.87499999999994,
-    "joint_t": 0.2421875,
+    "joint_mw": 533.4999999999999,
+    "joint_t": 0.34375,
     "joint_binding": {
      "contingency": [
-      100113
+      100300
      ],
-     "reason": "diverged",
-     "max_loading": 917280000.0000001,
-     "vmin": 0.0,
-     "vmax": 1775808780.756443
+     "reason": "overload",
+     "max_loading": 1.006978603395656,
+     "vmin": 0.929,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "cases": 297,
+     "diverged": 0,
+     "insecure": 0
     },
     "cluster": {
-     "admitted": [],
-     "mw": 0.0,
-     "checks": 32
+     "admitted": [
+      2,
+      4
+     ],
+     "mw": 345.79999999999995,
+     "checks": 28
     },
     "largest_first": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      2,
+      4
+     ],
+     "mw": 345.79999999999995
     },
     "queue": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      2
+     ],
+     "mw": 180.1
     },
-    "sum_individual_mw": 0.0,
-    "fits_alone_mw": 0.0,
+    "sum_individual_mw": 1047.1038818359375,
+    "fits_alone_mw": 180.1,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 297
     }
    },
-   "solves": 8136,
-   "seconds": 38.190889835357666
+   "solves": 5575,
+   "seconds": 32.44084620475769
   },
   {
    "seed": 23,
@@ -16857,10 +16806,10 @@
        "contingency": [
         100113
        ],
-       "reason": "diverged",
+       "reason": "overload",
        "max_loading": 66.50965632367998,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "vmin": 0.017681925150417926,
+       "vmax": 0.7107370549170116
       }
      },
      {
@@ -16873,10 +16822,10 @@
        "contingency": [
         100113
        ],
-       "reason": "diverged",
+       "reason": "overload",
        "max_loading": 14.39033862773816,
-       "vmin": -17.930076629544377,
-       "vmax": 74.27622636563042
+       "vmin": 0.9290000000000002,
+       "vmax": 1.0734999999999997
       }
      }
     ],
@@ -16887,9 +16836,9 @@
       100113
      ],
      "reason": "diverged",
-     "max_loading": 140802.95538167076,
-     "vmin": 0.0,
-     "vmax": 4.01107e-319
+     "max_loading": 1372.9517586988188,
+     "vmin": -114.03,
+     "vmax": 1829.4464666755077
     },
     "baseline": {
      "cases": 305,
@@ -16920,7 +16869,7 @@
     }
    },
    "solves": 9478,
-   "seconds": 44.23846459388733
+   "seconds": 45.78850793838501
   },
   {
    "seed": 24,
@@ -17108,8 +17057,8 @@
        ],
        "reason": "diverged",
        "max_loading": 12.413848701777447,
-       "vmin": -0.03813595322943589,
-       "vmax": 0.023133370309107927
+       "vmin": 0.0,
+       "vmax": 0.0
       }
      },
      {
@@ -17124,8 +17073,8 @@
        ],
        "reason": "overload",
        "max_loading": 117.0656780064369,
-       "vmin": 0.11174814980062518,
-       "vmax": 1827.852141239319
+       "vmin": 0.1117481498006252,
+       "vmax": 1827.8566437303543
       }
      },
      {
@@ -17140,8 +17089,8 @@
        ],
        "reason": "diverged",
        "max_loading": 220.48767580382622,
-       "vmin": -6.874704129243582e-17,
-       "vmax": 1.0
+       "vmin": -102330000.0,
+       "vmax": 917280000.0000001
       }
      },
      {
@@ -17170,10 +17119,10 @@
        "contingency": [
         100115
        ],
-       "reason": "diverged",
+       "reason": "overload",
        "max_loading": 8.951228882014329,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
@@ -17186,10 +17135,10 @@
        "contingency": [
         100180
        ],
-       "reason": "diverged",
+       "reason": "overload",
        "max_loading": 195.62977066468096,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      }
     ],
@@ -17233,7 +17182,7 @@
     }
    },
    "solves": 10162,
-   "seconds": 44.04461693763733
+   "seconds": 45.911643505096436
   },
   {
    "seed": 25,
@@ -17264,7 +17213,7 @@
    "requested_mw": 1074.9,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 296
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -17378,107 +17327,108 @@
       "bus": 202,
       "kind": "load",
       "mw": 367.8,
-      "capacity_mw": 149.41875000000002,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100092
+        100267
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7890019305717124,
-       "vmin": 0.8998333314023115,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 30.265492808418344,
+       "vmin": -63.27203272609865,
+       "vmax": 209.77524633293643
       }
      },
      {
       "bus": 202,
       "kind": "gen",
       "mw": 273.6,
-      "capacity_mw": 273.6,
-      "fits": true,
-      "binding": null
+      "capacity_mw": 0.0,
+      "fits": false,
+      "binding": {
+       "contingency": [
+        100115
+       ],
+       "reason": "high voltage",
+       "max_loading": -0.03325157240858299,
+       "vmin": 51.08687226449365,
+       "vmax": 140.15879542619038
+      }
      },
      {
       "bus": 170,
       "kind": "load",
       "mw": 201.8,
-      "capacity_mw": 49.66518287658692,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100268
+        100115
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7107370549169866,
-       "vmin": 0.8994549422596192,
-       "vmax": 1.0735
+       "reason": "high voltage",
+       "max_loading": -24.739609997637157,
+       "vmin": 75.96147381059424,
+       "vmax": 428.54294659606757
       }
      },
      {
       "bus": 169,
       "kind": "gen",
       "mw": 231.7,
-      "capacity_mw": 167.4960205078125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100385
+        100267
        ],
-       "reason": "overload",
-       "max_loading": 1.0010731689596457,
-       "vmin": 0.9290000000000002,
-       "vmax": 1.0735
+       "reason": "high voltage",
+       "max_loading": 0.7107370549170074,
+       "vmin": 346.7268512827075,
+       "vmax": 708.0861382705837
       }
      }
     ],
-    "joint_mw": 260.32734375,
-    "joint_t": 0.2421875,
+    "joint_mw": 125.96484375000001,
+    "joint_t": 0.1171875,
     "joint_binding": {
      "contingency": [
-      100268
+      100113
      ],
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170259,
-     "vmin": 0.8998270559470664,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 917280000.0000001,
+     "vmin": 0.0,
+     "vmax": 1775547890.7587938
     },
     "baseline": {
-     "cases": 297,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 304,
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
-     "admitted": [
-      0,
-      1
-     ],
-     "mw": 641.4000000000001,
-     "checks": 6
+     "admitted": [],
+     "mw": 0.0,
+     "checks": 16
     },
     "largest_first": {
-     "admitted": [
-      1
-     ],
-     "mw": 273.6
+     "admitted": [],
+     "mw": 0.0
     },
     "queue": {
-     "admitted": [
-      1
-     ],
-     "mw": 273.6
+     "admitted": [],
+     "mw": 0.0
     },
-    "sum_individual_mw": 640.1799533843995,
-    "fits_alone_mw": 273.6,
+    "sum_individual_mw": 0.0,
+    "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 297
+     "cases": 304
     }
    },
-   "solves": 6608,
-   "seconds": 34.85173416137695
+   "solves": 7577,
+   "seconds": 37.77179217338562
   },
   {
    "seed": 26,
@@ -17514,7 +17464,7 @@
    "requested_mw": 2204.9,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 296
    },
    "P1": {
     "individual": [
@@ -17644,30 +17594,30 @@
       "bus": 263,
       "kind": "gen",
       "mw": 335.9,
-      "capacity_mw": 0.0,
+      "capacity_mw": 107.59296875,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100374
        ],
-       "reason": "diverged",
-       "max_loading": 105.34794987247955,
-       "vmin": 0.0,
-       "vmax": 0.0
+       "reason": "overload",
+       "max_loading": 1.0001140300607483,
+       "vmin": 0.9289999999999999,
+       "vmax": 1.0734999999999997
       }
      },
      {
       "bus": 150,
       "kind": "gen",
       "mw": 325.0,
-      "capacity_mw": 0.0,
+      "capacity_mw": 86.328125,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100374
        ],
        "reason": "overload",
-       "max_loading": 105.29923064925677,
+       "max_loading": 1.006911543325066,
        "vmin": 0.929,
        "vmax": 1.0735
       }
@@ -17676,14 +17626,14 @@
       "bus": 125,
       "kind": "gen",
       "mw": 272.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 100.05859375,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100230
        ],
        "reason": "overload",
-       "max_loading": 88.28935492899217,
+       "max_loading": 1.0070977626046682,
        "vmin": 0.929,
        "vmax": 1.0735
       }
@@ -17692,14 +17642,14 @@
       "bus": 117,
       "kind": "gen",
       "mw": 797.5,
-      "capacity_mw": 0.0,
+      "capacity_mw": 105.91796875,
       "fits": false,
       "binding": {
        "contingency": [
-        100186
+        100374
        ],
        "reason": "overload",
-       "max_loading": 258.3881121316379,
+       "max_loading": 1.0065471084064834,
        "vmin": 0.929,
        "vmax": 1.0735
       }
@@ -17708,34 +17658,34 @@
       "bus": 120,
       "kind": "gen",
       "mw": 474.0,
-      "capacity_mw": 0.0,
+      "capacity_mw": 277.734375,
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100204
        ],
-       "reason": "diverged",
-       "max_loading": 106.73780861424285,
-       "vmin": -102330000.0,
-       "vmax": 917280000.0000001
+       "reason": "low voltage",
+       "max_loading": 0.9056874218811877,
+       "vmin": 0.8999970778173288,
+       "vmax": 1.0735
       }
      }
     ],
-    "joint_mw": 0.0,
-    "joint_t": 0.0,
+    "joint_mw": 155.03203125000002,
+    "joint_t": 0.0703125,
     "joint_binding": {
      "contingency": [
-      100113
+      100374
      ],
-     "reason": "diverged",
-     "max_loading": 29.97597014480291,
-     "vmin": -102330000.0,
-     "vmax": 130770000.00000001
+     "reason": "overload",
+     "max_loading": 1.022118051065051,
+     "vmin": 0.929,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "cases": 297,
+     "diverged": 0,
+     "insecure": 0
     },
     "cluster": {
      "admitted": [],
@@ -17750,18 +17700,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 0.0,
+    "sum_individual_mw": 677.63203125,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 297
     }
    },
-   "solves": 6566,
-   "seconds": 27.934102773666382
+   "solves": 4662,
+   "seconds": 22.360785961151123
   },
   {
    "seed": 27,
@@ -17797,7 +17747,7 @@
    "requested_mw": 2789.3,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 304
+    "P1+P7": 296
    },
    "P1": {
     "individual": [
@@ -17925,47 +17875,47 @@
       "bus": 119,
       "kind": "gen",
       "mw": 149.3,
-      "capacity_mw": 0.0,
+      "capacity_mw": 103.81015625,
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100362
        ],
-       "reason": "diverged",
-       "max_loading": 33.39746593234126,
-       "vmin": -0.038411398850848336,
-       "vmax": 0.039573555338701986
+       "reason": "overload",
+       "max_loading": 1.0020783234311998,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
       "bus": 160,
       "kind": "load",
       "mw": 1312.1,
-      "capacity_mw": 0.0,
+      "capacity_mw": 30.752343749999998,
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100223
        ],
-       "reason": "overload",
-       "max_loading": 59.52788980605936,
-       "vmin": 0.9290000000000002,
-       "vmax": 1.0735
+       "reason": "low voltage",
+       "max_loading": 0.9122440415218108,
+       "vmin": 0.8955782345879412,
+       "vmax": 1.0734999999999997
       }
      },
      {
       "bus": 124,
       "kind": "gen",
       "mw": 695.7,
-      "capacity_mw": 0.0,
+      "capacity_mw": 135.87890625,
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100228
        ],
        "reason": "overload",
-       "max_loading": 225.40515311596258,
-       "vmin": 0.929,
+       "max_loading": 1.008281259834798,
+       "vmin": 0.9289999999999999,
        "vmax": 1.0735
       }
      },
@@ -17973,15 +17923,15 @@
       "bus": 120,
       "kind": "gen",
       "mw": 398.6,
-      "capacity_mw": 0.0,
+      "capacity_mw": 280.265625,
       "fits": false,
       "binding": {
        "contingency": [
-        100180
+        100204
        ],
-       "reason": "overload",
-       "max_loading": 125.01248234346602,
-       "vmin": 0.9289999999999999,
+       "reason": "low voltage",
+       "max_loading": 0.9076108574066362,
+       "vmin": 0.8996708578516588,
        "vmax": 1.0735
       }
      },
@@ -17989,60 +17939,58 @@
       "bus": 115,
       "kind": "load",
       "mw": 233.6,
-      "capacity_mw": 0.0,
-      "fits": false,
-      "binding": {
-       "contingency": [
-        100349
-       ],
-       "reason": "overload",
-       "max_loading": 46.96960999763716,
-       "vmin": 0.929,
-       "vmax": 1.0735
-      }
+      "capacity_mw": 233.6,
+      "fits": true,
+      "binding": null
      }
     ],
-    "joint_mw": 21.791406249999998,
-    "joint_t": 0.0078125,
+    "joint_mw": 65.37421875,
+    "joint_t": 0.0234375,
     "joint_binding": {
      "contingency": [
-      100113
+      100223
      ],
-     "reason": "diverged",
-     "max_loading": 917280000.0000001,
-     "vmin": -1.4210854715202004e-08,
-     "vmax": 140894.62337915503
+     "reason": "low voltage",
+     "max_loading": 0.9231900299586215,
+     "vmin": 0.8919848942411504,
+     "vmax": 1.0735
     },
     "baseline": {
-     "cases": 305,
-     "diverged": 8,
-     "insecure": 8
+     "cases": 297,
+     "diverged": 0,
+     "insecure": 0
     },
     "cluster": {
-     "admitted": [],
-     "mw": 0.0,
-     "checks": 32
+     "admitted": [
+      4
+     ],
+     "mw": 233.6,
+     "checks": 30
     },
     "largest_first": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      4
+     ],
+     "mw": 233.6
     },
     "queue": {
-     "admitted": [],
-     "mw": 0.0
+     "admitted": [
+      4
+     ],
+     "mw": 233.6
     },
-    "sum_individual_mw": 0.0,
-    "fits_alone_mw": 0.0,
+    "sum_individual_mw": 784.30703125,
+    "fits_alone_mw": 233.6,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 305
+     "cases": 297
     }
    },
-   "solves": 6536,
-   "seconds": 33.192564725875854
+   "solves": 4543,
+   "seconds": 28.24408793449402
   },
   {
    "seed": 28,
@@ -18088,7 +18036,7 @@
    "requested_mw": 4017.5,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 303
+    "P1+P7": 304
    },
    "P1": {
     "individual": [
@@ -18254,12 +18202,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100115
+        100349
        ],
-       "reason": "diverged",
-       "max_loading": 0.5591347140486863,
-       "vmin": -1.0,
-       "vmax": 1.0
+       "reason": "overload",
+       "max_loading": 810.8966310716828,
+       "vmin": 346.7268512827075,
+       "vmax": 708.0861382705837
       }
      },
      {
@@ -18270,12 +18218,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100267
        ],
-       "reason": "diverged",
-       "max_loading": -0.06830698131165822,
-       "vmin": -1.0,
-       "vmax": 1.0
+       "reason": "overload",
+       "max_loading": 1656.7118245981762,
+       "vmin": 0.9086374063507696,
+       "vmax": 1.0735
       }
      },
      {
@@ -18289,7 +18237,7 @@
         100293
        ],
        "reason": "overload",
-       "max_loading": 1.882762876273489,
+       "max_loading": 1535.251091179931,
        "vmin": 0.9289999999999999,
        "vmax": 1.0735
       }
@@ -18304,10 +18252,10 @@
        "contingency": [
         100308
        ],
-       "reason": "diverged",
-       "max_loading": 0.710737054916966,
-       "vmin": -89.73861537513626,
-       "vmax": 20.02771356076849
+       "reason": "overload",
+       "max_loading": 1941.5629809947166,
+       "vmin": 0.929,
+       "vmax": 1.0735
       }
      },
      {
@@ -18318,12 +18266,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100308
        ],
-       "reason": "diverged",
-       "max_loading": -0.05352575413947533,
-       "vmin": -6.428365218496774,
-       "vmax": 3.3203278028075087
+       "reason": "overload",
+       "max_loading": 812.4548415803484,
+       "vmin": 0.9290000000000002,
+       "vmax": 1.0735
       }
      },
      {
@@ -18334,12 +18282,12 @@
       "fits": false,
       "binding": {
        "contingency": [
-        100113
+        100308
        ],
-       "reason": "diverged",
-       "max_loading": 52.80712975149896,
-       "vmin": -59.33253485228937,
-       "vmax": 3.1163709520629954
+       "reason": "overload",
+       "max_loading": 1941.5629809947166,
+       "vmin": 0.929,
+       "vmax": 1.0735000000000001
       }
      },
      {
@@ -18352,10 +18300,10 @@
        "contingency": [
         100293
        ],
-       "reason": "diverged",
-       "max_loading": 0.7107370549170118,
-       "vmin": -70.60043268484111,
-       "vmax": 7.767695643102115
+       "reason": "overload",
+       "max_loading": 1941.5629809947166,
+       "vmin": 0.929,
+       "vmax": 1.0735000000000001
       }
      }
     ],
@@ -18363,15 +18311,15 @@
     "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100115
+      100293
      ],
      "reason": "diverged",
-     "max_loading": 917280000.0000001,
-     "vmin": -102330000.0,
-     "vmax": 917280000.0000001
+     "max_loading": 0.7107370549170255,
+     "vmin": -0.4739499266307545,
+     "vmax": 0.9999798820805045
     },
     "baseline": {
-     "cases": 304,
+     "cases": 305,
      "diverged": 0,
      "insecure": 0
     },
@@ -18395,11 +18343,11 @@
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 304
+     "cases": 305
     }
    },
-   "solves": 11546,
-   "seconds": 50.171820402145386
+   "solves": 11561,
+   "seconds": 51.98320293426514
   },
   {
    "seed": 29,
@@ -18450,7 +18398,7 @@
    "requested_mw": 3710.6,
    "n_kept": {
     "P1": 296,
-    "P1+P7": 296
+    "P1+P7": 303
    },
    "P1": {
     "individual": [
@@ -18632,155 +18580,151 @@
       "bus": 147,
       "kind": "load",
       "mw": 391.8,
-      "capacity_mw": 192.8390625,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100206
+        100113
        ],
-       "reason": "low voltage",
-       "max_loading": 0.8680733139479999,
-       "vmin": 0.8999666104420078,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 6.486236609419166,
+       "vmin": -18900000.000000004,
+       "vmax": 917280000.0000001
       }
      },
      {
       "bus": 141,
       "kind": "gen",
       "mw": 897.0,
-      "capacity_mw": 210.234375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100186
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7835768066568292,
-       "vmin": 0.8998868339629076,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 486.17674873353053,
+       "vmin": -4.566080298121345,
+       "vmax": 14.792061611316056
       }
      },
      {
       "bus": 164,
       "kind": "gen",
       "mw": 406.9,
-      "capacity_mw": 222.5234375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100267
        ],
-       "reason": "low voltage",
-       "max_loading": 0.8224037147008303,
-       "vmin": 0.8994717377720829,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 0.7107370549170187,
+       "vmin": -7.231142273676423,
+       "vmax": 23.155185417023226
       }
      },
      {
       "bus": 106,
       "kind": "load",
       "mw": 490.6,
-      "capacity_mw": 344.953125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100204
+        100186
        ],
-       "reason": "low voltage",
-       "max_loading": 0.9291428707532156,
-       "vmin": 0.8994982285579858,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 0.7107370549170224,
+       "vmin": -14.329873898686708,
+       "vmax": 12.705509144080457
       }
      },
      {
       "bus": 145,
       "kind": "gen",
       "mw": 432.4,
-      "capacity_mw": 310.78749999999997,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100092
+        100267
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7904267509920624,
-       "vmin": 0.8998871785225544,
-       "vmax": 1.0734999999999997
+       "reason": "diverged",
+       "max_loading": 0.7107370549169766,
+       "vmin": -1.005,
+       "vmax": -0.39240034774541843
       }
      },
      {
       "bus": 105,
       "kind": "gen",
       "mw": 323.8,
-      "capacity_mw": 318.740625,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100092
+        100186
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7917401471520824,
-       "vmin": 0.899821544687443,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": 0.7107370549169904,
+       "vmin": -1.005,
+       "vmax": 0.002370341926777336
       }
      },
      {
       "bus": 114,
       "kind": "gen",
       "mw": 314.2,
-      "capacity_mw": 193.9203125,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100210
+        100115
        ],
-       "reason": "overload",
-       "max_loading": 1.004813347244284,
-       "vmin": 0.929,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": -0.04808602267027221,
+       "vmin": -5.685082112186421,
+       "vmax": 2.9373106492279977
       }
      },
      {
       "bus": 104,
       "kind": "gen",
       "mw": 453.9,
-      "capacity_mw": 315.60234375,
+      "capacity_mw": 0.0,
       "fits": false,
       "binding": {
        "contingency": [
-        100092
+        100115
        ],
-       "reason": "low voltage",
-       "max_loading": 0.7923601431740653,
-       "vmin": 0.8998390623010953,
-       "vmax": 1.0735
+       "reason": "diverged",
+       "max_loading": -0.38187441830988295,
+       "vmin": -20.36334170713607,
+       "vmax": 6.742070369871642
       }
      }
     ],
-    "joint_mw": 565.28671875,
-    "joint_t": 0.15234375,
+    "joint_mw": 0.0,
+    "joint_t": 0.0,
     "joint_binding": {
      "contingency": [
-      100204
+      100115
      ],
-     "reason": "low voltage",
-     "max_loading": 0.8048546122411255,
-     "vmin": 0.8996566408213374,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.7107370549170454,
+     "vmin": -102330000.0,
+     "vmax": 917280000.0000001
     },
     "baseline": {
-     "cases": 297,
-     "diverged": 0,
-     "insecure": 0
+     "cases": 304,
+     "diverged": 7,
+     "insecure": 7
     },
     "cluster": {
-     "admitted": [
-      3,
-      5,
-      7
-     ],
-     "mw": 1268.3000000000002,
-     "checks": 198
+     "admitted": [],
+     "mw": 0.0,
+     "checks": 256
     },
     "largest_first": {
      "admitted": [],
@@ -18790,18 +18734,18 @@
      "admitted": [],
      "mw": 0.0
     },
-    "sum_individual_mw": 2109.60078125,
+    "sum_individual_mw": 0.0,
     "fits_alone_mw": 0.0,
     "recheck": {
      "cluster": true,
      "largest_first": true,
      "queue": true,
      "joint": true,
-     "cases": 297
+     "cases": 304
     }
    },
-   "solves": 10676,
-   "seconds": 42.86538505554199
+   "solves": 14701,
+   "seconds": 48.94477391242981
   },
   {
    "seed": 0,
@@ -19132,7 +19076,7 @@
     }
    },
    "solves": 8793,
-   "seconds": 51.705427408218384
+   "seconds": 54.34546732902527
   },
   {
    "seed": 1,
@@ -19341,7 +19285,7 @@
     }
    },
    "solves": 2936,
-   "seconds": 19.116481065750122
+   "seconds": 20.482598781585693
   },
   {
    "seed": 2,
@@ -19469,11 +19413,12 @@
     },
     "cluster": {
      "admitted": [
+      3,
       4,
       5
      ],
-     "mw": 544.2,
-     "checks": 47
+     "mw": 724.3,
+     "checks": 35
     },
     "largest_first": {
      "admitted": [
@@ -19584,11 +19529,12 @@
     },
     "cluster": {
      "admitted": [
+      3,
       4,
       5
      ],
-     "mw": 544.2,
-     "checks": 47
+     "mw": 724.3,
+     "checks": 35
     },
     "largest_first": {
      "admitted": [
@@ -19614,8 +19560,8 @@
      "cases": 310
     }
    },
-   "solves": 5393,
-   "seconds": 36.120095014572144
+   "solves": 5249,
+   "seconds": 31.656111478805542
   },
   {
    "seed": 3,
@@ -19884,7 +19830,7 @@
     }
    },
    "solves": 5377,
-   "seconds": 30.968007802963257
+   "seconds": 36.341909408569336
   },
   {
    "seed": 4,
@@ -20141,7 +20087,7 @@
     }
    },
    "solves": 7991,
-   "seconds": 43.19166827201843
+   "seconds": 44.27829170227051
   },
   {
    "seed": 5,
@@ -20388,7 +20334,7 @@
     }
    },
    "solves": 4112,
-   "seconds": 26.138258934020996
+   "seconds": 26.719699144363403
   },
   {
    "seed": 6,
@@ -20652,7 +20598,7 @@
     }
    },
    "solves": 6595,
-   "seconds": 34.05436301231384
+   "seconds": 35.307103395462036
   },
   {
    "seed": 7,
@@ -20898,7 +20844,7 @@
     }
    },
    "solves": 3786,
-   "seconds": 21.3279812335968
+   "seconds": 21.69250512123108
   },
   {
    "seed": 8,
@@ -21102,7 +21048,7 @@
     }
    },
    "solves": 3547,
-   "seconds": 23.61286163330078
+   "seconds": 23.82489776611328
   },
   {
    "seed": 9,
@@ -21375,7 +21321,7 @@
     }
    },
    "solves": 4678,
-   "seconds": 27.28856587409973
+   "seconds": 28.262312173843384
   },
   {
    "seed": 10,
@@ -21654,7 +21600,7 @@
     }
    },
    "solves": 4634,
-   "seconds": 28.494452714920044
+   "seconds": 29.219618797302246
   },
   {
    "seed": 11,
@@ -21934,7 +21880,7 @@
     }
    },
    "solves": 6387,
-   "seconds": 33.73794889450073
+   "seconds": 34.335606813430786
   },
   {
    "seed": 12,
@@ -22208,7 +22154,7 @@
     }
    },
    "solves": 6465,
-   "seconds": 32.93167304992676
+   "seconds": 34.50709009170532
   },
   {
    "seed": 13,
@@ -22536,7 +22482,7 @@
     }
    },
    "solves": 10786,
-   "seconds": 48.319740772247314
+   "seconds": 50.15776228904724
   },
   {
    "seed": 14,
@@ -22780,7 +22726,7 @@
     }
    },
    "solves": 4124,
-   "seconds": 25.017903804779053
+   "seconds": 26.32376480102539
   },
   {
    "seed": 15,
@@ -23065,7 +23011,7 @@
     }
    },
    "solves": 7551,
-   "seconds": 37.12600350379944
+   "seconds": 38.9845073223114
   },
   {
    "seed": 16,
@@ -23299,7 +23245,7 @@
     }
    },
    "solves": 4282,
-   "seconds": 25.38265037536621
+   "seconds": 27.08364486694336
   },
   {
    "seed": 17,
@@ -23578,7 +23524,7 @@
     }
    },
    "solves": 5029,
-   "seconds": 28.47098469734192
+   "seconds": 29.990102291107178
   },
   {
    "seed": 18,
@@ -23861,7 +23807,7 @@
     }
    },
    "solves": 5373,
-   "seconds": 23.25867462158203
+   "seconds": 24.860164165496826
   },
   {
    "seed": 19,
@@ -24144,7 +24090,7 @@
     }
    },
    "solves": 4740,
-   "seconds": 21.57020902633667
+   "seconds": 22.45764183998108
   },
   {
    "seed": 20,
@@ -24441,7 +24387,7 @@
     }
    },
    "solves": 8013,
-   "seconds": 38.9126660823822
+   "seconds": 40.670496702194214
   },
   {
    "seed": 21,
@@ -24711,7 +24657,7 @@
     }
    },
    "solves": 6569,
-   "seconds": 33.98158073425293
+   "seconds": 35.41477131843567
   },
   {
    "seed": 22,
@@ -24971,7 +24917,7 @@
     }
    },
    "solves": 5981,
-   "seconds": 31.39885640144348
+   "seconds": 33.067193269729614
   },
   {
    "seed": 23,
@@ -25267,7 +25213,7 @@
     }
    },
    "solves": 7890,
-   "seconds": 40.70995020866394
+   "seconds": 42.41399574279785
   },
   {
    "seed": 24,
@@ -25533,7 +25479,7 @@
     }
    },
    "solves": 5565,
-   "seconds": 30.50857162475586
+   "seconds": 31.298623085021973
   },
   {
    "seed": 25,
@@ -25729,7 +25675,7 @@
     }
    },
    "solves": 4337,
-   "seconds": 26.296276092529297
+   "seconds": 26.78549861907959
   },
   {
    "seed": 26,
@@ -25998,7 +25944,7 @@
     }
    },
    "solves": 4774,
-   "seconds": 27.977820873260498
+   "seconds": 28.657352924346924
   },
   {
    "seed": 27,
@@ -26057,9 +26003,9 @@
         100223
        ],
        "reason": "diverged",
-       "max_loading": 156113202.2484824,
-       "vmin": 0.0,
-       "vmax": 1077486372.7313652
+       "max_loading": 619.8445493007649,
+       "vmin": -72.63913028977879,
+       "vmax": 73.42845854124198
       }
      },
      {
@@ -26102,9 +26048,9 @@
       100223
      ],
      "reason": "diverged",
-     "max_loading": 152928946.96214786,
-     "vmin": 0.0,
-     "vmax": 1097141223.8073924
+     "max_loading": 560560000.0,
+     "vmin": -62535000.0,
+     "vmax": 560560000.0
     },
     "baseline": {
      "cases": 309,
@@ -26167,9 +26113,9 @@
         100223
        ],
        "reason": "diverged",
-       "max_loading": 156113202.2484824,
-       "vmin": 0.0,
-       "vmax": 1077486372.7313652
+       "max_loading": 619.8445493007649,
+       "vmin": -72.63913028977879,
+       "vmax": 73.42845854124198
       }
      },
      {
@@ -26212,9 +26158,9 @@
       100223
      ],
      "reason": "diverged",
-     "max_loading": 152928946.96214786,
-     "vmin": 0.0,
-     "vmax": 1097141223.8073924
+     "max_loading": 560560000.0,
+     "vmin": -62535000.0,
+     "vmax": 560560000.0
     },
     "baseline": {
      "cases": 310,
@@ -26257,7 +26203,7 @@
     }
    },
    "solves": 5580,
-   "seconds": 30.224428415298462
+   "seconds": 31.625292778015137
   },
   {
    "seed": 28,
@@ -26586,7 +26532,7 @@
     }
    },
    "solves": 8232,
-   "seconds": 43.35527443885803
+   "seconds": 45.29235792160034
   },
   {
    "seed": 29,
@@ -26919,9 +26865,9 @@
     }
    },
    "solves": 9234,
-   "seconds": 33.06724667549133
+   "seconds": 32.02767467498779
   }
  ],
  "partial": false,
- "wall_seconds": 780.1737728118896
+ "wall_seconds": 798.5924735069275
 }
