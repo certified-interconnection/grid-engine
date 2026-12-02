@@ -104,5 +104,18 @@
    "--src=results/capacity_case_ACTIVSg2000_map.json",
    "--out=results/baselines_case_ACTIVSg2000_map.json"
   ]
+ ],
+ "case300_keepdiag": [
+  [
+   "bench/capacity_study.py",
+   "case300",
+   "0",
+   "{n}",
+   "--screen=1",
+   "--budget=5400",
+   "--season=summer_peak",
+   "--out=results/capacity_case300_map_keepdiag.json",
+   "--tolmw=5"
+  ]
  ]
 }
