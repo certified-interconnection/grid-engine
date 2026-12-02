@@ -112,6 +112,11 @@ def map_job(a):
     flags = {}
     if main_keep is not None:
         flags["keep_mismatch"] = sorted(map(tuple, own_keep)) != sorted(p1_keep)
+        if flags["keep_mismatch"]:
+            # record which outages flip, so a borderline (numerical) disagreement can be told apart from a logic bug
+            om, ow = set(map(tuple, p1_keep)), set(map(tuple, own_keep))
+            flags["keep_diff"] = dict(only_main=[[int(x) for x in c] for c in sorted(om - ow)],
+                                      only_worker=[[int(x) for x in c] for c in sorted(ow - om)])
         flags["season_mismatch"] = abs(float(E.case["bus"][:, 2].sum()) - main_load) > 1e-6
     out = {}
     for name, conts in (("N0", []), ("P1", p1_keep)):
