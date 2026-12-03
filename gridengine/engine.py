@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import os
 import time
 import numpy as np
 from power_grid_model import (CalculationInitialization, CalculationMethod, CalculationType, ComponentType, DatasetType, PowerGridModel,
@@ -15,6 +16,8 @@ from power_grid_model.errors import PowerGridBatchError
 from .contingencies import branch_table
 
 V_BAND = (0.90, 1.10)
+# Set GE_LEGACY_BATCH_ERRORS=1 only to reproduce results computed before the batch_error fix (for comparisons).
+LEGACY_BATCH_ERRORS = os.environ.get("GE_LEGACY_BATCH_ERRORS") == "1"
 
 
 U_NODE = 100e3   # every node at 100 kV; impedances converted on a 100 MVA / 100 ohm base (as in PGM's own IEEE cases)
@@ -165,6 +168,20 @@ class Engine:
         except PowerGridBatchError as e:
             out = e.output
             failed[np.asarray(e.failed_scenarios, dtype=int)] = True
+        # With continue_on_batch_error=True, Power Grid Model 1.13 does not raise: failed scenarios are only reported
+        # in model.batch_error, and their output rows are left uninitialized (often a previous scenario's solution).
+        # Mark them failed and blank their outputs, so a diverged case can never read as a converged one.
+        if LEGACY_BATCH_ERRORS:
+            return out, failed
+        be = getattr(model, "batch_error", None)
+        if be is not None and len(be.failed_scenarios):
+            failed[np.asarray(be.failed_scenarios, dtype=int)] = True
+        if failed.any():
+            for comp, arr in out.items():
+                if arr.ndim >= 1 and arr.shape[0] == n and arr.dtype.names:
+                    for f in arr.dtype.names:
+                        if f != "id" and np.issubdtype(arr.dtype[f], np.floating):
+                            arr[f][failed] = np.nan
         return out, failed
 
     def base_case(self):
