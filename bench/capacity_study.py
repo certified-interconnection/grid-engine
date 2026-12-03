@@ -65,6 +65,9 @@ MAPCAP = flag("mapcap", None, float)
 TOLMW = flag("tolmw", None, float)   # map resolution in MW (bisection tolerance = tolmw / mw_max); default 2% of mw_max
 NOMAP = bool(flag("nomap", 0, int))
 RECHECK = bool(flag("recheck", 0, int))
+# 1 = drop outages the grid already fails without any request (the rule of the 2026-11-30 to 12-02 runs); 0 = keep
+# them and charge a request only if it worsens them (the IEEE 118 rule, and the library default)
+DROP_INSECURE = bool(flag("dropinsecure", 0, int))
 _E = {}
 
 
@@ -91,7 +94,7 @@ def usable(season, names=("P1", "P1+P7")):
     E = engines()[season]
     for name in names:
         if name not in got:
-            cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True)
+            cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True, drop_insecure=DROP_INSECURE)
             got[name] = usable_contingencies(cs, sets_for(E)[name])
     return {k: got[k] for k in names}
 
@@ -106,7 +109,7 @@ def map_job(a):
         season, bus, kind, mw_max = a
         main_keep, main_load = None, None
     E = engines()[season]
-    cs = CapacityStudy(E, [bus], share_baseline=SCREEN, cache_cases=SCREEN)
+    cs = CapacityStudy(E, [bus], share_baseline=SCREEN, cache_cases=SCREEN, drop_insecure=DROP_INSECURE)
     own_keep = usable(season, ("P1",))["P1"][0]
     p1_keep = [tuple(c) for c in main_keep] if main_keep is not None else own_keep
     flags = {}
@@ -152,7 +155,7 @@ def cluster_requests(seed, season, total_load):
 
 def recheck(E, reqs, conts, cl, lf, q, t):
     """Every final cluster answer through a fresh study (no screen, no cache, own baseline) on the full set."""
-    fresh = CapacityStudy(E, sorted({r["bus"] for r in reqs}))
+    fresh = CapacityStudy(E, sorted({r["bus"] for r in reqs}), drop_insecure=DROP_INSECURE)
     out = {}
     for key, adm in (("cluster", cl["admitted"]), ("largest_first", lf["admitted"]), ("queue", q["admitted"])):
         a = np.zeros(len(reqs)); a[adm] = 1
@@ -169,7 +172,7 @@ def cluster_job(a):
     total_load = E.case["bus"][:, 2].sum()
     spec, rng = cluster_requests(seed, season, total_load)
     reqs = spec["requests"]
-    cs = CapacityStudy(E, sorted({r["bus"] for r in reqs}), share_baseline=SCREEN, cache_cases=SCREEN)
+    cs = CapacityStudy(E, sorted({r["bus"] for r in reqs}), share_baseline=SCREEN, cache_cases=SCREEN, drop_insecure=DROP_INSECURE)
     mk = max(10, len(reqs))
     res = dict(seed=seed, season=season, center=spec["center"], requests=reqs, requested_mw=float(sum(r["mw"] for r in reqs)))
     if "sizes_pjm" in spec:

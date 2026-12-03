@@ -43,13 +43,21 @@ def _set_key(conts):
     return tuple(tuple(int(b) for b in (c if isinstance(c, (tuple, list)) else (c,))) for c in conts)
 
 
-def usable_contingencies(study, conts):
-    """Split `conts` into the cases the grid as it is can pass and the ones it cannot.
+def usable_contingencies(study, conts, drop_insecure=None):
+    """Split `conts` into the cases a study measures against and the ones it drops before any request is added.
 
-    A case the no-request grid already fails cannot be held against a request: nobody can be blamed for a violation
-    that is already there, and keeping it makes almost every request fail, so every bus scores 0 MW (IEEE 300 summer:
-    16 of the 322 single outages do not converge and 33 more are already insecure, which zeroed the whole study).
-    Those cases are dropped here, before any request is added, and returned with their branch indices and ids, by
+    Default (drop_insecure False): only cases with no AC solution without any request are dropped, because they
+    cannot be measured. A case the grid already fails but that converges is kept, and `_ok` charges a request only
+    if it makes that case worse (a new overload, a higher loading, a voltage further outside the band). That is how
+    an interconnection study assigns responsibility: a project that worsens an existing violation contributes to it.
+    drop_insecure=True also drops the already-insecure cases (the rule used for the runs of 2026-11-30 to 12-02);
+    it is more lenient, because a request can then worsen an existing overload without being charged.
+
+    A case with no solution on the no-request grid cannot be measured at all, and keeping it zeroed the whole IEEE 300
+    study of 2026-11-29 (summer: 16 of the 322 single outages do not converge). With drop_insecure=False IEEE 300
+    summer capacities are positive but much lower than with drop_insecure=True (a few buses checked on 2026-12-02:
+    23 to 78 MW against 16 to 258 MW), because an already-overloaded branch charges any request that loads it more.
+    Dropped cases are removed here, before any request is added, and returned with their branch indices and ids, by
     reason ("no solution without any request" or "already insecure without any request"), so a study can count them.
 
     What is left is the set every reported capacity, admitted set and certification is checked against.
@@ -59,11 +67,13 @@ def usable_contingencies(study, conts):
     engine (`_usable_sets`), keyed by the contingency set, so every study on that engine filters the same way for
     free; the kept set is registered as passing unchanged, so filtering an already-kept set costs nothing.
     """
+    if drop_insecure is None:
+        drop_insecure = bool(getattr(study, "drop_insecure", False))
     allc = [()] + list(conts)
     z = study._baseline(allc)
     keep, dropped = [], []
     for i, c in enumerate(conts, 1):
-        if bool(z["converged"][i]) and bool(z["secure"][i]):
+        if bool(z["converged"][i]) and (bool(z["secure"][i]) or not drop_insecure):
             keep.append(c)
         else:
             dropped.append(dict(branches=[int(b) for b in c],
@@ -77,14 +87,14 @@ def usable_contingencies(study, conts):
     eng = getattr(study, "eng", None)
     if eng is not None:
         cache = eng.__dict__.setdefault("_usable_sets", {})
-        cache[_set_key(conts)] = (keep, dropped)
-        cache[_set_key(keep)] = (keep, [])      # an already-usable set filters to itself, at no cost
+        cache[(drop_insecure, _set_key(conts))] = (keep, dropped)
+        cache[(drop_insecure, _set_key(keep))] = (keep, [])      # an already-usable set filters to itself, at no cost
     return keep, dropped
 
 
 class CapacityStudy:
     def __init__(self, engine, buses, balance="gens", pf=1.0, share_baseline=False, cache_cases=False,
-                 drop_unusable=True):
+                 drop_unusable=True, drop_insecure=False):
         """share_baseline: reuse the no-request baseline across studies on the same Engine (zero-MW probe loads at
         other buses add nothing, so it is the same grid); off by default.
         cache_cases: remember each case's AC result per (requests, scale), so a case already solved at that injection
@@ -98,6 +108,7 @@ class CapacityStudy:
         self.share_baseline = bool(share_baseline)
         self.cache_cases = bool(cache_cases)
         self.drop_unusable = bool(drop_unusable)
+        self.drop_insecure = bool(drop_insecure)   # see usable_contingencies
         self.dropped = []
         self.dropped_ids = set()
         self.balance = balance
@@ -164,10 +175,10 @@ class CapacityStudy:
         if not self.drop_unusable or not conts:
             return conts
         cache = self.eng.__dict__.setdefault("_usable_sets", {})
-        key = _set_key(conts)
+        key = (self.drop_insecure, _set_key(conts))
         if key not in cache:
-            cache[key] = usable_contingencies(self, conts)
-            cache[_set_key(cache[key][0])] = (cache[key][0], [])
+            cache[key] = usable_contingencies(self, conts, self.drop_insecure)
+            cache[(self.drop_insecure, _set_key(cache[key][0]))] = (cache[key][0], [])
         keep, dropped = cache[key]
         self.dropped = dropped
         self.dropped_ids = {int(i) for d in dropped for i in d["contingency"]}
@@ -400,7 +411,11 @@ def _rkey(requests):
 def _dc_rank(self, requests, conts, combos=None):
     """Indices into [()] + conts: the base case, then the no-request AC baseline's insecure cases (the incremental
     rule always has to look at them), then the rest by DC overload risk (incremental limit, as gridengine.dc) for the
-    requests at full size: together, each alone, and all generation / all load together, unless `combos` given."""
+    requests at full size: together, each alone, and all generation / all load together, unless `combos` given.
+
+    The indices refer to the kept set (`self.keep(conts)`), the same list every search runs on, so a screen built
+    from a raw set that still contains dropped outages lines up with the cases that are actually checked."""
+    conts = self.keep(conts)
     k = len(requests)
     if combos is None:
         combos = [np.ones(k)] + [np.eye(k)[j] for j in range(k)]

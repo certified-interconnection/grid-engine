@@ -32,6 +32,7 @@ def flag(name, default=None, cast=str):
 CASE = POS[0] if POS else "case118"
 NPROC = int(POS[1]) if len(POS) > 1 else (os.cpu_count() or 2)
 SCREEN = bool(flag("screen", 0, int))
+DROP_INSECURE = bool(flag("dropinsecure", 0, int))   # see capacity_study.py
 SEASONS_RUN = flag("season", None, lambda v: v.split(","))
 OUT = flag("out", f"results/baselines_{CASE}.json")
 SRC = flag("src", f"results/capacity_{CASE}.json")
@@ -59,7 +60,7 @@ def usable(season, name):
     key = (season, name)
     if key not in _U:
         E = eng(season)
-        cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True)
+        cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True, drop_insecure=DROP_INSECURE)
         _U[key] = usable_contingencies(cs, conts_for(E, name))[0]
     return _U[key]
 
@@ -72,7 +73,7 @@ def cluster_job(c):
         L = dc.Lodf(E.case, cs)
         dc_ind = [L.capacity(r["bus"], r["kind"], r["mw"]) for r in reqs]
         pick = L.best_subset(reqs)
-        st = CapacityStudy(E, sorted(set(r["bus"] for r in reqs)), share_baseline=SCREEN, cache_cases=SCREEN)
+        st = CapacityStudy(E, sorted(set(r["bus"] for r in reqs)), share_baseline=SCREEN, cache_cases=SCREEN, drop_insecure=DROP_INSECURE)
         a = np.zeros(len(reqs)); a[pick["admitted"]] = 1
         if not pick["admitted"]:
             ac_ok = True

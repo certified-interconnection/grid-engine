@@ -8,7 +8,8 @@
    "--screen=1",
    "--budget=5400",
    "--out=results/capacity_case300_map.json",
-   "--tolmw=5"
+   "--tolmw=5",
+   "--dropinsecure=1"
   ],
   [
    "bench/capacity_study.py",
@@ -19,13 +20,15 @@
    "--recheck=1",
    "--nomap=1",
    "--budget=7200",
-   "--out=results/capacity_case300.json"
+   "--out=results/capacity_case300.json",
+   "--dropinsecure=1"
   ],
   [
    "bench/cluster_baselines.py",
    "case300",
    "{n}",
-   "--screen=1"
+   "--screen=1",
+   "--dropinsecure=1"
   ],
   [
    "bench/capacity_study.py",
@@ -38,7 +41,8 @@
    "--kmin=10",
    "--kmax=12",
    "--budget=5400",
-   "--out=results/capacity_case300_k10.json"
+   "--out=results/capacity_case300_k10.json",
+   "--dropinsecure=1"
   ],
   [
    "bench/cluster_baselines.py",
@@ -46,14 +50,16 @@
    "{n}",
    "--screen=1",
    "--src=results/capacity_case300_k10.json",
-   "--out=results/baselines_case300_k10.json"
+   "--out=results/baselines_case300_k10.json",
+   "--dropinsecure=1"
   ],
   [
    "bench/options_study.py",
    "case300",
    "{n}",
    "--screen=1",
-   "--budget=5400"
+   "--budget=5400",
+   "--dropinsecure=1"
   ]
  ],
  "tx_clusters": [
@@ -67,20 +73,23 @@
    "--recheck=1",
    "--nomap=1",
    "--budget=28800",
-   "--out=results/capacity_case_ACTIVSg2000.json"
+   "--out=results/capacity_case_ACTIVSg2000.json",
+   "--dropinsecure=1"
   ],
   [
    "bench/cluster_baselines.py",
    "case_ACTIVSg2000",
    "{n}",
-   "--screen=1"
+   "--screen=1",
+   "--dropinsecure=1"
   ],
   [
    "bench/options_study.py",
    "case_ACTIVSg2000",
    "{n}",
    "--screen=1",
-   "--budget=5400"
+   "--budget=5400",
+   "--dropinsecure=1"
   ]
  ],
  "tx_map": [
@@ -94,7 +103,8 @@
    "--out=results/capacity_case_ACTIVSg2000_map.json",
    "--mapcap=2000",
    "--tolmw=10",
-   "--budget=36000"
+   "--budget=36000",
+   "--dropinsecure=1"
   ],
   [
    "bench/cluster_baselines.py",
@@ -102,7 +112,8 @@
    "{n}",
    "--screen=1",
    "--src=results/capacity_case_ACTIVSg2000_map.json",
-   "--out=results/baselines_case_ACTIVSg2000_map.json"
+   "--out=results/baselines_case_ACTIVSg2000_map.json",
+   "--dropinsecure=1"
   ]
  ],
  "case300_keepdiag": [

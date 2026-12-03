@@ -35,6 +35,7 @@ NPROC = int(POS[1]) if len(POS) > 1 else (os.cpu_count() or 2)
 FIRST = int(POS[2]) if len(POS) > 2 else 0
 COUNT = int(POS[3]) if len(POS) > 3 else None
 SCREEN = bool(flag("screen", 0, int))
+DROP_INSECURE = bool(flag("dropinsecure", 0, int))   # see capacity_study.py
 SEASONS_RUN = flag("season", None, lambda v: v.split(","))
 BUDGET = flag("budget", None, float)
 RESUME = bool(flag("resume", 0, int))
@@ -62,7 +63,7 @@ def usable(season):
     """P1 as Step 2 used it: the same single outages, minus the ones with no solution before any request."""
     if season not in _U:
         E = engines()[season]
-        cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True)
+        cs = CapacityStudy(E, [0], share_baseline=True, cache_cases=True, drop_insecure=DROP_INSECURE)
         _U[season] = usable_contingencies(cs, p1(E.branches))[0]
     return _U[season]
 
