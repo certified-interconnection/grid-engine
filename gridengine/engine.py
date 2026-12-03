@@ -73,15 +73,19 @@ def _convert(case, q_limits=False):  # q_limits handled by Engine.run (outer loo
 
 
 class Engine:
-    def __init__(self, case, v_band=V_BAND, q_limits=None):
+    def __init__(self, case, v_band=V_BAND, q_limits=None, rating_sample=None):
         """case: dict from load_case (optionally passed through apply_season).
         q_limits: enforce generator reactive power limits (MATPOWER QMIN/QMAX, summed per bus) with MATPOWER's outer
         loop: solve, fix every regulated generator beyond a limit at that limit (its regulator off), repeat until none
         is violated. Done per batch scenario. Power Grid Model 1.13's built-in regulator limits are not used: on IEEE 118
         they held three generators at QMIN with the voltage below setpoint, and IEEE 300 did not converge.
-        Default: off, unless the environment variable GE_QLIM=1 is set (the study scripts record which was used)."""
+        Default: off, unless the environment variable GE_QLIM=1 is set (the study scripts record which was used).
+        rating_sample: how many P1 outages the synthetic-rating rule of _synthetic_ratings may look at (None = every
+        one). On the 10,000 and 25,000 bus grids the full pass is hours of solving, so the large-grid scripts pass a
+        seeded sample and record the size in their JSON; the rule itself is unchanged."""
         import os
         self.case = case
+        self.rating_sample = rating_sample
         self.q_limits = (os.environ.get("GE_QLIM") == "1") if q_limits is None else bool(q_limits)
         self.input = _convert(case, self.q_limits)
         self.model = PowerGridModel(self.input)
@@ -106,6 +110,9 @@ class Engine:
                                                max_iterations=30, calculation_initialization=self.init)
         worst = np.maximum(base["generic_branch"]["s_from"], base["generic_branch"]["s_to"])
         conts = p1(self.branches)
+        if self.rating_sample and self.rating_sample < len(conts):
+            pick = np.sort(np.random.default_rng(0).choice(len(conts), size=int(self.rating_sample), replace=False))
+            conts = [conts[i] for i in pick]
         for s in range(0, len(conts), 500):
             upd = self._update(conts[s:s + 500])
             out = self.model.calculate_power_flow(update_data=upd, calculation_method=CalculationMethod.newton_raphson,

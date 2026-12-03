@@ -1,0 +1,52 @@
+{
+ "probe": [
+  ["bench/large_probe.py"],
+  ["bench/timing_probe.py", "case_ACTIVSg25k"]
+ ],
+ "scale": [
+  ["bench/engine_scaling.py", "case_ACTIVSg10k", "0", "0", "100"],
+  ["bench/validate_pypower_large.py", "case_ACTIVSg10k", "200", "summer_peak", "100"],
+  ["bench/engine_scaling.py", "case_ACTIVSg25k", "60", "60", "50"],
+  ["bench/figures_large.py"],
+  ["bench/engine_scaling.py", "case_ACTIVSg25k", "300", "300", "100"],
+  ["bench/validate_pypower_large.py", "case_ACTIVSg25k", "200", "summer_peak", "100"],
+  ["bench/figures_large.py"]
+ ],
+ "scale10k": [
+  ["bench/engine_scaling.py", "case_ACTIVSg10k", "0", "0", "100"]
+ ],
+ "scale25k_quick": [
+  ["bench/engine_scaling.py", "case_ACTIVSg25k", "60", "60", "50"],
+  ["bench/figures_large.py"]
+ ],
+ "queue": [
+  ["bench/queue_study_large.py", "case_ACTIVSg2000", "20", "0", "30", "100", "0"]
+ ],
+ "queueA": [
+  ["bench/queue_study_large.py", "case_ACTIVSg2000", "10", "0", "30", "100", "0"]
+ ],
+ "queueB": [
+  ["bench/queue_study_large.py", "case_ACTIVSg2000", "10", "10", "30", "100", "0"]
+ ],
+ "queue25k_one": [
+  ["bench/queue_study_large.py", "case_ACTIVSg25k", "1", "0", "30", "100", "5000"]
+ ],
+ "timing": [
+  ["bench/engine_scaling.py", "case118", "0", "0", "100"],
+  ["bench/engine_scaling.py", "case300", "0", "0", "100"],
+  ["bench/engine_scaling.py", "case_ACTIVSg2000", "0", "0", "100"],
+  ["bench/engine_scaling.py", "case_ACTIVSg10k", "0", "0", "100"],
+  ["bench/engine_scaling.py", "case_ACTIVSg25k", "300", "300", "100"],
+  ["bench/figures_large.py"]
+ ],
+ "seasons2000": [
+  ["bench/engine_scaling.py", "case_ACTIVSg2000", "0", "0", "100"],
+  ["bench/figures_large.py"]
+ ],
+ "finish": [
+  ["bench/validate_pypower_large.py", "case_ACTIVSg25k", "200", "summer_peak", "100"],
+  ["bench/validate_pypower_large.py", "case_ACTIVSg10k", "200", "summer_peak", "100"],
+  ["bench/figures_large.py"],
+  ["bench/queue_study_large.py", "case_ACTIVSg2000", "10", "10", "30", "100", "0"]
+ ]
+}

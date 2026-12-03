@@ -1,0 +1,21 @@
+{
+ "case": "case_ACTIVSg10k",
+ "season": "summer_peak",
+ "n_sample": 0,
+ "p1_count": null,
+ "sample_seed": 0,
+ "power_grid_model": "1.13.217",
+ "pypower_runs": "the published case, so the angles compared are the published angles; the engine case is the shift reparameterization of the same grid",
+ "angle_reparameterization": {
+  "rule": "shift_new = BR_SHIFT - (a0_f - a0_t), exact",
+  "a0_range_deg": [
+   -21.63,
+   104.88
+  ]
+ },
+ "failed": {
+  "stage": "build",
+  "error": "IterationDiverge",
+  "message": "Iteration failed to converge after 30 iterations! Max deviation: 21817.10970443072, error tolerance: 1e-08.\n\nTry validate_input_data() or validate_batch_data() to validate your data.\n"
+ }
+}

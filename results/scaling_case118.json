@@ -1,0 +1,95 @@
+{
+ "case": "case118",
+ "n_sample": 0,
+ "n_rating": 0,
+ "chunk": 100,
+ "power_grid_model": "1.13.217",
+ "seasons": {
+  "summer_peak": {
+   "n": 177,
+   "secure": 177,
+   "secure_incremental": 177,
+   "converged": 177,
+   "secure_share": 1.0,
+   "secure_incremental_share": 1.0,
+   "seconds": 0.18,
+   "ms_per_case": 1.04,
+   "overloaded_cases": 0,
+   "low_voltage_cases": 0,
+   "high_voltage_cases": 0,
+   "base_case": {
+    "converged": true,
+    "secure": true,
+    "vmin": 0.943,
+    "vmax": 1.05,
+    "max_loading": 0.7
+   },
+   "season_seconds": 0.2
+  },
+  "winter_peak": {
+   "n": 177,
+   "secure": 177,
+   "secure_incremental": 177,
+   "converged": 177,
+   "secure_share": 1.0,
+   "secure_incremental_share": 1.0,
+   "seconds": 0.18,
+   "ms_per_case": 1.02,
+   "overloaded_cases": 0,
+   "low_voltage_cases": 0,
+   "high_voltage_cases": 0,
+   "base_case": {
+    "converged": true,
+    "secure": true,
+    "vmin": 0.943,
+    "vmax": 1.05,
+    "max_loading": 0.6731
+   },
+   "season_seconds": 0.2
+  },
+  "light_load": {
+   "n": 177,
+   "secure": 177,
+   "secure_incremental": 177,
+   "converged": 177,
+   "secure_share": 1.0,
+   "secure_incremental_share": 1.0,
+   "seconds": 0.18,
+   "ms_per_case": 1.0,
+   "overloaded_cases": 0,
+   "low_voltage_cases": 0,
+   "high_voltage_cases": 0,
+   "base_case": {
+    "converged": true,
+    "secure": true,
+    "vmin": 0.943,
+    "vmax": 1.05,
+    "max_loading": 0.5812
+   },
+   "season_seconds": 0.2
+  }
+ },
+ "security_rule": "no branch above its rating and every voltage inside the engine band (0.90, 1.10) pu",
+ "incremental_rule": "secure, or the base case was already insecure and this outage makes nothing worse (tolerance 0.005 on loading and on voltage)",
+ "n_bus": 118,
+ "n_branch": 186,
+ "total_load_mw": 4242.0,
+ "n_shifted_branches": 0,
+ "angle_reparameterization": {
+  "rule": "shift_new = BR_SHIFT - (a0_f - a0_t) with a0 the DC angle field of the case; exact, the AC model and every branch flow are unchanged, and a power flow of the returned case has solution angles a_new where the original case has a_new + a0",
+  "a0_range_deg": [
+   -19.8,
+   11.19
+  ]
+ },
+ "p1_count": 177,
+ "n_engine_branches": 186,
+ "build_seconds": 0.2,
+ "ratings": "synthetic: worst N-1 flow / 0.7 for 186 unrated branches",
+ "q_limits": false,
+ "unrated_branches": 0,
+ "p1_run": 177,
+ "p1_sampled": false,
+ "p1_sample_seed": 0,
+ "wall_seconds": 3.1
+}

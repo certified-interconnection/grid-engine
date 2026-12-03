@@ -1,0 +1,15 @@
+{
+"id": "sehajrsingh/ge-large-queue-b",
+"title": "ge-large-queue-b",
+"code_file": "main.py",
+"language": "python",
+"kernel_type": "script",
+"is_private": "true",
+"enable_gpu": "false",
+"enable_internet": "true",
+"dataset_sources": [
+"sehajrsingh/ge-large-src"
+],
+"competition_sources": [],
+"kernel_sources": []
+}

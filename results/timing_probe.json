@@ -1,0 +1,10 @@
+{
+ "power_grid_model": "1.13.217",
+ "cpu": 20,
+ "cases": {
+  "case_ACTIVSg10k": {
+   "load_seconds": 8.9,
+   "build_failed": "SparseMatrixError: Sparse matrix error, possibly singular matrix!\nIf you get this error from state estimation, it might mean the system is not fully observable, i.e. not enough measurements.\nIt might also mean that you "
+  }
+ }
+}
