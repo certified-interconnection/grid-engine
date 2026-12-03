@@ -632,13 +632,19 @@
     "reason": "dropped before any request: no AC solution or already insecure"
    },
    "P1+P7": {
-    "n_kept": 304,
-    "n_dropped": 19,
-    "n_no_solution": 0,
-    "n_insecure": 19,
+    "n_kept": 296,
+    "n_dropped": 27,
+    "n_no_solution": 10,
+    "n_insecure": 17,
     "contingency": [
      [
       100065
+     ],
+     [
+      100113
+     ],
+     [
+      100115
      ],
      [
       100175
@@ -647,7 +653,13 @@
       100176
      ],
      [
+      100180
+     ],
+     [
       100181
+     ],
+     [
+      100186
      ],
      [
       100236
@@ -659,10 +671,22 @@
       100256
      ],
      [
+      100267
+     ],
+     [
       100283
      ],
      [
+      100293
+     ],
+     [
       100304
+     ],
+     [
+      100308
+     ],
+     [
+      100349
      ],
      [
       100363
@@ -912,7 +936,7 @@
    "bus": 1,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 999.70703125,
@@ -976,7 +1000,7 @@
    "bus": 2,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1489.21875,
@@ -1072,7 +1096,7 @@
    "bus": 4,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1020.390625,
@@ -1168,7 +1192,7 @@
    "bus": 5,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 634.296875,
@@ -1296,7 +1320,7 @@
    "bus": 7,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1068.65234375,
@@ -1584,7 +1608,7 @@
    "bus": 12,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1027.28515625,
@@ -1712,7 +1736,7 @@
    "bus": 14,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1041.07421875,
@@ -1840,7 +1864,7 @@
    "bus": 16,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 672.216796875,
@@ -1968,7 +1992,7 @@
    "bus": 18,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1027.28515625,
@@ -2128,7 +2152,7 @@
    "bus": 20,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 334.384765625,
@@ -2480,7 +2504,7 @@
    "bus": 26,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 530.87890625,
@@ -2544,7 +2568,7 @@
    "bus": 27,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 541.220703125,
@@ -2736,7 +2760,7 @@
    "bus": 30,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 496.40625,
@@ -2928,7 +2952,7 @@
    "bus": 33,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 289.5703125,
@@ -3088,7 +3112,7 @@
    "bus": 35,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1309.9609375,
@@ -3184,7 +3208,7 @@
    "bus": 37,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1044.521484375,
@@ -3312,7 +3336,7 @@
    "bus": 39,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1089.3359375,
@@ -3440,7 +3464,7 @@
    "bus": 41,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 217.177734375,
@@ -3568,7 +3592,7 @@
    "bus": 43,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 282.67578125,
@@ -3696,7 +3720,7 @@
    "bus": 45,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 261.9921875,
@@ -3920,7 +3944,7 @@
    "bus": 48,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 272.333984375,
@@ -3984,7 +4008,7 @@
    "bus": 49,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 213.73046875,
@@ -4208,7 +4232,7 @@
    "bus": 53,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 861.81640625,
@@ -4336,7 +4360,7 @@
    "bus": 55,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 613.61328125,
@@ -4400,7 +4424,7 @@
    "bus": 56,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 189.599609375,
@@ -4624,7 +4648,7 @@
    "bus": 59,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 155.126953125,
@@ -4656,7 +4680,7 @@
    "bus": 60,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1030.732421875,
@@ -4848,7 +4872,7 @@
    "bus": 63,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 303.359375,
@@ -5104,7 +5128,7 @@
    "bus": 67,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1047.96875,
@@ -5296,7 +5320,7 @@
    "bus": 70,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 334.384765625,
@@ -5392,7 +5416,7 @@
    "bus": 71,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 448.14453125,
@@ -5552,7 +5576,7 @@
    "bus": 74,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 137.890625,
@@ -5680,7 +5704,7 @@
    "bus": 76,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 230.966796875,
@@ -5744,7 +5768,7 @@
    "bus": 77,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 344.7265625,
@@ -5808,7 +5832,7 @@
    "bus": 78,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 361.962890625,
@@ -5904,7 +5928,7 @@
    "bus": 79,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 62.05078125,
@@ -5936,7 +5960,7 @@
    "bus": 80,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 296.46484375,
@@ -6096,7 +6120,7 @@
    "bus": 82,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 272.333984375,
@@ -6160,7 +6184,7 @@
    "bus": 83,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 286.123046875,
@@ -6192,7 +6216,7 @@
    "bus": 84,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 217.177734375,
@@ -6352,7 +6376,7 @@
    "bus": 86,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 186.15234375,
@@ -6448,7 +6472,7 @@
    "bus": 88,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 227.51953125,
@@ -6576,7 +6600,7 @@
    "bus": 90,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 75.83984375,
@@ -6704,7 +6728,7 @@
    "bus": 92,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 141.337890625,
@@ -6832,7 +6856,7 @@
    "bus": 94,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 324.04296875,
@@ -6960,7 +6984,7 @@
    "bus": 96,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 396.435546875,
@@ -7088,7 +7112,7 @@
    "bus": 98,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 458.486328125,
@@ -7344,7 +7368,7 @@
    "bus": 102,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 303.359375,
@@ -7440,7 +7464,7 @@
    "bus": 103,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 327.490234375,
@@ -7472,7 +7496,7 @@
    "bus": 104,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1027.28515625,
@@ -7568,7 +7592,7 @@
    "bus": 105,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 689.453125,
@@ -7600,7 +7624,7 @@
    "bus": 106,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 561.904296875,
@@ -7792,7 +7816,7 @@
    "bus": 109,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 589.482421875,
@@ -7952,7 +7976,7 @@
    "bus": 111,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1134.150390625,
@@ -8016,7 +8040,7 @@
    "bus": 112,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 813.5546875,
@@ -8048,7 +8072,7 @@
    "bus": 113,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 916.97265625,
@@ -8144,7 +8168,7 @@
    "bus": 114,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 868.7109375,
@@ -8176,7 +8200,7 @@
    "bus": 115,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1030.732421875,
@@ -8432,7 +8456,7 @@
    "bus": 119,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 210.283203125,
@@ -8528,7 +8552,7 @@
    "bus": 120,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 565.3515625,
@@ -8624,7 +8648,7 @@
    "bus": 122,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 699.794921875,
@@ -8784,7 +8808,7 @@
    "bus": 124,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 768.740234375,
@@ -8880,7 +8904,7 @@
    "bus": 126,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 947.998046875,
@@ -8976,7 +9000,7 @@
    "bus": 127,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 265.439453125,
@@ -9072,7 +9096,7 @@
    "bus": 129,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 785.9765625,
@@ -9232,7 +9256,7 @@
    "bus": 131,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 927.314453125,
@@ -9392,7 +9416,7 @@
    "bus": 134,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 392.98828125,
@@ -9520,7 +9544,7 @@
    "bus": 136,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 523.984375,
@@ -9680,7 +9704,7 @@
    "bus": 138,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 179.2578125,
@@ -9808,7 +9832,7 @@
    "bus": 140,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1137.59765625,
@@ -10064,7 +10088,7 @@
    "bus": 144,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1141.044921875,
@@ -10256,7 +10280,7 @@
    "bus": 147,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 575.693359375,
@@ -10480,7 +10504,7 @@
    "bus": 151,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 351.62109375,
@@ -10864,7 +10888,7 @@
    "bus": 157,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 182.705078125,
@@ -10928,7 +10952,7 @@
    "bus": 158,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 661.875,
@@ -11120,7 +11144,7 @@
    "bus": 161,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 289.5703125,
@@ -11248,7 +11272,7 @@
    "bus": 163,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 168.916015625,
@@ -11312,7 +11336,7 @@
    "bus": 164,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1030.732421875,
@@ -11408,7 +11432,7 @@
    "bus": 165,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1251.357421875,
@@ -11504,7 +11528,7 @@
    "bus": 167,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 79.287109375,
@@ -11664,7 +11688,7 @@
    "bus": 169,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 261.9921875,
@@ -11888,7 +11912,7 @@
    "bus": 173,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 641.19140625,
@@ -12176,7 +12200,7 @@
    "bus": 177,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 55.15625,
@@ -12208,7 +12232,7 @@
    "bus": 178,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 199.94140625,
@@ -12336,7 +12360,7 @@
    "bus": 180,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 93.076171875,
@@ -12432,7 +12456,7 @@
    "bus": 181,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 165.46875,
@@ -12464,7 +12488,7 @@
    "bus": 182,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 244.755859375,
@@ -12784,7 +12808,7 @@
    "bus": 187,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 96.5234375,
@@ -13040,7 +13064,7 @@
    "bus": 191,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 120.654296875,
@@ -13328,7 +13352,7 @@
    "bus": 195,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 430.908203125,
@@ -13360,7 +13384,7 @@
    "bus": 196,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 468.828125,
@@ -13680,7 +13704,7 @@
    "bus": 201,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 592.9296875,
@@ -13776,7 +13800,7 @@
    "bus": 202,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 410.224609375,
@@ -13872,7 +13896,7 @@
    "bus": 204,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 589.482421875,
@@ -14160,7 +14184,7 @@
    "bus": 208,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 417.119140625,
@@ -14192,7 +14216,7 @@
    "bus": 209,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 582.587890625,
@@ -14416,7 +14440,7 @@
    "bus": 212,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 413.671875,
@@ -14480,7 +14504,7 @@
    "bus": 213,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 420.56640625,
@@ -14512,7 +14536,7 @@
    "bus": 214,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 351.62109375,
@@ -14608,7 +14632,7 @@
    "bus": 215,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 413.671875,
@@ -14640,7 +14664,7 @@
    "bus": 216,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 606.71875,
@@ -14736,7 +14760,7 @@
    "bus": 217,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 424.013671875,
@@ -14768,7 +14792,7 @@
    "bus": 218,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 93.076171875,
@@ -14864,7 +14888,7 @@
    "bus": 219,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 413.671875,
@@ -14896,7 +14920,7 @@
    "bus": 220,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 113.759765625,
@@ -15024,7 +15048,7 @@
    "bus": 222,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 79.287109375,
@@ -15152,7 +15176,7 @@
    "bus": 224,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 117.20703125,
@@ -15248,7 +15272,7 @@
    "bus": 225,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 127.548828125,
@@ -15312,7 +15336,7 @@
    "bus": 226,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 89.62890625,
@@ -15440,7 +15464,7 @@
    "bus": 228,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 37.919921875,
@@ -15600,7 +15624,7 @@
    "bus": 231,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 44.814453125,
@@ -15696,7 +15720,7 @@
    "bus": 232,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 41.3671875,
@@ -15728,7 +15752,7 @@
    "bus": 233,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 20.68359375,
@@ -15824,7 +15848,7 @@
    "bus": 234,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 17.236328125,
@@ -15856,7 +15880,7 @@
    "bus": 235,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 358.515625,
@@ -16016,7 +16040,7 @@
    "bus": 237,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 31.025390625,
@@ -16144,7 +16168,7 @@
    "bus": 239,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 24.130859375,
@@ -16176,7 +16200,7 @@
    "bus": 240,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 75.83984375,
@@ -16240,7 +16264,7 @@
    "bus": 241,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 65.498046875,
@@ -16400,7 +16424,7 @@
    "bus": 243,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 244.755859375,
@@ -16432,7 +16456,7 @@
    "bus": 244,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 55.15625,
@@ -16592,7 +16616,7 @@
    "bus": 246,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1154.833984375,
@@ -16656,7 +16680,7 @@
    "bus": 247,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1003.154296875,
@@ -16720,7 +16744,7 @@
    "bus": 248,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1489.21875,
@@ -17168,7 +17192,7 @@
    "bus": 255,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 175.810546875,
@@ -17200,7 +17224,7 @@
    "bus": 256,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 327.490234375,
@@ -17264,7 +17288,7 @@
    "bus": 257,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 55.15625,
@@ -17392,7 +17416,7 @@
    "bus": 259,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 237.861328125,
@@ -17552,7 +17576,7 @@
    "bus": 261,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 110.3125,
@@ -17680,7 +17704,7 @@
    "bus": 263,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 224.072265625,
@@ -17872,7 +17896,7 @@
    "bus": 266,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 24.130859375,
@@ -18032,7 +18056,7 @@
    "bus": 269,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 103.41796875,
@@ -18128,7 +18152,7 @@
    "bus": 270,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 13.7890625,
@@ -18512,7 +18536,7 @@
    "bus": 276,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 3.447265625,
@@ -18551,23 +18575,21 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.6999999999999986,
-     "vmin": 6.5243086008872e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
     "mw": 13.7890625,
     "capped": false,
     "binding": {
-     "contingency": [
-      100009
-     ],
-     "reason": "low voltage",
-     "max_loading": 0.6999999999999993,
-     "vmin": 6.5243086008975e-310,
-     "vmax": 1.0735
+     "contingency": "base",
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -18615,10 +18637,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.6999999999999988,
-     "vmin": 6.7484969593861e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -18626,10 +18648,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.6999999999999988,
-     "vmin": 6.7484969593861e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -18638,7 +18660,7 @@
    "bus": 278,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 0.0,
@@ -18678,9 +18700,9 @@
     "binding": {
      "contingency": "base",
      "reason": "diverged",
-     "max_loading": 1.0647079578595331e+280,
-     "vmin": -917.2800000000001,
-     "vmax": 1775699999.9999986
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -18766,7 +18788,7 @@
    "bus": 280,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 0.0,
@@ -18894,7 +18916,7 @@
    "bus": 282,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 6.89453125,
@@ -19022,7 +19044,7 @@
    "bus": 284,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 3.447265625,
@@ -19118,7 +19140,7 @@
    "bus": 286,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 13.7890625,
@@ -19246,17 +19268,17 @@
    "bus": 288,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 6.89453125,
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.6999999999999993,
-     "vmin": 6.8404166037758e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -19264,10 +19286,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.6999999999999993,
-     "vmin": 6.8404166037758e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -19436,7 +19458,7 @@
    "bus": 291,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 89.62890625,
@@ -19532,7 +19554,7 @@
    "bus": 292,
    "kind": "load",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 17.236328125,
@@ -19564,7 +19586,7 @@
    "bus": 293,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 72.392578125,
@@ -19692,7 +19714,7 @@
    "bus": 295,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 34.47265625,
@@ -19763,10 +19785,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.6999999999999991,
-     "vmin": 6.7484969593861e-310,
-     "vmax": 1.0734999999999997
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -19820,7 +19842,7 @@
    "bus": 297,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 17.236328125,
@@ -19948,7 +19970,7 @@
    "bus": 299,
    "kind": "gen",
    "n_kept": 289,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 44.814453125,
@@ -20108,7 +20130,7 @@
    "bus": 1,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 985.91796875,
@@ -20204,7 +20226,7 @@
    "bus": 3,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1078.994140625,
@@ -20332,7 +20354,7 @@
    "bus": 5,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 613.61328125,
@@ -20460,7 +20482,7 @@
    "bus": 7,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1085.888671875,
@@ -20556,7 +20578,7 @@
    "bus": 8,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 513.642578125,
@@ -20940,7 +20962,7 @@
    "bus": 14,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 810.107421875,
@@ -21036,7 +21058,7 @@
    "bus": 16,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 648.0859375,
@@ -21132,7 +21154,7 @@
    "bus": 17,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 437.802734375,
@@ -21260,7 +21282,7 @@
    "bus": 19,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 523.984375,
@@ -21484,7 +21506,7 @@
    "bus": 23,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 475.72265625,
@@ -21644,7 +21666,7 @@
    "bus": 25,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 120.654296875,
@@ -21740,7 +21762,7 @@
    "bus": 27,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 534.326171875,
@@ -21836,7 +21858,7 @@
    "bus": 28,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 348.173828125,
@@ -21964,7 +21986,7 @@
    "bus": 30,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 461.93359375,
@@ -22060,7 +22082,7 @@
    "bus": 32,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 293.017578125,
@@ -22156,7 +22178,7 @@
    "bus": 33,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 130.99609375,
@@ -22220,7 +22242,7 @@
    "bus": 34,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 817.001953125,
@@ -22252,7 +22274,7 @@
    "bus": 35,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1099.677734375,
@@ -22348,7 +22370,7 @@
    "bus": 36,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 382.646484375,
@@ -22412,7 +22434,7 @@
    "bus": 37,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 334.384765625,
@@ -22444,7 +22466,7 @@
    "bus": 38,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1213.4375,
@@ -22508,7 +22530,7 @@
    "bus": 39,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1137.59765625,
@@ -22668,7 +22690,7 @@
    "bus": 41,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 182.705078125,
@@ -22764,7 +22786,7 @@
    "bus": 43,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 303.359375,
@@ -22860,7 +22882,7 @@
    "bus": 44,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 251.650390625,
@@ -22988,7 +23010,7 @@
    "bus": 46,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 317.1484375,
@@ -23116,7 +23138,7 @@
    "bus": 48,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 275.78125,
@@ -23148,7 +23170,7 @@
    "bus": 49,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 282.67578125,
@@ -23404,7 +23426,7 @@
    "bus": 53,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 906.630859375,
@@ -23628,7 +23650,7 @@
    "bus": 56,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 96.5234375,
@@ -23756,7 +23778,7 @@
    "bus": 58,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 120.654296875,
@@ -23788,7 +23810,7 @@
    "bus": 59,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 351.62109375,
@@ -24076,7 +24098,7 @@
    "bus": 63,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 472.275390625,
@@ -24300,7 +24322,7 @@
    "bus": 67,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1075.546875,
@@ -24524,7 +24546,7 @@
    "bus": 70,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 386.09375,
@@ -24556,7 +24578,7 @@
    "bus": 71,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 744.609375,
@@ -24652,7 +24674,7 @@
    "bus": 72,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 568.798828125,
@@ -24716,7 +24738,7 @@
    "bus": 73,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 210.283203125,
@@ -24972,7 +24994,7 @@
    "bus": 77,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 189.599609375,
@@ -25260,7 +25282,7 @@
    "bus": 82,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 427.4609375,
@@ -25324,7 +25346,7 @@
    "bus": 83,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 199.94140625,
@@ -25452,7 +25474,7 @@
    "bus": 85,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 179.2578125,
@@ -25580,7 +25602,7 @@
    "bus": 87,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 117.20703125,
@@ -25740,7 +25762,7 @@
    "bus": 89,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 158.57421875,
@@ -25836,7 +25858,7 @@
    "bus": 91,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 141.337890625,
@@ -25996,7 +26018,7 @@
    "bus": 93,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 327.490234375,
@@ -26124,7 +26146,7 @@
    "bus": 95,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 555.009765625,
@@ -26252,7 +26274,7 @@
    "bus": 97,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 555.009765625,
@@ -26284,7 +26306,7 @@
    "bus": 98,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 472.275390625,
@@ -26604,7 +26626,7 @@
    "bus": 103,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1068.65234375,
@@ -26700,7 +26722,7 @@
    "bus": 104,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 558.45703125,
@@ -26732,7 +26754,7 @@
    "bus": 105,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 682.55859375,
@@ -26924,7 +26946,7 @@
    "bus": 108,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1085.888671875,
@@ -27308,7 +27330,7 @@
    "bus": 114,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 651.533203125,
@@ -27372,7 +27394,7 @@
    "bus": 115,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1092.783203125,
@@ -27468,7 +27490,7 @@
    "bus": 116,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1296.171875,
@@ -27532,7 +27554,7 @@
    "bus": 117,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 241.30859375,
@@ -27692,7 +27714,7 @@
    "bus": 120,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 534.326171875,
@@ -27852,7 +27874,7 @@
    "bus": 122,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 985.91796875,
@@ -27948,7 +27970,7 @@
    "bus": 124,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 424.013671875,
@@ -28044,7 +28066,7 @@
    "bus": 125,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 589.482421875,
@@ -28140,7 +28162,7 @@
    "bus": 127,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 193.046875,
@@ -28300,7 +28322,7 @@
    "bus": 129,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 420.56640625,
@@ -28396,7 +28418,7 @@
    "bus": 131,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 934.208984375,
@@ -28588,7 +28610,7 @@
    "bus": 134,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 379.19921875,
@@ -28876,7 +28898,7 @@
    "bus": 138,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 186.15234375,
@@ -29004,7 +29026,7 @@
    "bus": 140,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 1099.677734375,
@@ -29388,7 +29410,7 @@
    "bus": 146,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 741.162109375,
@@ -29420,7 +29442,7 @@
    "bus": 147,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 851.474609375,
@@ -29516,7 +29538,7 @@
    "bus": 148,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 586.03515625,
@@ -29708,7 +29730,7 @@
    "bus": 151,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 124.1015625,
@@ -29772,7 +29794,7 @@
    "bus": 152,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 351.62109375,
@@ -29900,7 +29922,7 @@
    "bus": 154,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 534.326171875,
@@ -29932,7 +29954,7 @@
    "bus": 155,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 403.330078125,
@@ -30252,7 +30274,7 @@
    "bus": 160,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 534.326171875,
@@ -30412,7 +30434,7 @@
    "bus": 162,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 296.46484375,
@@ -30860,7 +30882,7 @@
    "bus": 169,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 275.78125,
@@ -30988,7 +31010,7 @@
    "bus": 171,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 103.41796875,
@@ -31084,7 +31106,7 @@
    "bus": 173,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 658.427734375,
@@ -31244,7 +31266,7 @@
    "bus": 175,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 168.916015625,
@@ -31372,7 +31394,7 @@
    "bus": 177,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 62.05078125,
@@ -31436,7 +31458,7 @@
    "bus": 178,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 113.759765625,
@@ -31564,7 +31586,7 @@
    "bus": 180,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 34.47265625,
@@ -31596,7 +31618,7 @@
    "bus": 181,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 93.076171875,
@@ -31692,7 +31714,7 @@
    "bus": 182,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 120.654296875,
@@ -31980,7 +32002,7 @@
    "bus": 187,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 96.5234375,
@@ -32140,7 +32162,7 @@
    "bus": 189,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 293.017578125,
@@ -32492,7 +32514,7 @@
    "bus": 195,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 603.271484375,
@@ -32556,7 +32578,7 @@
    "bus": 196,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 461.93359375,
@@ -32876,7 +32898,7 @@
    "bus": 201,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 582.587890625,
@@ -33068,7 +33090,7 @@
    "bus": 204,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 579.140625,
@@ -33164,7 +33186,7 @@
    "bus": 205,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 144.78515625,
@@ -33196,7 +33218,7 @@
    "bus": 206,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 579.140625,
@@ -33356,7 +33378,7 @@
    "bus": 208,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 441.25,
@@ -33388,7 +33410,7 @@
    "bus": 209,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 572.24609375,
@@ -33484,7 +33506,7 @@
    "bus": 210,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 334.384765625,
@@ -33516,7 +33538,7 @@
    "bus": 211,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 261.9921875,
@@ -33580,7 +33602,7 @@
    "bus": 212,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 582.587890625,
@@ -33644,7 +33666,7 @@
    "bus": 213,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 592.9296875,
@@ -33740,7 +33762,7 @@
    "bus": 214,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 441.25,
@@ -33772,7 +33794,7 @@
    "bus": 215,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 572.24609375,
@@ -33868,7 +33890,7 @@
    "bus": 216,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 448.14453125,
@@ -33900,7 +33922,7 @@
    "bus": 217,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 296.46484375,
@@ -33996,7 +34018,7 @@
    "bus": 218,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 151.6796875,
@@ -34028,7 +34050,7 @@
    "bus": 219,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 324.04296875,
@@ -34092,7 +34114,7 @@
    "bus": 220,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 113.759765625,
@@ -34316,7 +34338,7 @@
    "bus": 223,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 124.1015625,
@@ -34348,7 +34370,7 @@
    "bus": 224,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 120.654296875,
@@ -34444,7 +34466,7 @@
    "bus": 225,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 127.548828125,
@@ -34476,7 +34498,7 @@
    "bus": 226,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 165.46875,
@@ -34604,7 +34626,7 @@
    "bus": 228,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 20.68359375,
@@ -34700,7 +34722,7 @@
    "bus": 229,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 86.181640625,
@@ -34828,7 +34850,7 @@
    "bus": 231,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 41.3671875,
@@ -34860,7 +34882,7 @@
    "bus": 232,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 48.26171875,
@@ -34988,7 +35010,7 @@
    "bus": 234,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 68.9453125,
@@ -35084,7 +35106,7 @@
    "bus": 235,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 48.26171875,
@@ -35212,7 +35234,7 @@
    "bus": 237,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 31.025390625,
@@ -35340,7 +35362,7 @@
    "bus": 239,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 27.578125,
@@ -35564,7 +35586,7 @@
    "bus": 243,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 55.15625,
@@ -35660,7 +35682,7 @@
    "bus": 244,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 51.708984375,
@@ -35948,7 +35970,7 @@
    "bus": 249,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 148.232421875,
@@ -35980,7 +36002,7 @@
    "bus": 249,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 558.45703125,
@@ -36460,7 +36482,7 @@
    "bus": 257,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 62.05078125,
@@ -36556,7 +36578,7 @@
    "bus": 258,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 275.78125,
@@ -36620,7 +36642,7 @@
    "bus": 259,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 203.388671875,
@@ -36748,7 +36770,7 @@
    "bus": 261,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 120.654296875,
@@ -36876,7 +36898,7 @@
    "bus": 263,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 237.861328125,
@@ -36972,7 +36994,7 @@
    "bus": 265,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 186.15234375,
@@ -37100,7 +37122,7 @@
    "bus": 267,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 65.498046875,
@@ -37228,7 +37250,7 @@
    "bus": 269,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 99.970703125,
@@ -37356,7 +37378,7 @@
    "bus": 271,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 65.498046875,
@@ -37484,7 +37506,7 @@
    "bus": 273,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 51.708984375,
@@ -37612,7 +37634,7 @@
    "bus": 275,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 10.341796875,
@@ -37740,17 +37762,17 @@
    "bus": 277,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 13.7890625,
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170522,
-     "vmin": 6.7484969593861e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -37758,10 +37780,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170522,
-     "vmin": 6.7484969593861e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -37809,10 +37831,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170178,
-     "vmin": 6.867722875915e-310,
-     "vmax": 1.0734999999999997
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -37820,10 +37842,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170178,
-     "vmin": 6.867722875915e-310,
-     "vmax": 1.0734999999999997
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -37864,30 +37886,28 @@
    "bus": 279,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 10.341796875,
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "overload",
-     "max_loading": 1968.6395716240295,
-     "vmin": 1.85129951e-315,
-     "vmax": 6.7484969593861e-310
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
     "mw": 10.341796875,
     "capped": false,
     "binding": {
-     "contingency": [
-      100063
-     ],
-     "reason": "overload",
-     "max_loading": 3481.2743900023634,
-     "vmin": 0.8901588871249322,
-     "vmax": 1.092748084626342
+     "contingency": "base",
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -37936,7 +37956,7 @@
     "binding": {
      "contingency": "base",
      "reason": "diverged",
-     "max_loading": 439.4024050077917,
+     "max_loading": 0.0,
      "vmin": NaN,
      "vmax": NaN
     }
@@ -37999,10 +38019,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.6306305964781065,
-     "vmin": 4.35383963e-315,
-     "vmax": 6.8404166037758e-310
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -38024,7 +38044,7 @@
    "bus": 281,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 0.0,
@@ -38120,17 +38140,17 @@
    "bus": 283,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 13.7890625,
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170604,
-     "vmin": 6.7484969593861e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -38255,10 +38275,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170042,
-     "vmin": 4.44724717e-315,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -38280,7 +38300,7 @@
    "bus": 285,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 3.447265625,
@@ -38383,10 +38403,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170512,
-     "vmin": 6.840416603775e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -38408,7 +38428,7 @@
    "bus": 287,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 3.447265625,
@@ -38504,7 +38524,7 @@
    "bus": 289,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 20.68359375,
@@ -38632,7 +38652,7 @@
    "bus": 291,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 86.181640625,
@@ -38760,7 +38780,7 @@
    "bus": 293,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 68.9453125,
@@ -38888,7 +38908,7 @@
    "bus": 295,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 37.919921875,
@@ -38959,10 +38979,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170074,
-     "vmin": 4.44724717e-315,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -39023,10 +39043,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7107370549170049,
-     "vmin": 6.867722875915e-310,
-     "vmax": 1.0735
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -39048,7 +39068,7 @@
    "bus": 297,
    "kind": "load",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 6.89453125,
@@ -39144,7 +39164,7 @@
    "bus": 299,
    "kind": "gen",
    "n_kept": 296,
-   "keep_mismatch": true,
+   "keep_mismatch": false,
    "season_mismatch": false,
    "N0": {
     "mw": 44.814453125,
@@ -56943,10 +56963,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170324771,
-     "vmin": 7.45820313e-316,
-     "vmax": 1.0927698089296556
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -56954,10 +56974,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170324771,
-     "vmin": 7.45820313e-316,
-     "vmax": 1.0927698089296556
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -57005,23 +57025,21 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170324642,
-     "vmin": 6.8404166037758e-310,
-     "vmax": 1.0927705041478222
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
     "mw": 13.7890625,
     "capped": false,
     "binding": {
-     "contingency": [
-      100009
-     ],
-     "reason": "low voltage",
-     "max_loading": 0.7538570170325007,
-     "vmin": 4.45944063e-315,
-     "vmax": 1.0927681631939818
+     "contingency": "base",
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -57069,23 +57087,21 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "overload",
-     "max_loading": 1.0735,
-     "vmin": 5.104301475e-315,
-     "vmax": 5.218947155e-315
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
     "mw": 10.341796875,
     "capped": false,
     "binding": {
-     "contingency": [
-      100038
-     ],
-     "reason": "overload",
-     "max_loading": 1691.0589302015708,
-     "vmin": 0.832645879928476,
-     "vmax": 1.0735
+     "contingency": "base",
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -57133,10 +57149,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "overload",
-     "max_loading": 3.1860380955972174e+258,
-     "vmin": 4.350153744e-315,
-     "vmax": 6.8404166037758e-310
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -57144,10 +57160,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "overload",
-     "max_loading": 3.1860380955972174e+258,
-     "vmin": 4.350153744e-315,
-     "vmax": 6.8404166037758e-310
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -57195,23 +57211,21 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "overload",
-     "max_loading": 1.0528,
-     "vmin": 5.078861837e-315,
-     "vmax": 5.219009763e-315
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
     "mw": 10.341796875,
     "capped": false,
     "binding": {
-     "contingency": [
-      100038
-     ],
-     "reason": "overload",
-     "max_loading": 1691.0589302015708,
-     "vmin": 0.8221118603102058,
-     "vmax": 1.0735
+     "contingency": "base",
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -57323,10 +57337,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170325332,
-     "vmin": 6.5243086008872e-310,
-     "vmax": 1.0927347121720175
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -57334,10 +57348,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170325332,
-     "vmin": 6.5243086008872e-310,
-     "vmax": 1.0927347121720175
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -57353,10 +57367,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170324923,
-     "vmin": 6.867722875915e-310,
-     "vmax": 1.092692840499885
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -57396,12 +57410,12 @@
     "capped": false,
     "binding": {
      "contingency": [
-      100022
+      100061
      ],
-     "reason": "overload",
-     "max_loading": 821.3597168279053,
-     "vmin": 0.8991990991947957,
-     "vmax": 1.0735
+     "reason": "low voltage",
+     "max_loading": 0.7538570170325508,
+     "vmin": 0.8680943689501474,
+     "vmax": 1.092657491923327
     }
    }
   },
@@ -57513,23 +57527,21 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170324299,
-     "vmin": 6.8404166037758e-310,
-     "vmax": 1.0927512563771549
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
     "mw": 17.236328125,
     "capped": false,
     "binding": {
-     "contingency": [
-      100009
-     ],
-     "reason": "low voltage",
-     "max_loading": 0.75385701703245,
-     "vmin": 4.45944063e-315,
-     "vmax": 1.0927496073915484
+     "contingency": "base",
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -57577,10 +57589,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170324653,
-     "vmin": 6.867722875915e-310,
-     "vmax": 1.0926745231373187
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -57642,9 +57654,9 @@
     "binding": {
      "contingency": "base",
      "reason": "diverged",
-     "max_loading": 1968.6395716240295,
-     "vmin": -5.8096375681463526e-11,
-     "vmax": 1.7705945558666783e-15
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -57653,9 +57665,9 @@
     "binding": {
      "contingency": "base",
      "reason": "diverged",
-     "max_loading": 1968.6395716240295,
-     "vmin": -5.8096375681463526e-11,
-     "vmax": 1.7705945558666783e-15
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -57672,7 +57684,7 @@
     "binding": {
      "contingency": "base",
      "reason": "diverged",
-     "max_loading": 8.759456915343044e+296,
+     "max_loading": 0.0,
      "vmin": NaN,
      "vmax": NaN
     }
@@ -57683,7 +57695,7 @@
     "binding": {
      "contingency": "base",
      "reason": "diverged",
-     "max_loading": 8.759456915343044e+296,
+     "max_loading": 0.0,
      "vmin": NaN,
      "vmax": NaN
     }
@@ -57702,9 +57714,9 @@
     "binding": {
      "contingency": "base",
      "reason": "diverged",
-     "max_loading": 33333.333333333336,
-     "vmin": -69.685,
-     "vmax": 6.840416603775e-310
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -57713,9 +57725,9 @@
     "binding": {
      "contingency": "base",
      "reason": "diverged",
-     "max_loading": 33333.333333333336,
-     "vmin": -69.685,
-     "vmax": 6.840416603775e-310
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -58147,10 +58159,10 @@
     "capped": false,
     "binding": {
      "contingency": "base",
-     "reason": "low voltage",
-     "max_loading": 0.7538570170325123,
-     "vmin": 6.867722875915e-310,
-     "vmax": 1.0927409217411475
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    },
    "P1": {
@@ -58160,10 +58172,10 @@
      "contingency": [
       100009
      ],
-     "reason": "low voltage",
-     "max_loading": 0.7538570170324629,
-     "vmin": 5.204295737e-315,
-     "vmax": 1.0927346093238162
+     "reason": "diverged",
+     "max_loading": 0.0,
+     "vmin": NaN,
+     "vmax": NaN
     }
    }
   },
@@ -58392,5 +58404,5 @@
  ],
  "clusters": [],
  "partial": false,
- "wall_seconds": 1873.144362449646
+ "wall_seconds": 1845.136881828308
 }
