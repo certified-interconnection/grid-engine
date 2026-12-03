@@ -47,14 +47,22 @@ def _convert(case, q_limits=False):  # q_limits handled by Engine.run (outer loo
     load["p_specified"] = ld[:, 2] * 1e6; load["q_specified"] = ld[:, 3] * 1e6
     ref = int(np.nonzero(bus[:, 1] == 3)[0][0])
     g_on = gen[gen[:, 7] > 0]
-    pv = sorted(set(g_on[:, 0].astype(int)) - {ref})
-    sg = initialize_array(DatasetType.input, ComponentType.sym_gen, len(pv))
+    gbus = sorted(set(g_on[:, 0].astype(int)) - {ref})
+    # MATPOWER semantics: generators on PV buses (type 2) regulate voltage; generators on PQ buses (type 1) are fixed
+    # P and Q injections (e.g. units imported from PSS/E with no voltage control). None of the bundled MATPOWER cases
+    # has an online generator on a PQ bus, so their results are unchanged by this distinction.
+    pv = [b for b in gbus if bus[b, 1] == 2]
+    sg = initialize_array(DatasetType.input, ComponentType.sym_gen, len(gbus))
     vr = initialize_array(DatasetType.input, ComponentType.voltage_regulator, len(pv))
-    for k, b in enumerate(pv):
+    k_vr = 0
+    for k, b in enumerate(gbus):
         rows = g_on[g_on[:, 0] == b]
         sg["id"][k] = 300000 + b; sg["node"][k] = b; sg["status"][k] = 1; sg["type"][k] = 0
-        sg["p_specified"][k] = rows[:, 1].sum() * 1e6; sg["q_specified"][k] = 0.0
-        vr["id"][k] = 400000 + b; vr["regulated_object"][k] = 300000 + b; vr["status"][k] = 1; vr["u_ref"][k] = rows[0, 5]
+        sg["p_specified"][k] = rows[:, 1].sum() * 1e6
+        sg["q_specified"][k] = 0.0 if bus[b, 1] == 2 else rows[:, 2].sum() * 1e6
+        if bus[b, 1] == 2:
+            vr["id"][k_vr] = 400000 + b; vr["regulated_object"][k_vr] = 300000 + b; vr["status"][k_vr] = 1
+            vr["u_ref"][k_vr] = rows[0, 5]; k_vr += 1
 
     src = initialize_array(DatasetType.input, ComponentType.source, 1)
     src["id"] = 600000; src["node"] = ref; src["status"] = 1
@@ -140,11 +148,16 @@ class Engine:
         if not (self.q_limits and "sym_gen" in self.input):
             return self._call(model, update, n, kw)
         ng = len(self.input["sym_gen"])
-        pv = np.ones((n, ng), bool); qf = np.zeros((n, ng))
+        # only generators with a voltage regulator can switch between voltage control and a Q limit; fixed-Q units
+        # (generators on PQ buses) keep their specified Q throughout
+        reg = np.isin(self.input["sym_gen"]["id"], self.input["voltage_regulator"]["regulated_object"])
+        nvr = len(self.input["voltage_regulator"])
+        pv = np.repeat(reg[None, :], n, axis=0); qf = np.repeat(self.input["sym_gen"]["q_specified"][None, :], n, axis=0)
         base_sg = update.get("sym_gen")
         for _ in range(40):
-            vr = initialize_array(DatasetType.update, ComponentType.voltage_regulator, (n, ng))
-            vr["id"] = self.input["voltage_regulator"]["id"][None, :]; vr["status"] = pv.astype(np.int8)
+            vr = initialize_array(DatasetType.update, ComponentType.voltage_regulator, (n, nvr))
+            vr["id"] = self.input["voltage_regulator"]["id"][None, :]
+            vr["status"] = pv[:, reg].astype(np.int8)
             sg = initialize_array(DatasetType.update, ComponentType.sym_gen, (n, ng)) if base_sg is None else base_sg.copy()
             sg["id"] = self.input["sym_gen"]["id"][None, :]
             sg["q_specified"] = np.where(pv, 0.0, qf)

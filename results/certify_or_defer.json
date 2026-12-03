@@ -1,0 +1,280 @@
+{
+ "delta": 0.05,
+ "draws": 5,
+ "grids": {
+  "case118": {
+   "rows": 708,
+   "requests": 3540,
+   "cap_mw": 640.0,
+   "grid_scale": 0.0633134328358209,
+   "folds": {
+    "summer_peak": {
+     "linear": {
+      "certified": 0.7101694915254237,
+      "false_certify_all": 0.025423728813559324,
+      "false_certify_among_certified": 0.03579952267303103,
+      "fits_share": 0.9389830508474576,
+      "n": 1180
+     },
+     "scaled_095": {
+      "certified": 0.7016949152542373,
+      "false_certify_all": 0.02457627118644068,
+      "false_certify_among_certified": 0.035024154589371984,
+      "fits_share": 0.9389830508474576,
+      "n": 1180
+     },
+     "cod_global": {
+      "certified": 0.6084745762711864,
+      "false_certify_all": 0.012711864406779662,
+      "false_certify_among_certified": 0.020891364902506964,
+      "fits_share": 0.9389830508474576,
+      "n": 1180,
+      "a": 0.5459972767156553
+     },
+     "cod_group": {
+      "certified": 0.6059322033898306,
+      "false_certify_all": 0.012711864406779662,
+      "false_certify_among_certified": 0.02097902097902098,
+      "fits_share": 0.9389830508474576,
+      "n": 1180,
+      "a": {
+       "gen-t0": 0.5315672884176628,
+       "gen-t1": 0.7762298200996637,
+       "gen-t2": 0.6237846004240242,
+       "load-t0": 0.5095415347695605,
+       "load-t1": 0.7212005471603736,
+       "load-t2": 0.4953547601376044
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.578,
+      "certified": 0.6152542372881356
+     }
+    },
+    "winter_peak": {
+     "linear": {
+      "certified": 0.9805084745762712,
+      "false_certify_all": 0.022033898305084745,
+      "false_certify_among_certified": 0.02247191011235955,
+      "fits_share": 0.964406779661017,
+      "n": 1180
+     },
+     "scaled_095": {
+      "certified": 0.9779661016949153,
+      "false_certify_all": 0.020338983050847456,
+      "false_certify_among_certified": 0.02079722703639515,
+      "fits_share": 0.964406779661017,
+      "n": 1180
+     },
+     "cod_global": {
+      "certified": 0.9296610169491526,
+      "false_certify_all": 0.012711864406779662,
+      "false_certify_among_certified": 0.013673655423883319,
+      "fits_share": 0.964406779661017,
+      "n": 1180,
+      "a": 0.5176241400595829
+     },
+     "cod_group": {
+      "certified": 0.7271186440677966,
+      "false_certify_all": 0.005932203389830509,
+      "false_certify_among_certified": 0.008158508158508158,
+      "fits_share": 0.964406779661017,
+      "n": 1180,
+      "a": {
+       "gen-t0": 0.7366906351667515,
+       "gen-t1": 0.7686160838724098,
+       "gen-t2": 0.5487521916322118,
+       "load-t0": 0.0,
+       "load-t1": 0.5868471066472674,
+       "load-t2": 0.4789462656749937
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.179,
+      "certified": 0.6915254237288135
+     }
+    },
+    "light_load": {
+     "linear": {
+      "certified": 0.9932203389830508,
+      "false_certify_all": 0.007627118644067797,
+      "false_certify_among_certified": 0.007679180887372013,
+      "fits_share": 0.985593220338983,
+      "n": 1180
+     },
+     "scaled_095": {
+      "certified": 0.9906779661016949,
+      "false_certify_all": 0.005084745762711864,
+      "false_certify_among_certified": 0.0051325919589392645,
+      "fits_share": 0.985593220338983,
+      "n": 1180
+     },
+     "cod_global": {
+      "certified": 0.964406779661017,
+      "false_certify_all": 0.0,
+      "false_certify_among_certified": 0.0,
+      "fits_share": 0.985593220338983,
+      "n": 1180,
+      "a": 0.4953547601376044
+     },
+     "cod_group": {
+      "certified": 0.9466101694915254,
+      "false_certify_all": 0.0,
+      "false_certify_among_certified": 0.0,
+      "fits_share": 0.985593220338983,
+      "n": 1180,
+      "a": {
+       "gen-t0": 0.6295606533019686,
+       "gen-t1": 0.7730377876968116,
+       "gen-t2": 0.4735780867482339,
+       "load-t0": 0.0,
+       "load-t1": 0.5491391610610501,
+       "load-t2": 0.47743745353149714
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.604,
+      "certified": 0.9745762711864406
+     }
+    }
+   }
+  },
+  "case300": {
+   "rows": 1800,
+   "requests": 9000,
+   "cap_mw": 3530.0,
+   "grid_scale": 0.3511320895522388,
+   "folds": {
+    "summer_peak": {
+     "linear": {
+      "certified": 0.4513333333333333,
+      "false_certify_all": 0.068,
+      "false_certify_among_certified": 0.15066469719350073,
+      "fits_share": 0.7013333333333334,
+      "n": 3000
+     },
+     "scaled_095": {
+      "certified": 0.446,
+      "false_certify_all": 0.066,
+      "false_certify_among_certified": 0.14798206278026907,
+      "fits_share": 0.7013333333333334,
+      "n": 3000
+     },
+     "cod_global": {
+      "certified": 0.2713333333333333,
+      "false_certify_all": 0.02,
+      "false_certify_among_certified": 0.07371007371007371,
+      "fits_share": 0.7013333333333334,
+      "n": 3000,
+      "a": 0.28858211788223403
+     },
+     "cod_group": {
+      "certified": 0.28833333333333333,
+      "false_certify_all": 0.023,
+      "false_certify_among_certified": 0.07976878612716763,
+      "fits_share": 0.7013333333333334,
+      "n": 3000,
+      "a": {
+       "gen-t0": 0.28743615368601305,
+       "gen-t1": 0.35517868996946816,
+       "gen-t2": 0.4501956855974408,
+       "load-t0": 0.09146825418457233,
+       "load-t1": 0.3333989262932615,
+       "load-t2": 0.38355094427944886
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.332,
+      "certified": 0.2916666666666667
+     }
+    },
+    "winter_peak": {
+     "linear": {
+      "certified": 0.49866666666666665,
+      "false_certify_all": 0.034,
+      "false_certify_among_certified": 0.06818181818181818,
+      "fits_share": 0.7923333333333333,
+      "n": 3000
+     },
+     "scaled_095": {
+      "certified": 0.493,
+      "false_certify_all": 0.03166666666666667,
+      "false_certify_among_certified": 0.06423258958755916,
+      "fits_share": 0.7923333333333333,
+      "n": 3000
+     },
+     "cod_global": {
+      "certified": 0.219,
+      "false_certify_all": 0.0016666666666666668,
+      "false_certify_among_certified": 0.0076103500761035,
+      "fits_share": 0.7923333333333333,
+      "n": 3000,
+      "a": 0.14874131733717894
+     },
+     "cod_group": {
+      "certified": 0.274,
+      "false_certify_all": 0.0016666666666666668,
+      "false_certify_among_certified": 0.006082725060827251,
+      "fits_share": 0.7923333333333333,
+      "n": 3000,
+      "a": {
+       "gen-t0": 0.9091234567052727,
+       "gen-t1": 0.2152764536495751,
+       "gen-t2": 0.4501956855974408,
+       "load-t0": 0.0,
+       "load-t1": 0.14060748199702755,
+       "load-t2": 0.10695273150856383
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.20400000000000001,
+      "certified": 0.257
+     }
+    },
+    "light_load": {
+     "linear": {
+      "certified": 0.8823333333333333,
+      "false_certify_all": 0.04833333333333333,
+      "false_certify_among_certified": 0.05477899508877975,
+      "fits_share": 0.8376666666666667,
+      "n": 3000
+     },
+     "scaled_095": {
+      "certified": 0.8776666666666667,
+      "false_certify_all": 0.044,
+      "false_certify_among_certified": 0.05013292821876187,
+      "fits_share": 0.8376666666666667,
+      "n": 3000
+     },
+     "cod_global": {
+      "certified": 0.449,
+      "false_certify_all": 0.002,
+      "false_certify_among_certified": 0.004454342984409799,
+      "fits_share": 0.8376666666666667,
+      "n": 3000,
+      "a": 0.1441779063095803
+     },
+     "cod_group": {
+      "certified": 0.557,
+      "false_certify_all": 0.005,
+      "false_certify_among_certified": 0.008976660682226212,
+      "fits_share": 0.8376666666666667,
+      "n": 3000,
+      "a": {
+       "gen-t0": 7.812338047839714,
+       "gen-t1": 0.2158605940543044,
+       "gen-t2": 0.5099511804117123,
+       "load-t0": 0.0,
+       "load-t1": 0.1546913076054629,
+       "load-t2": 0.09814065354249635
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.23,
+      "certified": 0.599
+     }
+    }
+   }
+  }
+ }
+}
