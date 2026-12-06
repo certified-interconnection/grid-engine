@@ -37,7 +37,7 @@
      "diverged": 6
     },
     "dc_insecure_ac_secure": 3,
-    "seconds": 3.8216860000102315
+    "seconds": 0.8900827649999883
    },
    "P2": {
     "n": 231,
@@ -57,7 +57,7 @@
      "diverged": 4
     },
     "dc_insecure_ac_secure": 5,
-    "seconds": 2.1695801000169013,
+    "seconds": 0.6285839789999272,
     "load_lost_mw_median": 17.0
    },
    "P4": {
@@ -78,7 +78,7 @@
      "diverged": 22
     },
     "dc_insecure_ac_secure": 10,
-    "seconds": 5.770194300013827
+    "seconds": 1.3235328660000505
    },
    "P7": {
     "n": 1,
@@ -98,7 +98,7 @@
      "diverged": 0
     },
     "dc_insecure_ac_secure": 0,
-    "seconds": 0.01235209999140352
+    "seconds": 0.005669075000014345
    }
   },
   "winter_peak": {
@@ -120,7 +120,7 @@
      "diverged": 1
     },
     "dc_insecure_ac_secure": 1,
-    "seconds": 3.2106137000082526
+    "seconds": 0.9168889840000247
    },
    "P2": {
     "n": 231,
@@ -140,7 +140,7 @@
      "diverged": 1
     },
     "dc_insecure_ac_secure": 5,
-    "seconds": 2.051326099986909,
+    "seconds": 0.6345774069999379,
     "load_lost_mw_median": 15.3
    },
    "P4": {
@@ -161,7 +161,7 @@
      "diverged": 7
     },
     "dc_insecure_ac_secure": 6,
-    "seconds": 4.491629899974214
+    "seconds": 1.318854129999977
    },
    "P7": {
     "n": 1,
@@ -181,7 +181,7 @@
      "diverged": 0
     },
     "dc_insecure_ac_secure": 0,
-    "seconds": 0.012929599994095042
+    "seconds": 0.005167491999941376
    }
   },
   "light_load": {
@@ -203,7 +203,7 @@
      "diverged": 0
     },
     "dc_insecure_ac_secure": 0,
-    "seconds": 2.276764300011564
+    "seconds": 0.7699116029999686
    },
    "P2": {
     "n": 231,
@@ -223,7 +223,7 @@
      "diverged": 0
     },
     "dc_insecure_ac_secure": 0,
-    "seconds": 1.519731900014449,
+    "seconds": 0.5793265869999686,
     "load_lost_mw_median": 9.350000000000001
    },
    "P4": {
@@ -244,7 +244,7 @@
      "diverged": 2
     },
     "dc_insecure_ac_secure": 0,
-    "seconds": 3.5840348999772687
+    "seconds": 1.175411080999993
    },
    "P7": {
     "n": 1,
@@ -264,9 +264,9 @@
      "diverged": 0
     },
     "dc_insecure_ac_secure": 0,
-    "seconds": 0.011737099994206801
+    "seconds": 0.005144680000057633
    }
   }
  },
- "wall_seconds": 46.87315273284912
+ "wall_seconds": 16.673956871032715
 }
