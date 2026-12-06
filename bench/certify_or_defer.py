@@ -29,13 +29,19 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gridengine import Engine, apply_season, load_case, p1, SEASONS            # noqa: E402
-from gridengine.capacity import CapacityStudy, usable_contingencies           # noqa: E402
+from gridengine.capacity import CapacityStudy, usable_contingencies
+from gridengine.contingencies import p2, p4_sample           # noqa: E402
 from gridengine.dc import Lodf                                                # noqa: E402
 import queue_requests as qr                                                    # noqa: E402
 
 DELTA = float(sys.argv[1]) if len(sys.argv) > 1 else 0.05
 DRAWS = int(sys.argv[2]) if len(sys.argv) > 2 else 5
 GRIDS = {"case118": ("results/capacity_case118.json", False), "case300": ("results/capacity_case300_map.json", True)}
+# Optional: evaluate against a map built with another outage set (bench/capacity_study.py --mapset=...).
+# GE_TRUTH=P1+P2+P4 GE_MAPS=case118:results/capacity_case118_p2p4.json
+TRUTH = os.environ.get("GE_TRUTH", "P1")
+if os.environ.get("GE_MAPS"):
+    GRIDS = {k: (v, GRIDS.get(k, (None, False))[1]) for k, v in (x.split(":", 1) for x in os.environ["GE_MAPS"].split(","))}
 
 
 def conformal_lower(ratios, delta):
@@ -52,14 +58,15 @@ def rows_for(grid):
     out = []
     for s in SEASONS:
         E = Engine(apply_season(base.case, s))
-        keep = usable_contingencies(CapacityStudy(E, [0], share_baseline=True, drop_insecure=drop), p1(E.branches))[0]
+        conts = p1(E.branches) if TRUTH == "P1" else p1(E.branches) + p2(E.branches) + p4_sample(E.branches, n=200, seed=0)
+        keep = usable_contingencies(CapacityStudy(E, [0], share_baseline=True, drop_insecure=drop), conts)[0]
         t = time.time(); L = Lodf(E.case, keep); t_build = time.time() - t
         rows = [r for r in d["map"] if r["season"] == s]
         t = time.time()
         for r in rows:
             x = L.capacity(r["bus"], r["kind"], cap)
-            out.append(dict(season=s, bus=r["bus"], kind=r["kind"], x=x, y=float(r["P1"]["mw"]),
-                            capped=bool(r["P1"].get("capped", False))))
+            out.append(dict(season=s, bus=r["bus"], kind=r["kind"], x=x, y=float(r[TRUTH]["mw"]),
+                            capped=bool(r[TRUTH].get("capped", False))))
         print(grid, s, len(rows), "rows, DC build", round(t_build, 2), "s, per-row DC", round((time.time() - t) / len(rows) * 1e3, 2), "ms",
               flush=True)
     total = float(base.case["bus"][:, 2].sum())

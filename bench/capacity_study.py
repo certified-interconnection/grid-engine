@@ -34,6 +34,7 @@ import json, os, sys, time, multiprocessing as mp
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from gridengine import Engine, load_case, apply_season, SEASONS, p1, p7
+from gridengine.contingencies import p2, p4_sample
 from gridengine.capacity import CapacityStudy, Screen, usable_contingencies
 import networkx as nx
 import queue_requests as qr
@@ -55,6 +56,7 @@ QUEUE = bool(flag("queue", 0, int))
 SCREEN = bool(flag("screen", 0, int))
 SEASONS_RUN = flag("season", None, lambda v: v.split(","))
 SETS = flag("sets", ["P1", "P1+P7"], lambda v: [x for x in v.split(",") if x])
+MAPSET = flag("mapset", "P1")   # outage set for the bus map: P1 (default) or P1+P2+P4 (bus faults and a seeded sample of stuck-breaker pairs)
 SEED = flag("seed", 0, int)
 BUDGET = flag("budget", None, float)
 RESUME = bool(flag("resume", 0, int))
@@ -82,7 +84,10 @@ def engines():
 
 
 def sets_for(E):
-    return {"P1": p1(E.branches), "P1+P7": p1(E.branches) + p7(E.branches)}
+    s = {"P1": p1(E.branches), "P1+P7": p1(E.branches) + p7(E.branches)}
+    if MAPSET == "P1+P2+P4":
+        s["P1+P2+P4"] = p1(E.branches) + p2(E.branches) + p4_sample(E.branches, n=200, seed=0)
+    return s
 
 
 _U = {}
@@ -110,7 +115,7 @@ def map_job(a):
         main_keep, main_load = None, None
     E = engines()[season]
     cs = CapacityStudy(E, [bus], share_baseline=SCREEN, cache_cases=SCREEN, drop_insecure=DROP_INSECURE)
-    own_keep = usable(season, ("P1",))["P1"][0]
+    own_keep = usable(season, (MAPSET,))[MAPSET][0]
     p1_keep = [tuple(c) for c in main_keep] if main_keep is not None else own_keep
     flags = {}
     if main_keep is not None:
@@ -122,10 +127,10 @@ def map_job(a):
                                       only_worker=[[int(x) for x in c] for c in sorted(ow - om)])
         flags["season_mismatch"] = abs(float(E.case["bus"][:, 2].sum()) - main_load) > 1e-6
     out = {}
-    for name, conts in (("N0", []), ("P1", p1_keep)):
+    for name, conts in (("N0", []), (MAPSET, p1_keep)):
         req = [dict(bus=bus, mw=mw_max, kind=kind)]
         tol = min(0.02, TOLMW / mw_max) if TOLMW else 0.02
-        c = (cs.capacity_screened(req, conts, tol=tol) if SCREEN and name == "P1"
+        c = (cs.capacity_screened(req, conts, tol=tol) if SCREEN and name == MAPSET
              else cs.capacity(req, conts, tol=tol))
         out[name] = dict(mw=c["mw"], capped=bool(c.get("censored")), binding=c["binding"])
     # n_kept: the outages this row was measured against (the report audits every row against it)
@@ -228,7 +233,7 @@ def main():
     out.update(case=CASE, n_bus=nb, total_load_mw=float(total_load), map_cap_mw=mw_max, map_resolution_mw=(min(0.02, TOLMW / mw_max) if TOLMW else 0.02) * mw_max, ratings=E["base"].ratings,
                q_limits=E["base"].q_limits,
                balance="new generation displaces existing generators pro rata; new load served pro rata",
-               seasons=list(seasons), screened=SCREEN, bus_sample=buses, seed=SEED, sets=list(SETS),
+               seasons=list(seasons), screened=SCREEN, map_set=MAPSET, bus_sample=buses, seed=SEED, sets=list(SETS),
                dropped_contingencies=dropped,
                queue_sizes=(dict(source="data/pjm_generation_requests.csv (PJM PlanningQueues.xml), active requests",
                                  cap_mw=qr.CAP_MW, grid_scale=qr.scale(total_load), placement="co-located: 3K nearest buses within 4 hops of a random seed bus",
@@ -250,7 +255,7 @@ def main():
 
     ctx = mp.get_context("spawn")
     # seasons and kinds interleaved, so a run cut short by --budget still covers every season (same results)
-    keep_main = {s: [tuple(int(x) for x in c) for c in usable(s, ("P1",))["P1"][0]] for s in seasons}
+    keep_main = {s: [tuple(int(x) for x in c) for c in usable(s, (MAPSET,))[MAPSET][0]] for s in seasons}
     load_main = {s: float(engines()[s].case["bus"][:, 2].sum()) for s in seasons}
     jobs_m = [] if NOMAP else [(s, b, k, mw_max, keep_main[s], load_main[s]) for b in buses for s in seasons
                                for k in ("gen", "load") if (s, b, k) not in seen_m]
