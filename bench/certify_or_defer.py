@@ -38,10 +38,12 @@ DELTA = float(sys.argv[1]) if len(sys.argv) > 1 else 0.05
 DRAWS = int(sys.argv[2]) if len(sys.argv) > 2 else 5
 GRIDS = {"case118": ("results/capacity_case118.json", False), "case300": ("results/capacity_case300_map.json", True)}
 # Optional: evaluate against a map built with another outage set (bench/capacity_study.py --mapset=...).
-# GE_TRUTH=P1+P2+P4 GE_MAPS=case118:results/capacity_case118_p2p4.json
+# GE_TRUTH=P1+P2+P4 GE_MAPS=case118:results/capacity_case118_p2p4.json:1
 TRUTH = os.environ.get("GE_TRUTH", "P1")
 if os.environ.get("GE_MAPS"):
-    GRIDS = {k: (v, GRIDS.get(k, (None, False))[1]) for k, v in (x.split(":", 1) for x in os.environ["GE_MAPS"].split(","))}
+    # grid:path[:drop], drop=1 removes outages already insecure before any request (match the map's --dropinsecure)
+    _m = [x.split(":") for x in os.environ["GE_MAPS"].split(",")]
+    GRIDS = {m[0]: (m[1], bool(int(m[2])) if len(m) > 2 else GRIDS.get(m[0], (None, False))[1]) for m in _m}
 
 
 def conformal_lower(ratios, delta):
