@@ -1,0 +1,42 @@
+# Certify-or-defer with bus faults and stuck breakers (IEEE 118)
+
+**Question.** PJM's study reports cite breaker and bus outages about as often as single lines. Does the certify-or-defer
+guarantee still hold, and does it still save work, when the outage set includes them?
+
+**Setup.** IEEE 118, three seasons, every bus as a generation and a load request (708 rows, 3,540 requests).
+Outage set P1 + P2 + P4: every single branch, every bus fault, and 200 seeded stuck-breaker pairs
+(`p4_sample(n=200, seed=0)`). Outages that are already insecure before any request is added are dropped
+(`--dropinsecure=1`), the way a study assigns existing violations to the base case. Truth is the full AC capacity under
+that set; the screen is DC/LODF over the same set. Calibrate on two seasons, test on the third, delta = 0.05.
+
+Run: Kaggle `sehajrsingh/ge-p2p4-cod` v3. Files: `results/capacity_case118_p2p4.json`,
+`results/certify_or_defer_p2p4_case118.json`.
+
+An earlier run (v2) did not drop already-insecure outages; one stuck-breaker pair was at 441 percent loading with
+nothing added, so almost every request "failed". Those numbers are discarded.
+
+## What breaker and bus faults do to capacity
+Mean capacity per request drops from 180 MW (no outages) to 31 MW, and 19 percent of requests have none (summer).
+
+## Results (held-out season; share certified / share of certified that are wrong)
+
+| Season | Linear screen | 0.95 scaled | Certify-or-defer, global | Certify-or-defer, per group |
+|---|---|---|---|---|
+| Summer | 18.9% / 12.1% | 18.5% / 11.9% | 0.1% / 0% | 0.8% / 0% |
+| Winter | 20.8% / 26.8% | 19.7% / 27.6% | 0.0% / 0% | 21.5% / 12.6% |
+| Light load | 40.6% / 21.9% | 40.0% / 21.8% | 0.1% / 0% | 28.3% / 12.3% |
+
+For comparison, under single-line outages only (P1) the 0.95 screen was wrong on 0.5 to 3.5 percent of what it
+certified, and the global certify-or-defer certified 61 to 96 percent with at most 2.1 percent wrong.
+
+## What it means
+1. **The usual shortcut breaks.** With breaker and bus faults, a 0.95 scaled DC screen is wrong on 12 to 28 percent
+   of what it approves.
+2. **The global guarantee holds, and it says "I can't tell".** The calibrated factor falls to zero, so it defers
+   essentially everything and certifies nothing wrong. It is honest, but on this outage set it saves no studies.
+3. **The per-group variant does not hold here.** Small groups give factors above 1 and 12 to 13 percent wrong among
+   certified, above the 5 percent target. Use the global rule when breaker and bus faults are in the set.
+4. The gap is the DC/LODF screen itself, not the calibration. A screen that sees multi-element outages better (for
+   example AC sensitivities, or the learned operator) is the next thing to test.
+
+Limits: one grid (IEEE 118), synthetic ratings, a 200-pair sample of stuck breakers, three seasons.
