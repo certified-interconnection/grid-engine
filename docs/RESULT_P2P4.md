@@ -40,3 +40,20 @@ certified, and the global certify-or-defer certified 61 to 96 percent with at mo
    example AC sensitivities, or the learned operator) is the next thing to test.
 
 Limits: one grid (IEEE 118), synthetic ratings, a 200-pair sample of stuck breakers, three seasons.
+
+## Update Dec 7: IEEE 300, and the top-K screen
+
+**IEEE 300 (Kaggle `ge-p2p4-300`, same protocol).** The 0.95 DC screen approves every request and 73 to 83 percent of
+its approvals are wrong. The global certify-or-defer rule again certifies nothing wrong and nothing at all. But 67 percent
+of buses come out with zero capacity (mean 28 MW vs 365 MW with no outages), and the binding outages are mostly at
+100.0 to 100.5 percent loading with nothing added. That is a modeling gap, not a grid fact: real studies (PJM) only hold
+a project responsible for an overload if its distribution factor is at least about 5 percent. The engine charges any
+contribution, however small, to an outage that is already at its limit. **Next: add a distribution-factor threshold and
+rerun 118 and 300 before quoting these zero-capacity numbers.**
+
+**Top-K hybrid screen (Kaggle `ge-topk-118`, K = 5, 10, 20, about 59 / 114 / 224 AC solves per request).** Running full
+AC only on the K outages the DC screen ranks worst certifies 81 to 87 percent of requests but 10 to 28 percent of those
+are wrong (K=20 still 10 to 24 percent), so the binding outage in AC is often not in DC's top K. Calibrated, its factor
+falls to zero like the DC one, because about 19 percent of requests have zero true capacity. **The top-K idea does not
+fix the breaker and bus-fault case.** Honest result: under P1+P2+P4 the guarantee stays safe on both grids, but no fast
+screen tested here saves studies.

@@ -1,0 +1,131 @@
+{
+ "delta": 0.05,
+ "draws": 5,
+ "grids": {
+  "case300": {
+   "rows": 1800,
+   "requests": 9000,
+   "cap_mw": 3530.0,
+   "grid_scale": 0.3511320895522388,
+   "folds": {
+    "summer_peak": {
+     "linear": {
+      "certified": 1.0,
+      "false_certify_all": 0.7283333333333334,
+      "false_certify_among_certified": 0.7283333333333334,
+      "fits_share": 0.27166666666666667,
+      "n": 3000
+     },
+     "scaled_095": {
+      "certified": 1.0,
+      "false_certify_all": 0.7283333333333334,
+      "false_certify_among_certified": 0.7283333333333334,
+      "fits_share": 0.27166666666666667,
+      "n": 3000
+     },
+     "cod_global": {
+      "certified": 0.0006666666666666666,
+      "false_certify_all": 0.0,
+      "false_certify_among_certified": 0.0,
+      "fits_share": 0.27166666666666667,
+      "n": 3000,
+      "a": 0.0
+     },
+     "cod_group": {
+      "certified": 0.0006666666666666666,
+      "false_certify_all": 0.0,
+      "false_certify_among_certified": 0.0,
+      "fits_share": 0.27166666666666667,
+      "n": 3000,
+      "a": {
+       "gen-t0": 0.0,
+       "load-t0": 0.0
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.0,
+      "certified": 0.0006666666666666666
+     }
+    },
+    "winter_peak": {
+     "linear": {
+      "certified": 1.0,
+      "false_certify_all": 0.8293333333333334,
+      "false_certify_among_certified": 0.8293333333333334,
+      "fits_share": 0.17066666666666666,
+      "n": 3000
+     },
+     "scaled_095": {
+      "certified": 1.0,
+      "false_certify_all": 0.8293333333333334,
+      "false_certify_among_certified": 0.8293333333333334,
+      "fits_share": 0.17066666666666666,
+      "n": 3000
+     },
+     "cod_global": {
+      "certified": 0.0,
+      "false_certify_all": 0.0,
+      "false_certify_among_certified": 0.0,
+      "fits_share": 0.17066666666666666,
+      "n": 3000,
+      "a": 0.0
+     },
+     "cod_group": {
+      "certified": 0.0,
+      "false_certify_all": 0.0,
+      "false_certify_among_certified": 0.0,
+      "fits_share": 0.17066666666666666,
+      "n": 3000,
+      "a": {
+       "gen-t0": 0.0,
+       "load-t0": 0.0
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.0,
+      "certified": 0.0
+     }
+    },
+    "light_load": {
+     "linear": {
+      "certified": 1.0,
+      "false_certify_all": 0.7296666666666667,
+      "false_certify_among_certified": 0.7296666666666667,
+      "fits_share": 0.2703333333333333,
+      "n": 3000
+     },
+     "scaled_095": {
+      "certified": 1.0,
+      "false_certify_all": 0.7296666666666667,
+      "false_certify_among_certified": 0.7296666666666667,
+      "fits_share": 0.2703333333333333,
+      "n": 3000
+     },
+     "cod_global": {
+      "certified": 0.0006666666666666666,
+      "false_certify_all": 0.0,
+      "false_certify_among_certified": 0.0,
+      "fits_share": 0.2703333333333333,
+      "n": 3000,
+      "a": 0.0
+     },
+     "cod_group": {
+      "certified": 0.0006666666666666666,
+      "false_certify_all": 0.0,
+      "false_certify_among_certified": 0.0,
+      "fits_share": 0.2703333333333333,
+      "n": 3000,
+      "a": {
+       "gen-t0": 0.0,
+       "load-t0": 0.0
+      }
+     },
+     "oracle_global_at_same_error": {
+      "scale": 0.0,
+      "certified": 0.0006666666666666666
+     }
+    }
+   }
+  }
+ }
+}
