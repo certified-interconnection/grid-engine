@@ -267,8 +267,11 @@ class Engine:
         if failed is not None:
             conv &= ~failed
         secure = conv & (lmax <= 1.0 + 1e-9) & (vmin >= self.v_band[0]) & (vmax <= self.v_band[1])
-        return dict(converged=conv, secure=secure, max_loading=lmax, vmin=vmin, vmax=vmax,
-                    n_overloaded=(L > 1.0 + 1e-9).sum(axis=1), unpopulated=blank)
+        res = dict(converged=conv, secure=secure, max_loading=lmax, vmin=vmin, vmax=vmax,
+                   n_overloaded=(L > 1.0 + 1e-9).sum(axis=1), unpopulated=blank)
+        if getattr(self, "keep_loading", False):
+            res["L"] = L          # (cases, branches) per-branch loading, for the distribution-factor rule (capacity.py)
+        return res
 
     # ------------------------------------------------------------------ short circuit
     def short_circuit(self, nodes=None):

@@ -219,10 +219,13 @@ class Lodf:
         tot = np.abs(self.F0[fin, :, None] + dF[fin]) - self.lim[fin, :, None]
         return (tot / self.rate[fin, None, None]).max(axis=(0, 2))
 
-    def capacity(self, bus, kind, mw_max):
-        """Same as dc.capacity(case, bus, kind, contingencies, mw_max)."""
+    def capacity(self, bus, kind, mw_max, dfax=0.0):
+        """Same as dc.capacity(case, bus, kind, contingencies, mw_max). dfax > 0: only branches where the request's
+        distribution factor (MW of flow per MW injected) is at least dfax can bind, as in CapacityStudy(dfax=...)."""
         v = _direction(self.d, int(bus), kind)
         df = self._incr_post(v[:, None])[:, :, 0]
+        if dfax > 0:
+            df = np.where(np.abs(df) >= dfax, df, 0.0)
         with np.errstate(divide="ignore", invalid="ignore"):
             up = np.where(df > 1e-12, (self.lim - self.F0) / df, np.inf)
             dn = np.where(df < -1e-12, (-self.lim - self.F0) / df, np.inf)

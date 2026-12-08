@@ -57,3 +57,19 @@ are wrong (K=20 still 10 to 24 percent), so the binding outage in AC is often no
 falls to zero like the DC one, because about 19 percent of requests have zero true capacity. **The top-K idea does not
 fix the breaker and bus-fault case.** Honest result: under P1+P2+P4 the guarantee stays safe on both grids, but no fast
 screen tested here saves studies.
+
+## Update Dec 8: the 5% distribution-factor rule, and what actually causes the zero capacities
+
+Implemented the PJM-style cutoff (`CapacityStudy(..., dfax=0.05)` and `Lodf.capacity(..., dfax=0.05)`): an overload is
+charged to a request only on a branch where it adds at least 5% of its MW of flow; other branches may not get worse than
+without the request or 100%, whichever is higher. Off by default (every earlier result unchanged).
+
+Checked on IEEE 118 summer: single outages (4 buses) and P1+P2+P4 on 6 buses that the map had at zero. **Capacity came out
+identical with and without the cutoff.** The binding branches are ones the request really does load (well above 5%),
+sitting at 99.5 to 100% with nothing added. So the earlier explanation (missing distribution-factor rule) was wrong.
+
+The likely cause is the test grids' ratings: IEEE 118 and 300 have no real ratings, so ratings were set as the worst
+single-outage flow divided by 0.7. That leaves margin for P1 but not for bus faults and stuck breakers, so under P2/P4
+many branches already sit at their limit. The zero-capacity share is a property of these synthetic ratings, not of real
+grids. Next: rerun P1+P2+P4 on the 2,000-bus Texas grid, which ships with its own ratings, before drawing conclusions about
+breaker and bus faults.

@@ -98,7 +98,7 @@ def usable_contingencies(study, conts, drop_insecure=None):
 
 class CapacityStudy:
     def __init__(self, engine, buses, balance="gens", pf=1.0, share_baseline=False, cache_cases=False,
-                 drop_unusable=True, drop_insecure=False, pf_load=None, pf_gen=None):
+                 drop_unusable=True, drop_insecure=False, pf_load=None, pf_gen=None, dfax=0.0):
         """share_baseline: reuse the no-request baseline across studies on the same Engine (zero-MW probe loads at
         other buses add nothing, so it is the same grid); off by default.
         cache_cases: remember each case's AC result per (requests, scale), so a case already solved at that injection
@@ -113,6 +113,12 @@ class CapacityStudy:
         self.cache_cases = bool(cache_cases)
         self.drop_unusable = bool(drop_unusable)
         self.drop_insecure = bool(drop_insecure)   # see usable_contingencies
+        # dfax > 0: an overload is charged to the requests only on a branch where they add at least dfax x their MW of
+        # flow (the PJM-style distribution-factor cutoff); other branches may not get worse than without the requests
+        # or 100%, whichever is higher. Voltage and divergence rules are unchanged. 0 = off (every result before 12-08).
+        self.dfax = float(dfax)
+        if self.dfax > 0:
+            engine.keep_loading = True
         self.dropped = []
         self.dropped_ids = set()
         self.balance = balance
@@ -215,7 +221,7 @@ class CapacityStudy:
     # --------------------------------------------------------------- incremental security
     def _baseline(self, allc):
         """The grid before any request is added, on the same cases (zero injection)."""
-        key = ("base",) + tuple(allc)
+        key = ("base", self.dfax > 0) + tuple(allc)
         zc = self.__dict__.setdefault("_zcache", {})
         if key not in zc:
             shared = self.eng.__dict__.get("_zshare") if self.share_baseline else None
@@ -226,6 +232,23 @@ class CapacityStudy:
                 if self.share_baseline:
                     self.eng.__dict__.setdefault("_zshare", {})[key] = zc[key]
         return zc[key]
+
+    def _charge(self, r, z, requests, scale):
+        """Apply the distribution-factor rule (self.dfax) to an evaluation r against its baseline z (same cases)."""
+        if self.dfax <= 0 or "L" not in r or "L" not in z:
+            return r
+        sn = np.asarray(self.input["generic_branch"]["sn"], float) / 1e6                  # MVA
+        mw = float(sum(abs(float(s)) * float(q["mw"]) for s, q in zip(np.atleast_1d(scale), requests)))
+        Lr, Lz = r["L"], z["L"]
+        charged = (Lr - Lz) * sn[None, :] >= self.dfax * max(mw, 1e-9)
+        Leff = np.where(charged, Lr, np.minimum(Lr, np.maximum(Lz, 1.0)))
+        ml = Leff.max(axis=1)
+        out = dict(r)
+        out["max_loading"] = ml
+        out["n_overloaded"] = (Leff > 1.0 + 1e-9).sum(axis=1)
+        vok = (r["vmin"] >= self.eng.v_band[0]) & (r["vmax"] <= self.eng.v_band[1])
+        out["secure"] = r["converged"] & (ml <= 1.0 + 1e-9) & vok
+        return out
 
     def _ok(self, r, z, tol=0.005):
         """A case passes if it is secure, or if it was already insecure without the requests and they don't make it
@@ -250,6 +273,7 @@ class CapacityStudy:
         z = self._baseline(allc)
         if idx is not None:
             z = {k: v[idx] for k, v in z.items()}
+        r = self._charge(r, z, requests, scale)
         return self._ok(r, z), r
 
     def _ckey(self, requests, scale):
@@ -266,6 +290,7 @@ class CapacityStudy:
             mi = [rows[j] for j in miss]
             r = self._evaluate(requests, scale, [allc[i] for i in mi])
             z = {k: v[mi] for k, v in self._baseline(allc).items()}
+            r = self._charge(r, z, requests, scale)
             ok = self._ok(r, z)
             for t, j in enumerate(miss):
                 cc[keys[j]] = (bool(ok[t]),) + tuple(r[f][t] for f in self._FIELDS)
