@@ -92,6 +92,11 @@ def certify_or_defer(a, E, keep, reqs):
                 deferred_ac_solves=int(cs.solves), deferred_ac_seconds=round(time.time() - t, 1))
 
 
+def _say(msg, t0=[time.time()]):
+    """Progress on stderr, so a planner can see a long study is moving (the JSON summary stays on stdout)."""
+    print(f"[{time.time() - t0[0]:7.0f} s] {msg}", file=sys.stderr, flush=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--network", required=True)
@@ -122,7 +127,9 @@ def main(argv=None):
         conts = p1(E.branches); names = [f"P1-{i}" for i in range(len(conts))]
         con_note = dict(file=None, read=len(conts), note="no contingency file given: every non-islanding single branch outage")
     probe = CapacityStudy(E, [reqs[0]["bus"]], share_baseline=True)
+    _say(f"network {case['bus'].shape[0]} buses, {len(reqs)} requests, {len(conts)} contingencies read; checking which solve")
     keep, dropped = usable_contingencies(probe, conts)
+    _say(f"{len(keep)} contingencies kept, {len(dropped)} dropped (no base solution)")
     con_note.update(kept=len(keep), dropped_no_solution=len(dropped))
     load_s = time.time() - t0
     buses = sorted({r["bus"] for r in reqs})
@@ -131,11 +138,13 @@ def main(argv=None):
         cod_out = certify_or_defer(a, E, keep, reqs)
 
     # serial: queue order, full studies, no screen and no shared cache
+    _say(f"serial study: {len(reqs)} requests one at a time against {len(keep)} contingencies (the slow, conventional way)")
     t = time.time()
     ser = CapacityStudy(E, buses)
     serial = ser.admit(reqs, keep, order=list(range(len(reqs))))
     serial_s, serial_solves = time.time() - t, ser.solves
 
+    _say(f"serial done: {serial_solves} AC solves in {serial_s:.0f} s; cluster study starting")
     # cluster: the engine
     t = time.time()
     cs = CapacityStudy(E, buses, share_baseline=True, cache_cases=True)
@@ -144,6 +153,7 @@ def main(argv=None):
     best = cs.best_subset(reqs, keep, max_k=a.max_k, screen=scr)
     cluster_s, cluster_solves = time.time() - t, cs.solves
 
+    _say(f"cluster done: {cluster_solves} AC solves in {cluster_s:.0f} s; full AC re-check of both answers")
     # full AC re-check of both answers against every kept authorized contingency, in a fresh study
     fresh = CapacityStudy(E, buses)
     def check(adm):
