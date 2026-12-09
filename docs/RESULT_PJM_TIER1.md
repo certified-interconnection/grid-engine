@@ -29,3 +29,25 @@ an AC check or a calibrated margin before anyone acts on them.
 requests, not a 303-project cycle. PJM's real model and contingency list may behave differently, and PJM says it does
 validate in AC. The Texas 2,000-bus run with PJM-sized requests and an AC version of the withdrawal Monte Carlo is in
 `bench/pjm_tier1.py` (Kaggle `ge-pjm-tier1`).
+
+## Texas 2,000-bus grid, PJM-sized requests (Kaggle `ge-pjm-tier1`, `results/pjm_tier1_case_ACTIVSg2000.json`)
+The 20 clusters of `results/queue_large_case_ACTIVSg2000.json` (5 to 8 requests each, sizes from PJM's queue, summer
+peak, every usable single-branch outage, full AC, violations already present before any request not charged). This grid
+ships with its own line ratings, unlike IEEE 118 and 300.
+
+| | |
+|---|---|
+| clusters with a nonempty Tier-1 pick | 19 |
+| Tier-1 pick insecure in full AC | **18 of 19** |
+| Tier-1 MW picked by the linear rule | 7,464 |
+| of which AC-secure (the one secure cluster) | 358 |
+| engine's AC-verified best, same clusters | 2,551 |
+| PJM's withdrawal Monte Carlo redone in AC: random Tier-1 withdrawals still AC-secure | 61 of 380 draws (16%) |
+
+On this grid the linear Tier-1 rule admits about three times what the full AC check can support, and almost every
+cluster it calls "no upgrades needed" breaks a limit in AC. PJM's paper reports a roughly 70% chance of two or fewer
+overloads under withdrawals, computed with the linear model; in AC, only 16% of withdrawal draws stay fully secure here
+(a stricter test: zero violations, not two or fewer).
+
+Same limits as above: one synthetic grid, small clusters, and PJM states it validates its real results in AC. What this
+shows is that the AC check is not a formality: skipping it, the linear rule's picks would mostly be wrong here.
