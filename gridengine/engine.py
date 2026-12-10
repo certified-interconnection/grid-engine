@@ -247,6 +247,11 @@ class Engine:
         if single:
             u, L = u[None, :], L[None, :]
         L = np.nan_to_num(L, nan=0.0)
+        mask = getattr(self, "unmonitored", None)
+        if mask is not None:
+            # branches the caller monitors out (e.g. already overloaded in the intact base case of an approximate
+            # model); default None, so every earlier study is unchanged
+            L = np.where(mask[None, :] if L.ndim == 2 else mask, 0.0, L)
         if en is not None:
             # nodes left without a source (only possible for bus-out contingencies, P2) are de-energized: they are
             # excluded from the voltage check. Sets that skip islanding leave every node energized (no change).

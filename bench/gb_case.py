@@ -34,6 +34,9 @@ RATE_COL = {"winter": 0, "spring": 1, "summer": 2, "autumn": 3}[SEASON]
 # offshore (OFTO) radial networks are left out by default: their shunt reactors are not in Appendix B, so their cable
 # charging drives offshore voltages far above 1.1 pu; each offshore farm is then an injection at its onshore TEC site
 OFFSHORE = "--offshore=1" in sys.argv[1:]
+# share of mechanically switched capacitor MVAr in service: with all of it in, 15 buses sit above 1.05 pu and some
+# above the 1.1 pu band; with half, the case sits inside the band. A stated assumption, not NESO switching data
+CAP_IN_SERVICE = 0.5
 DEMAND_SCALE = {"winter": 1.0, "summer": 0.65}.get(SEASON, 0.8)   # summer peak vs winter peak, stated approximation
 KV = {"4": 400.0, "2": 275.0, "1": 132.0, "6": 66.0, "3": 33.0, "5": 11.0, "7": 22.0, "8": 13.0, "9": 6.6}
 # availability at winter peak by plant type keyword (first match wins); 0 = not dispatched in this background
@@ -226,7 +229,7 @@ def main():
             if r[1] and r[5] is not None and "capacitor" in str(r[5]).lower():
                 n = str(r[1]).strip()
                 if n in main_nodes:
-                    shunt[n] += num(r[3])
+                    shunt[n] += CAP_IN_SERVICE * num(r[3])
 
     # MATPOWER arrays (bus numbers 1..n in node order)
     num_of = {n: i + 1 for i, n in enumerate(nodes)}

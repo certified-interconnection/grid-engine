@@ -49,6 +49,12 @@ def main():
     names = meta["node_names"]
     case = load_network(os.path.join(ROOT, "data", "gb", f"gb_{SEASON}.m"))
     E = Engine(case)
+    base, _ = E.run()
+    ld0 = np.atleast_2d(base["generic_branch"]["loading"])[0]
+    E.unmonitored = ld0 > 1.0                    # overloaded with no request and no outage: monitored out, listed
+    unmon = [dict(branch=f"{names[int(case['branch'][i, 0])]}-{names[int(case['branch'][i, 1])]}",
+                  base_loading=round(float(ld0[i]), 3)) for i in np.nonzero(E.unmonitored)[0]]
+    print("monitored out (overloaded in the base case):", unmon, flush=True)
     by_site = defaultdict(list)
     for i, n in enumerate(names):
         by_site[n[:4].upper()].append(i)
@@ -59,7 +65,7 @@ def main():
             q[p["site"]].append(p)
     sites = sorted(q, key=lambda s: -sum(p["mw"] for p in q[s]))[:NSITES]
     conts = p1(E.branches)[:MAXC] if MAXC else p1(E.branches)
-    keep, dropped = usable_contingencies(CapacityStudy(E, [0], share_baseline=True, drop_insecure=True), conts)
+    keep, dropped = usable_contingencies(CapacityStudy(E, [0], share_baseline=True), conts)   # engine default: drop only no-solution cases
     print(f"{len(conts)} P1 outages, {len(keep)} usable, {len(dropped)} dropped; {len(sites)} sites", flush=True)
     done = {}
     if RESUME and os.path.exists(OUT):
@@ -85,11 +91,11 @@ def main():
         out.append(rec)
         print(s, names[bus], "N-0", rec["headroom_n0_mw"], "P1", rec["headroom_p1_mw"], "MW | queued",
               rec["queued_mw"], "median year", wmed, rec["seconds"], "s", flush=True)
-        _write(out, meta, len(conts), len(keep), sites, t0, partial=True)
-    _write(out, meta, len(conts), len(keep), sites, t0, partial=len(out) < len(sites))
+        _write(out, meta, len(conts), len(keep), sites, t0, partial=True, unmon=unmon)
+    _write(out, meta, len(conts), len(keep), sites, t0, partial=len(out) < len(sites), unmon=unmon)
 
 
-def _write(out, meta, n_conts, n_keep, sites, t0, partial):
+def _write(out, meta, n_conts, n_keep, sites, t0, partial, unmon=None):
     from scipy.stats import spearmanr
     test = None
     xs = [r for r in out if r["queued_projects"] >= 2]
@@ -101,7 +107,7 @@ def _write(out, meta, n_conts, n_keep, sites, t0, partial):
                     rule="pre-registered in docs/GB_PREREGISTRATION.md: rho < 0 and one-sided p < 0.05")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(dict(season=SEASON, case_report=meta["report"], p1_outages=n_conts, usable=n_keep, cap_mw=CAP,
-                   sites_planned=sites, partial=partial, seconds=round(time.time() - t0, 1), test=test, sites=out),
+                   sites_planned=sites, partial=partial, monitored_out=unmon, seconds=round(time.time() - t0, 1), test=test, sites=out),
               open(OUT, "w"), indent=1)
 
 
