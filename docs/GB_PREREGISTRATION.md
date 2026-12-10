@@ -18,3 +18,8 @@ result, it is reported, together with the number of sites.
 NESO's Gate 2 reordering and project readiness; the dispatch in the open case is an approximation, not NESO's
 background; offshore radials and HVDC links are not modelled. A null result would not show that the engine is wrong,
 and a positive one would not show that NESO uses the same reasoning.
+
+## Added Dec 10, after the first result (not pre-registered)
+The pre-registered test was run and not supported (docs/RESULT_GB.md). A second run applies the distribution-factor
+rule (`--dfax=0.05`). It was chosen after seeing the first result, so it is exploratory and will be reported as such,
+next to the pre-registered result, never in place of it.

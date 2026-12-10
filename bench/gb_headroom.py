@@ -40,7 +40,8 @@ CAP = flag("cap", 3000.0, float)
 BUDGET = flag("budget", None, float)
 RESUME = bool(flag("resume", 0, int))
 MAXC = flag("maxconts", None, int)        # smoke tests only: first N outages
-OUT = os.path.join(ROOT, "results", f"gb_headroom_{SEASON}.json")
+DFAX = flag("dfax", 0.0, float)          # 0.05 = PJM-style rule: charge an overload only where the request adds >= 5% of its MW
+OUT = os.path.join(ROOT, "results", f"gb_headroom_{SEASON}" + (f"_dfax{flag('dfax', 0.0, float):g}" if flag("dfax", 0.0, float) else "") + ".json")
 
 
 def main():
@@ -79,7 +80,7 @@ def main():
         hi = kv[by_site[s]].max()
         bus = int(min(i for i in by_site[s] if kv[i] == hi))
         t = time.time()
-        cs = CapacityStudy(E, [bus])
+        cs = CapacityStudy(E, [bus], dfax=DFAX)
         n0 = cs.capacity([dict(bus=bus, mw=CAP, kind="gen")], [], tol=0.02)
         n1 = cs.capacity([dict(bus=bus, mw=CAP, kind="gen")], keep, tol=0.02)
         mw = [p["mw"] for p in q[s]]; yrs = [p["year"] for p in q[s]]
@@ -106,7 +107,7 @@ def _write(out, meta, n_conts, n_keep, sites, t0, partial, unmon=None):
                     passes=bool(rho < 0 and p1side < 0.05),
                     rule="pre-registered in docs/GB_PREREGISTRATION.md: rho < 0 and one-sided p < 0.05")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(dict(season=SEASON, case_report=meta["report"], p1_outages=n_conts, usable=n_keep, cap_mw=CAP,
+    json.dump(dict(season=SEASON, case_report=meta["report"], p1_outages=n_conts, usable=n_keep, cap_mw=CAP, dfax=DFAX,
                    sites_planned=sites, partial=partial, monitored_out=unmon, seconds=round(time.time() - t0, 1), test=test, sites=out),
               open(OUT, "w"), indent=1)
 

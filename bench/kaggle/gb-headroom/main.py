@@ -3,7 +3,7 @@ subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "power-grid
 code = "/kaggle/working/code"
 subprocess.check_call(["git", "clone", "-q", "--branch", "gb", "--depth", "1", "https://github.com/certified-interconnection/grid-engine.git", code])
 subprocess.check_call([sys.executable, "bench/gb_case.py", "--season=winter"], cwd=code)
-subprocess.check_call([sys.executable, "bench/gb_headroom.py", "--sites=40", "--cap=6000", "--budget=39000"], cwd=code)
+subprocess.check_call([sys.executable, "bench/gb_headroom.py", "--sites=40", "--cap=6000", "--budget=39000", "--dfax=0.05"], cwd=code)
 os.makedirs("/kaggle/working/results", exist_ok=True)
 for f in os.listdir(code + "/results"):
     if f.startswith("gb_"):
