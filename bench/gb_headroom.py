@@ -36,12 +36,13 @@ def flag(name, default=None, cast=str):
 
 SEASON = flag("season", "winter")
 NSITES = flag("sites", 40, int)
+FIRST = flag("first", 0, int)           # skip the FIRST largest-queue sites (0 = the original 40)
 CAP = flag("cap", 3000.0, float)
 BUDGET = flag("budget", None, float)
 RESUME = bool(flag("resume", 0, int))
 MAXC = flag("maxconts", None, int)        # smoke tests only: first N outages
 DFAX = flag("dfax", 0.0, float)          # 0.05 = PJM-style rule: charge an overload only where the request adds >= 5% of its MW
-OUT = os.path.join(ROOT, "results", f"gb_headroom_{SEASON}" + (f"_dfax{flag('dfax', 0.0, float):g}" if flag("dfax", 0.0, float) else "") + ".json")
+OUT = os.path.join(ROOT, "results", f"gb_headroom_{SEASON}" + (f"_dfax{flag('dfax', 0.0, float):g}" if flag("dfax", 0.0, float) else "") + (f"_from{FIRST}" if FIRST else "") + ".json")
 
 
 def main():
@@ -64,7 +65,7 @@ def main():
     for p in meta["queue"]:
         if p["site"] and p["site"] in by_site and p["year"]:
             q[p["site"]].append(p)
-    sites = sorted(q, key=lambda s: -sum(p["mw"] for p in q[s]))[:NSITES]
+    sites = sorted(q, key=lambda s: -sum(p["mw"] for p in q[s]))[FIRST:FIRST + NSITES]
     conts = p1(E.branches)[:MAXC] if MAXC else p1(E.branches)
     keep, dropped = usable_contingencies(CapacityStudy(E, [0], share_baseline=True), conts)   # engine default: drop only no-solution cases
     print(f"{len(conts)} P1 outages, {len(keep)} usable, {len(dropped)} dropped; {len(sites)} sites", flush=True)
