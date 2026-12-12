@@ -1,0 +1,971 @@
+{
+ "season": "summer",
+ "case_report": {
+  "season": "summer",
+  "rating_column": "summer",
+  "buses": 1696,
+  "branches": 2585,
+  "zero_impedance_couplers_kept_at_1e4_inverse": 26,
+  "dropped_nodes_outside_main_island": 12,
+  "branches_without_rating": 0,
+  "load_mw": 34389.8,
+  "demand_scale": 0.65,
+  "demand_unmatched_mw": 3297.7,
+  "gen_built_mw_matched": 64840.7,
+  "gen_built_mw_unmatched": 16933.8,
+  "dispatch_available_mw": 41983.0,
+  "dispatch_scale": 0.8355,
+  "dispatch_shortfall_mw_to_slack": 0.0,
+  "slack_node": "HEYS41",
+  "generators": 352,
+  "interconnector_import_unmatched_mw": 579.0,
+  "capacitor_mvar": 9054.0,
+  "queue_projects": 1780,
+  "queue_mw": 592081.9,
+  "queue_mw_matched_to_existing_site": 269136.3,
+  "not_modelled": [
+   "intra-GB HVDC links",
+   "reactors and SVCs (capacitors are in)",
+   "generator Q limits",
+   "offshore radial networks (farms injected at their onshore TEC site)"
+  ]
+ },
+ "p1_outages": 2158,
+ "usable": 2158,
+ "cap_mw": 6000.0,
+ "dfax": 0.05,
+ "sites_planned": [
+  "SPIT",
+  "MARH",
+  "SWAN",
+  "FERR",
+  "COCK",
+  "STAY",
+  "BRFO",
+  "BOLN",
+  "LACK",
+  "MIDL",
+  "WFIE",
+  "LEGA",
+  "WARL",
+  "CELL",
+  "LAGA",
+  "IMPP",
+  "AYR-",
+  "GRST",
+  "EASO",
+  "RAYL",
+  "WYLF",
+  "PEMB",
+  "EXET",
+  "NINF",
+  "ECCL",
+  "BICF",
+  "STHA",
+  "BREC",
+  "RHIG",
+  "IRON",
+  "FIDF",
+  "KINC",
+  "CONQ",
+  "WBUR",
+  "DIDC",
+  "COWL",
+  "SUND",
+  "BRAI",
+  "FROD",
+  "PENT"
+ ],
+ "partial": false,
+ "monitored_out": [],
+ "seconds": 10559.4,
+ "test": {
+  "n_sites": 39,
+  "spearman_rho": 0.06,
+  "p_one_sided": 0.6426,
+  "passes": false,
+  "rule": "pre-registered in docs/GB_PREREGISTRATION.md: rho < 0 and one-sided p < 0.05"
+ },
+ "sites": [
+  {
+   "site": "SPIT",
+   "node": "SPIT21",
+   "kv": 275.0,
+   "queued_mw": 2062.0,
+   "queued_projects": 4,
+   "median_contract_year": 2033,
+   "mw_weighted_year": 2032.33,
+   "headroom_n0_mw": 937.5,
+   "headroom_p1_mw": 93.8,
+   "binding": {
+    "contingency": [
+     100336
+    ],
+    "reason": "overload",
+    "max_loading": 1.0610505928208944,
+    "vmin": 0.9595270485437056,
+    "vmax": 1.0865147916888644
+   },
+   "solves": 21600,
+   "seconds": 301.1
+  },
+  {
+   "site": "MARH",
+   "node": "MARH41",
+   "kv": 400.0,
+   "queued_mw": 2060.0,
+   "queued_projects": 4,
+   "median_contract_year": 2032,
+   "mw_weighted_year": 2031.95,
+   "headroom_n0_mw": 2812.5,
+   "headroom_p1_mw": 187.5,
+   "binding": {
+    "contingency": [
+     101187
+    ],
+    "reason": "overload",
+    "max_loading": 1.0020642638080006,
+    "vmin": 0.9595870467611683,
+    "vmax": 1.0865372838084704
+   },
+   "solves": 21600,
+   "seconds": 264.4
+  },
+  {
+   "site": "SWAN",
+   "node": "SWAN41",
+   "kv": 400.0,
+   "queued_mw": 2020.9,
+   "queued_projects": 9,
+   "median_contract_year": 2028,
+   "mw_weighted_year": 2030.62,
+   "headroom_n0_mw": 5250.0,
+   "headroom_p1_mw": 3656.2,
+   "binding": {
+    "contingency": [
+     100826
+    ],
+    "reason": "overload",
+    "max_loading": 1.0227849916331906,
+    "vmin": 0.9599082017813418,
+    "vmax": 1.086632566682344
+   },
+   "solves": 21600,
+   "seconds": 268.2
+  },
+  {
+   "site": "FERR",
+   "node": "FERR4A",
+   "kv": 400.0,
+   "queued_mw": 1969.8,
+   "queued_projects": 5,
+   "median_contract_year": 2035,
+   "mw_weighted_year": 2031.8,
+   "headroom_n0_mw": 3000.0,
+   "headroom_p1_mw": 1312.5,
+   "binding": {
+    "contingency": [
+     100905
+    ],
+    "reason": "overload",
+    "max_loading": 1.0710261696589414,
+    "vmin": 0.9597938086970671,
+    "vmax": 1.0866104004501185
+   },
+   "solves": 21600,
+   "seconds": 271.4
+  },
+  {
+   "site": "COCK",
+   "node": "COCK4Q",
+   "kv": 400.0,
+   "queued_mw": 1943.0,
+   "queued_projects": 5,
+   "median_contract_year": 2028,
+   "mw_weighted_year": 2027.66,
+   "headroom_n0_mw": 1500.0,
+   "headroom_p1_mw": 937.5,
+   "binding": {
+    "contingency": [
+     100392
+    ],
+    "reason": "overload",
+    "max_loading": 1.045266257174098,
+    "vmin": 0.9591239906029193,
+    "vmax": 1.0865810050923683
+   },
+   "solves": 21600,
+   "seconds": 301.8
+  },
+  {
+   "site": "STAY",
+   "node": "STAY41",
+   "kv": 400.0,
+   "queued_mw": 1886.9,
+   "queued_projects": 5,
+   "median_contract_year": 2028,
+   "mw_weighted_year": 2028.5,
+   "headroom_n0_mw": 3843.8,
+   "headroom_p1_mw": 187.5,
+   "binding": {
+    "contingency": [
+     101187
+    ],
+    "reason": "overload",
+    "max_loading": 1.0021539448049919,
+    "vmin": 0.9595870570787971,
+    "vmax": 1.0865372562418985
+   },
+   "solves": 21600,
+   "seconds": 287.3
+  },
+  {
+   "site": "BRFO",
+   "node": "BRFO41",
+   "kv": 400.0,
+   "queued_mw": 1813.0,
+   "queued_projects": 7,
+   "median_contract_year": 2030,
+   "mw_weighted_year": 2030.91,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 93.8,
+   "binding": {
+    "contingency": [
+     100686
+    ],
+    "reason": "overload",
+    "max_loading": 1.0984305803382433,
+    "vmin": 0.9595934074967492,
+    "vmax": 1.0863756310207737
+   },
+   "solves": 21592,
+   "seconds": 275.0
+  },
+  {
+   "site": "BOLN",
+   "node": "BOLN41",
+   "kv": 400.0,
+   "queued_mw": 1804.4,
+   "queued_projects": 6,
+   "median_contract_year": 2031,
+   "mw_weighted_year": 2030.41,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 93.8,
+   "binding": {
+    "contingency": [
+     100686
+    ],
+    "reason": "overload",
+    "max_loading": 1.0971511723819107,
+    "vmin": 0.9595942781820846,
+    "vmax": 1.0863301585083405
+   },
+   "solves": 8860,
+   "seconds": 115.6
+  },
+  {
+   "site": "LACK",
+   "node": "LACK41",
+   "kv": 400.0,
+   "queued_mw": 1800.0,
+   "queued_projects": 2,
+   "median_contract_year": 2035,
+   "mw_weighted_year": 2028.33,
+   "headroom_n0_mw": 2531.2,
+   "headroom_p1_mw": 0.0,
+   "binding": {
+    "contingency": [
+     100883
+    ],
+    "reason": "overload",
+    "max_loading": 1.0131257461717285,
+    "vmin": 0.9595930683758886,
+    "vmax": 1.0865065881849725
+   },
+   "solves": 21600,
+   "seconds": 275.9
+  },
+  {
+   "site": "MIDL",
+   "node": "MIDL41",
+   "kv": 400.0,
+   "queued_mw": 1777.0,
+   "queued_projects": 4,
+   "median_contract_year": 2033,
+   "mw_weighted_year": 2031.96,
+   "headroom_n0_mw": 3937.5,
+   "headroom_p1_mw": 1781.2,
+   "binding": {
+    "contingency": [
+     101165
+    ],
+    "reason": "overload",
+    "max_loading": 1.017314848953033,
+    "vmin": 0.9594984251173687,
+    "vmax": 1.0866396779707155
+   },
+   "solves": 21600,
+   "seconds": 278.7
+  },
+  {
+   "site": "WFIE",
+   "node": "WFIE2-",
+   "kv": 275.0,
+   "queued_mw": 1749.0,
+   "queued_projects": 5,
+   "median_contract_year": 2031,
+   "mw_weighted_year": 2031.0,
+   "headroom_n0_mw": 1593.8,
+   "headroom_p1_mw": 750.0,
+   "binding": {
+    "contingency": [
+     100614
+    ],
+    "reason": "overload",
+    "max_loading": 1.045339534337832,
+    "vmin": 0.9592668844013833,
+    "vmax": 1.0865662596674652
+   },
+   "solves": 21600,
+   "seconds": 293.4
+  },
+  {
+   "site": "LEGA",
+   "node": "LEGA41",
+   "kv": 400.0,
+   "queued_mw": 1714.0,
+   "queued_projects": 5,
+   "median_contract_year": 2028,
+   "mw_weighted_year": 2033.93,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 4125.0,
+   "binding": {
+    "contingency": [
+     102199
+    ],
+    "reason": "overload",
+    "max_loading": 1.0116397555653789,
+    "vmin": 0.9599614216376533,
+    "vmax": 1.08680055012275
+   },
+   "solves": 8830,
+   "seconds": 115.1
+  },
+  {
+   "site": "WARL",
+   "node": "WARL21",
+   "kv": 275.0,
+   "queued_mw": 1710.9,
+   "queued_projects": 8,
+   "median_contract_year": 2036,
+   "mw_weighted_year": 2033.6,
+   "headroom_n0_mw": 2250.0,
+   "headroom_p1_mw": 0.0,
+   "binding": {
+    "contingency": [
+     100686
+    ],
+    "reason": "overload",
+    "max_loading": 1.0978948004498588,
+    "vmin": 0.9595836787549104,
+    "vmax": 1.0863679740550443
+   },
+   "solves": 21600,
+   "seconds": 283.9
+  },
+  {
+   "site": "CELL",
+   "node": "CELL41",
+   "kv": 400.0,
+   "queued_mw": 1680.0,
+   "queued_projects": 5,
+   "median_contract_year": 2028,
+   "mw_weighted_year": 2030.8,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 3187.5,
+   "binding": {
+    "contingency": [
+     100808
+    ],
+    "reason": "overload",
+    "max_loading": 1.00037482981759,
+    "vmin": 0.9599329689892501,
+    "vmax": 1.0867405214196153
+   },
+   "solves": 21592,
+   "seconds": 290.4
+  },
+  {
+   "site": "LAGA",
+   "node": "LAGA41",
+   "kv": 400.0,
+   "queued_mw": 1649.0,
+   "queued_projects": 5,
+   "median_contract_year": 2037,
+   "mw_weighted_year": 2036.03,
+   "headroom_n0_mw": 5812.5,
+   "headroom_p1_mw": 3468.8,
+   "binding": {
+    "contingency": [
+     100661
+    ],
+    "reason": "overload",
+    "max_loading": 1.0169741908385093,
+    "vmin": 0.9598825826629326,
+    "vmax": 1.0864644496767908
+   },
+   "solves": 21600,
+   "seconds": 300.4
+  },
+  {
+   "site": "IMPP",
+   "node": "IMPP41",
+   "kv": 400.0,
+   "queued_mw": 1625.0,
+   "queued_projects": 3,
+   "median_contract_year": 2037,
+   "mw_weighted_year": 2036.38,
+   "headroom_n0_mw": 3281.2,
+   "headroom_p1_mw": 1406.2,
+   "binding": {
+    "contingency": [
+     100826
+    ],
+    "reason": "overload",
+    "max_loading": 1.0533707892254673,
+    "vmin": 0.9597286216881981,
+    "vmax": 1.0865427759984827
+   },
+   "solves": 21600,
+   "seconds": 304.1
+  },
+  {
+   "site": "AYR-",
+   "node": "AYR-2Q",
+   "kv": 275.0,
+   "queued_mw": 1560.0,
+   "queued_projects": 6,
+   "median_contract_year": 2030,
+   "mw_weighted_year": 2032.01,
+   "headroom_n0_mw": 1125.0,
+   "headroom_p1_mw": 0.0,
+   "binding": {
+    "contingency": [
+     100312
+    ],
+    "reason": "low voltage",
+    "max_loading": 0.8987720250762822,
+    "vmin": 0.8818642642356825,
+    "vmax": 1.086507430643248
+   },
+   "solves": 21600,
+   "seconds": 286.1
+  },
+  {
+   "site": "GRST",
+   "node": "GRST2A",
+   "kv": 275.0,
+   "queued_mw": 1550.0,
+   "queued_projects": 2,
+   "median_contract_year": 2035,
+   "mw_weighted_year": 2035.0,
+   "headroom_n0_mw": 1875.0,
+   "headroom_p1_mw": 0.0,
+   "binding": {
+    "contingency": [
+     100883
+    ],
+    "reason": "overload",
+    "max_loading": 1.013123678261113,
+    "vmin": 0.9595930750785939,
+    "vmax": 1.0865065881353453
+   },
+   "solves": 21600,
+   "seconds": 285.7
+  },
+  {
+   "site": "EASO",
+   "node": "EASO41",
+   "kv": 400.0,
+   "queued_mw": 1549.9,
+   "queued_projects": 3,
+   "median_contract_year": 2029,
+   "mw_weighted_year": 2031.26,
+   "headroom_n0_mw": 2156.2,
+   "headroom_p1_mw": 93.8,
+   "binding": {
+    "contingency": [
+     100895
+    ],
+    "reason": "overload",
+    "max_loading": 1.0271260882061737,
+    "vmin": 0.9596016845042967,
+    "vmax": 1.0865132269071718
+   },
+   "solves": 21600,
+   "seconds": 282.7
+  },
+  {
+   "site": "RAYL",
+   "node": "RAYL41",
+   "kv": 400.0,
+   "queued_mw": 1530.0,
+   "queued_projects": 3,
+   "median_contract_year": 2032,
+   "mw_weighted_year": 2031.47,
+   "headroom_n0_mw": 4875.0,
+   "headroom_p1_mw": 0.0,
+   "binding": {
+    "contingency": [
+     100686
+    ],
+    "reason": "overload",
+    "max_loading": 1.1050272147427578,
+    "vmin": 0.9595835975361066,
+    "vmax": 1.0863635250868136
+   },
+   "solves": 21600,
+   "seconds": 279.6
+  },
+  {
+   "site": "WYLF",
+   "node": "WYLF41",
+   "kv": 400.0,
+   "queued_mw": 1500.0,
+   "queued_projects": 6,
+   "median_contract_year": 2037,
+   "mw_weighted_year": 2033.28,
+   "headroom_n0_mw": 4406.2,
+   "headroom_p1_mw": 2156.2,
+   "binding": {
+    "contingency": [
+     101175
+    ],
+    "reason": "overload",
+    "max_loading": 1.0004234661068858,
+    "vmin": 0.9598143335319816,
+    "vmax": 1.0866628658798465
+   },
+   "solves": 21600,
+   "seconds": 269.5
+  },
+  {
+   "site": "PEMB",
+   "node": "PEMB41",
+   "kv": 400.0,
+   "queued_mw": 1465.2,
+   "queued_projects": 8,
+   "median_contract_year": 2029,
+   "mw_weighted_year": 2029.06,
+   "headroom_n0_mw": 5718.8,
+   "headroom_p1_mw": 3656.2,
+   "binding": {
+    "contingency": [
+     100934
+    ],
+    "reason": "overload",
+    "max_loading": 1.0068308891993591,
+    "vmin": 0.9598879777725731,
+    "vmax": 1.086613629075595
+   },
+   "solves": 21600,
+   "seconds": 287.8
+  },
+  {
+   "site": "EXET",
+   "node": "EXET41",
+   "kv": 400.0,
+   "queued_mw": 1443.0,
+   "queued_projects": 7,
+   "median_contract_year": 2029,
+   "mw_weighted_year": 2031.67,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 4687.5,
+   "binding": {
+    "contingency": [
+     100927
+    ],
+    "reason": "overload",
+    "max_loading": 1.0102365981677255,
+    "vmin": 0.9599382552546677,
+    "vmax": 1.0863933315047514
+   },
+   "solves": 8866,
+   "seconds": 120.7
+  },
+  {
+   "site": "NINF",
+   "node": "NINF41",
+   "kv": 400.0,
+   "queued_mw": 1419.9,
+   "queued_projects": 5,
+   "median_contract_year": 2036,
+   "mw_weighted_year": 2034.16,
+   "headroom_n0_mw": 4406.2,
+   "headroom_p1_mw": 0.0,
+   "binding": {
+    "contingency": [
+     100686
+    ],
+    "reason": "overload",
+    "max_loading": 1.099969609244914,
+    "vmin": 0.9595837560861767,
+    "vmax": 1.0863306415892258
+   },
+   "solves": 21600,
+   "seconds": 308.3
+  },
+  {
+   "site": "ECCL",
+   "node": "ECCL4A",
+   "kv": 400.0,
+   "queued_mw": 1380.5,
+   "queued_projects": 6,
+   "median_contract_year": 2030,
+   "mw_weighted_year": 2027.39,
+   "headroom_n0_mw": 4687.5,
+   "headroom_p1_mw": 2437.5,
+   "binding": {
+    "contingency": [
+     100468
+    ],
+    "reason": "overload",
+    "max_loading": 1.0169371479549898,
+    "vmin": 0.9570046001805358,
+    "vmax": 1.0866935238417086
+   },
+   "solves": 21600,
+   "seconds": 291.2
+  },
+  {
+   "site": "BICF",
+   "node": "BICF41",
+   "kv": 400.0,
+   "queued_mw": 1354.0,
+   "queued_projects": 7,
+   "median_contract_year": 2029,
+   "mw_weighted_year": 2029.27,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 281.2,
+   "binding": {
+    "contingency": [
+     101022
+    ],
+    "reason": "overload",
+    "max_loading": 1.0013987568472587,
+    "vmin": 0.959305594592617,
+    "vmax": 1.0865351331802546
+   },
+   "solves": 21592,
+   "seconds": 269.6
+  },
+  {
+   "site": "STHA",
+   "node": "STHA4A",
+   "kv": 400.0,
+   "queued_mw": 1349.9,
+   "queued_projects": 4,
+   "median_contract_year": 2033,
+   "mw_weighted_year": 2030.74,
+   "headroom_n0_mw": 3281.2,
+   "headroom_p1_mw": 1218.8,
+   "binding": {
+    "contingency": [
+     101004
+    ],
+    "reason": "overload",
+    "max_loading": 1.1037759022069566,
+    "vmin": 0.956552448343511,
+    "vmax": 1.0866090505209738
+   },
+   "solves": 21600,
+   "seconds": 269.0
+  },
+  {
+   "site": "BREC",
+   "node": "BREC1Q",
+   "kv": 132.0,
+   "queued_mw": 1320.0,
+   "queued_projects": 1,
+   "median_contract_year": 2033,
+   "mw_weighted_year": 2033.0,
+   "headroom_n0_mw": 93.8,
+   "headroom_p1_mw": 0.0,
+   "binding": {
+    "contingency": [
+     100064
+    ],
+    "reason": "overload",
+    "max_loading": 1.499765921760591,
+    "vmin": 0.9595462548733651,
+    "vmax": 1.0865074367933432
+   },
+   "solves": 21600,
+   "seconds": 410.4
+  },
+  {
+   "site": "RHIG",
+   "node": "RHIG41",
+   "kv": 400.0,
+   "queued_mw": 1302.0,
+   "queued_projects": 4,
+   "median_contract_year": 2037,
+   "mw_weighted_year": 2035.22,
+   "headroom_n0_mw": 3000.0,
+   "headroom_p1_mw": 2062.5,
+   "binding": {
+    "contingency": [
+     101194
+    ],
+    "reason": "overload",
+    "max_loading": 1.0283913898272952,
+    "vmin": 0.9597881258838967,
+    "vmax": 1.0865713066068423
+   },
+   "solves": 21600,
+   "seconds": 276.9
+  },
+  {
+   "site": "IRON",
+   "node": "IRON41",
+   "kv": 400.0,
+   "queued_mw": 1300.0,
+   "queued_projects": 3,
+   "median_contract_year": 2031,
+   "mw_weighted_year": 2031.08,
+   "headroom_n0_mw": 4593.8,
+   "headroom_p1_mw": 2906.2,
+   "binding": {
+    "contingency": [
+     100932
+    ],
+    "reason": "overload",
+    "max_loading": 1.0007357050055743,
+    "vmin": 0.9598960550699264,
+    "vmax": 1.0867209452070317
+   },
+   "solves": 21600,
+   "seconds": 272.0
+  },
+  {
+   "site": "FIDF",
+   "node": "FIDF21",
+   "kv": 275.0,
+   "queued_mw": 1299.9,
+   "queued_projects": 5,
+   "median_contract_year": 2027,
+   "mw_weighted_year": 2027.69,
+   "headroom_n0_mw": 4312.5,
+   "headroom_p1_mw": 2437.5,
+   "binding": {
+    "contingency": [
+     100952
+    ],
+    "reason": "overload",
+    "max_loading": 1.0265575552093464,
+    "vmin": 0.9598149925021728,
+    "vmax": 1.086684285610889
+   },
+   "solves": 21600,
+   "seconds": 278.9
+  },
+  {
+   "site": "KINC",
+   "node": "KINC2-",
+   "kv": 275.0,
+   "queued_mw": 1249.0,
+   "queued_projects": 3,
+   "median_contract_year": 2031,
+   "mw_weighted_year": 2030.8,
+   "headroom_n0_mw": 2812.5,
+   "headroom_p1_mw": 1218.8,
+   "binding": {
+    "contingency": [
+     100423
+    ],
+    "reason": "overload",
+    "max_loading": 1.0161094745791794,
+    "vmin": 0.9590559553650011,
+    "vmax": 1.0866024083493149
+   },
+   "solves": 21600,
+   "seconds": 269.1
+  },
+  {
+   "site": "CONQ",
+   "node": "CONQ41",
+   "kv": 400.0,
+   "queued_mw": 1210.0,
+   "queued_projects": 4,
+   "median_contract_year": 2032,
+   "mw_weighted_year": 2032.65,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 4406.2,
+   "binding": {
+    "contingency": [
+     101094
+    ],
+    "reason": "overload",
+    "max_loading": 1.003339540207236,
+    "vmin": 0.9599799151856663,
+    "vmax": 1.086819197308227
+   },
+   "solves": 8800,
+   "seconds": 109.6
+  },
+  {
+   "site": "WBUR",
+   "node": "WBUR41",
+   "kv": 400.0,
+   "queued_mw": 1200.0,
+   "queued_projects": 3,
+   "median_contract_year": 2028,
+   "mw_weighted_year": 2028.4,
+   "headroom_n0_mw": 2812.5,
+   "headroom_p1_mw": 187.5,
+   "binding": {
+    "contingency": [
+     101022
+    ],
+    "reason": "overload",
+    "max_loading": 1.0012801338956312,
+    "vmin": 0.9592607832046037,
+    "vmax": 1.0865278826881506
+   },
+   "solves": 21600,
+   "seconds": 267.7
+  },
+  {
+   "site": "DIDC",
+   "node": "DIDC41",
+   "kv": 400.0,
+   "queued_mw": 1179.9,
+   "queued_projects": 6,
+   "median_contract_year": 2037,
+   "mw_weighted_year": 2031.32,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 3843.8,
+   "binding": {
+    "contingency": [
+     100858
+    ],
+    "reason": "overload",
+    "max_loading": 1.0005135157381617,
+    "vmin": 0.9598839736600319,
+    "vmax": 1.0866602318557415
+   },
+   "solves": 8872,
+   "seconds": 109.2
+  },
+  {
+   "site": "COWL",
+   "node": "COWL41",
+   "kv": 400.0,
+   "queued_mw": 1157.0,
+   "queued_projects": 4,
+   "median_contract_year": 2038,
+   "mw_weighted_year": 2035.63,
+   "headroom_n0_mw": 6000.0,
+   "headroom_p1_mw": 4968.8,
+   "binding": {
+    "contingency": [
+     100859
+    ],
+    "reason": "overload",
+    "max_loading": 1.0141842442090372,
+    "vmin": 0.9599325610820035,
+    "vmax": 1.086668666996606
+   },
+   "solves": 21592,
+   "seconds": 273.6
+  },
+  {
+   "site": "SUND",
+   "node": "SUND41",
+   "kv": 400.0,
+   "queued_mw": 1150.0,
+   "queued_projects": 3,
+   "median_contract_year": 2027,
+   "mw_weighted_year": 2029.09,
+   "headroom_n0_mw": 4406.2,
+   "headroom_p1_mw": 3000.0,
+   "binding": {
+    "contingency": [
+     100921
+    ],
+    "reason": "overload",
+    "max_loading": 1.0093933619861366,
+    "vmin": 0.9597993417186863,
+    "vmax": 1.0866707099800754
+   },
+   "solves": 21600,
+   "seconds": 266.2
+  },
+  {
+   "site": "BRAI",
+   "node": "BRAI4A",
+   "kv": 400.0,
+   "queued_mw": 1106.9,
+   "queued_projects": 3,
+   "median_contract_year": 2027,
+   "mw_weighted_year": 2033.28,
+   "headroom_n0_mw": 3093.8,
+   "headroom_p1_mw": 0.0,
+   "binding": {
+    "contingency": [
+     100686
+    ],
+    "reason": "overload",
+    "max_loading": 1.1007569470038177,
+    "vmin": 0.9595835330596558,
+    "vmax": 1.0863663163503117
+   },
+   "solves": 21600,
+   "seconds": 279.4
+  },
+  {
+   "site": "FROD",
+   "node": "FROD41",
+   "kv": 400.0,
+   "queued_mw": 1090.0,
+   "queued_projects": 5,
+   "median_contract_year": 2037,
+   "mw_weighted_year": 2034.28,
+   "headroom_n0_mw": 5625.0,
+   "headroom_p1_mw": 3000.0,
+   "binding": {
+    "contingency": [
+     100793
+    ],
+    "reason": "overload",
+    "max_loading": 1.010168592252999,
+    "vmin": 0.9598752327679279,
+    "vmax": 1.0867226625031912
+   },
+   "solves": 21600,
+   "seconds": 268.2
+  },
+  {
+   "site": "PENT",
+   "node": "PENT41",
+   "kv": 400.0,
+   "queued_mw": 1082.0,
+   "queued_projects": 2,
+   "median_contract_year": 2037,
+   "mw_weighted_year": 2036.53,
+   "headroom_n0_mw": 5250.0,
+   "headroom_p1_mw": 2343.8,
+   "binding": {
+    "contingency": [
+     100841
+    ],
+    "reason": "overload",
+    "max_loading": 1.0130702633596447,
+    "vmin": 0.9598325406095357,
+    "vmax": 1.086675979606181
+   },
+   "solves": 21600,
+   "seconds": 266.5
+  }
+ ]
+}
