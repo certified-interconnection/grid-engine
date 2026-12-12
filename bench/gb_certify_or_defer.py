@@ -12,8 +12,8 @@ Methods (as in bench/certify_or_defer.py):
   scaled-0.95  certify if 0.95 x >= R
   cod-global   certify if a x >= R, a = split-conformal lower quantile of y/x at level delta on the calibration rows
   cod-group    one a per tercile of x (Mondrian conformal)
-Protocol: leave one season out (calibrate on three seasons, test on the fourth). Calibration rows are site-seasons,
-so sites appear in both calibration and test seasons; that's a weaker split than new sites, and the results say so.
+Protocols: (1) leave one season out (calibrate on three seasons, test on the fourth; the same sites appear on both
+sides), and (2) when sites 41-80 have been run, new sites: calibrate on one block of 40 sites, test on the other.
 Usage: python bench/gb_certify_or_defer.py [delta=0.05]   (needs data/gb/gb_<season>.m from bench/gb_case.py)"""
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ DFAX = 0.05
 SEASONS = ["winter", "spring", "summer", "autumn"]
 AC = {"winter": "kaggle_out/dfax/results/gb_headroom_winter_dfax0.05.json"}
 AC.update({s: f"kaggle_out/{s}/results/gb_headroom_{s}_dfax0.05.json" for s in SEASONS[1:]})
+AC_B = {s: f"kaggle_out/b/{s}/results/gb_headroom_{s}_dfax0.05_from40.json" for s in SEASONS}   # sites 41-80, if present
 
 
 def conformal_lower(ratios, delta):
@@ -45,9 +46,12 @@ def conformal_lower(ratios, delta):
 
 
 def rows_for(season):
-    ac = json.load(open(os.path.join(ROOT, AC[season])))
-    assert ac["season"] == season and abs(ac["dfax"] - DFAX) < 1e-12
-    cap = float(ac["cap_mw"])
+    acs = [(0, json.load(open(os.path.join(ROOT, AC[season]))))]
+    if os.path.exists(os.path.join(ROOT, AC_B[season])):
+        acs.append((1, json.load(open(os.path.join(ROOT, AC_B[season])))))
+    for _, ac in acs:
+        assert ac["season"] == season and abs(ac["dfax"] - DFAX) < 1e-12
+    cap = float(acs[0][1]["cap_mw"])
     meta = json.load(open(os.path.join(ROOT, "results", f"gb_case_{season}.json")))
     names = meta["node_names"]
     case = load_network(os.path.join(ROOT, "data", "gb", f"gb_{season}.m"))
@@ -68,11 +72,12 @@ def rows_for(season):
         if p["site"] and p["mw"]:
             queue.setdefault(p["site"], []).append(float(p["mw"]))
     out = []
-    for r in ac["sites"]:
-        bus = idx[r["node"]]
-        x = L.capacity(bus, "gen", cap, dfax=DFAX)
-        out.append(dict(season=season, site=r["site"], x=round(float(x), 1), y=float(r["headroom_p1_mw"]),
-                        requests=[min(m, cap) for m in queue.get(r["site"], [])]))
+    for block, ac in acs:
+        for r in ac["sites"]:
+            bus = idx[r["node"]]
+            x = L.capacity(bus, "gen", cap, dfax=DFAX)
+            out.append(dict(season=season, block=block, site=r["site"], x=round(float(x), 1), y=float(r["headroom_p1_mw"]),
+                            requests=[min(m, cap) for m in queue.get(r["site"], [])]))
     return out
 
 
@@ -97,9 +102,13 @@ def main():
     res["dc_vs_ac"] = dict(n=len(rows), dc_above_ac_share=float((xs > ys + 1).mean()),
                            median_ratio_ac_over_dc=float(np.median(ys[pos] / xs[pos])) if pos.any() else None)
     print("DC vs AC:", res["dc_vs_ac"], flush=True)
-    for test in SEASONS:
-        cal = [r for r in rows if r["season"] != test and r["x"] > 0]
-        tst = [r for r in rows if r["season"] == test]
+    splits = [(f"season:{s}", lambda r, s=s: r["season"] != s) for s in SEASONS]
+    if len({r["block"] for r in rows}) == 2:
+        # new sites: calibrate on one block of 40 sites (all seasons), test on the other block (all seasons)
+        splits += [("sites:1-40->41-80", lambda r: r["block"] == 0), ("sites:41-80->1-40", lambda r: r["block"] == 1)]
+    for test, is_cal in splits:
+        cal = [r for r in rows if is_cal(r) and r["x"] > 0]
+        tst = [r for r in rows if not is_cal(r)]
         ratio = lambda rs: [r["y"] / r["x"] for r in rs]
         a_glob = conformal_lower(ratio(cal), DELTA)
         edges = np.quantile([r["x"] for r in cal], [1 / 3, 2 / 3])
