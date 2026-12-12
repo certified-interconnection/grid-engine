@@ -1,0 +1,102 @@
+{
+ "ssen_gen_rag_all_gsps": {
+  "Red": 59,
+  "Green": 18,
+  "Amber": 1
+ },
+ "n_matched": 6,
+ "engine_sites": 80,
+ "ssen_gsps": 78,
+ "rows": [
+  {
+   "site": "CHIC",
+   "gsp": "Chickerell",
+   "area": "England / SEPD",
+   "engine_min_season_mw": 2250.0,
+   "engine_winter_mw": 2812.5,
+   "engine_queued_mw": 3973.2,
+   "dno_gen_rag": "Red",
+   "dno_gen_constraint": "Substation Thermal Capacity",
+   "dno_connected_mw": 69.10970000000002,
+   "dno_contracted_mw": 125.13,
+   "dno_contracted_over_connected": 1.81,
+   "dno_est_headroom_mw": null
+  },
+  {
+   "site": "COWL",
+   "gsp": "Cowley",
+   "area": "England / SEPD",
+   "engine_min_season_mw": 4875.0,
+   "engine_winter_mw": 5718.8,
+   "engine_queued_mw": 1157.0,
+   "dno_gen_rag": "Red",
+   "dno_gen_constraint": "Substation Thermal Capacity",
+   "dno_connected_mw": 388.94935000000004,
+   "dno_contracted_mw": 818.2499999999999,
+   "dno_contracted_over_connected": 2.1,
+   "dno_est_headroom_mw": null
+  },
+  {
+   "site": "ECLA",
+   "gsp": "East Claydon",
+   "area": "England / SEPD",
+   "engine_min_season_mw": 4312.5,
+   "engine_winter_mw": 4968.8,
+   "engine_queued_mw": 4254.8,
+   "dno_gen_rag": "Red",
+   "dno_gen_constraint": "Substation Thermal Capacity",
+   "dno_connected_mw": 49.69975,
+   "dno_contracted_mw": 323.859,
+   "dno_contracted_over_connected": 6.52,
+   "dno_est_headroom_mw": null
+  },
+  {
+   "site": "KINT",
+   "gsp": "Kintore",
+   "area": "Scotland / SHEPD",
+   "engine_min_season_mw": 0.0,
+   "engine_winter_mw": 0.0,
+   "engine_queued_mw": 2140.0,
+   "dno_gen_rag": "Red",
+   "dno_gen_constraint": "Substation Thermal Capacity",
+   "dno_connected_mw": 80.87875,
+   "dno_contracted_mw": 352.66700000000003,
+   "dno_contracted_over_connected": 4.36,
+   "dno_est_headroom_mw": null
+  },
+  {
+   "site": "MELK",
+   "gsp": "Melksham",
+   "area": "England / SEPD",
+   "engine_min_season_mw": 5062.5,
+   "engine_winter_mw": 6000.0,
+   "engine_queued_mw": 2272.4,
+   "dno_gen_rag": "Red",
+   "dno_gen_constraint": "Substation Thermal Capacity",
+   "dno_connected_mw": 501.517,
+   "dno_contracted_mw": 1653.804,
+   "dno_contracted_over_connected": 3.3,
+   "dno_est_headroom_mw": null
+  },
+  {
+   "site": "NURS",
+   "gsp": "Nursling",
+   "area": "England / SEPD",
+   "engine_min_season_mw": 93.8,
+   "engine_winter_mw": 93.8,
+   "engine_queued_mw": 2980.0,
+   "dno_gen_rag": "Red",
+   "dno_gen_constraint": "Substation Thermal Capacity",
+   "dno_connected_mw": 198.6908,
+   "dno_contracted_mw": 908.648,
+   "dno_contracted_over_connected": 4.57,
+   "dno_est_headroom_mw": null
+  }
+ ],
+ "spearman_engine_vs_dno_oversubscription": {
+  "n": 6,
+  "rho": -0.257,
+  "p_two_sided": 0.623,
+  "expect": "negative (less engine headroom where DNO is more oversubscribed)"
+ }
+}
