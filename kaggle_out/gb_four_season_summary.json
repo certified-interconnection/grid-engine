@@ -1,0 +1,254 @@
+{
+ "excluded_for_winter_monitored_out": [
+  "CREB",
+  "DRAX",
+  "EGGB"
+ ],
+ "sites": 37,
+ "winter_overstates_sites": 19,
+ "overstated_gw": 11.81,
+ "median_overstatement_mw": 468.70000000000005,
+ "min_season_total_gw": 50.25,
+ "per_site": {
+  "ALVE": {
+   "winter": 1218.8,
+   "spring": 1406.2,
+   "summer": 1312.5,
+   "autumn": 1406.2
+  },
+  "CREB": {
+   "winter": 187.5,
+   "spring": 0.0,
+   "summer": 0.0,
+   "autumn": 4781.2
+  },
+  "GRIW": {
+   "winter": 93.8,
+   "spring": 0.0,
+   "summer": 93.8,
+   "autumn": 1875.0
+  },
+  "NECT": {
+   "winter": 93.8,
+   "spring": 1312.5,
+   "summer": 1125.0,
+   "autumn": 1125.0
+  },
+  "NORM": {
+   "winter": 187.5,
+   "spring": 2906.2,
+   "summer": 2718.8,
+   "autumn": 2906.2
+  },
+  "DRAX": {
+   "winter": 4031.2,
+   "spring": 0.0,
+   "summer": 0.0,
+   "autumn": 3937.5
+  },
+  "PEHE": {
+   "winter": 0.0,
+   "spring": 93.8,
+   "summer": 93.8,
+   "autumn": 93.8
+  },
+  "ECLA": {
+   "winter": 4968.8,
+   "spring": 6000.0,
+   "summer": 5531.2,
+   "autumn": 4312.5
+  },
+  "HIGM": {
+   "winter": 187.5,
+   "spring": 93.8,
+   "summer": 750.0,
+   "autumn": 1500.0
+  },
+  "HAWP": {
+   "winter": 1031.2,
+   "spring": 93.8,
+   "summer": 93.8,
+   "autumn": 1031.2
+  },
+  "CHIC": {
+   "winter": 2812.5,
+   "spring": 2531.2,
+   "summer": 2250.0,
+   "autumn": 2531.2
+  },
+  "BLYT": {
+   "winter": 2437.5,
+   "spring": 93.8,
+   "summer": 93.8,
+   "autumn": 2343.8
+  },
+  "BODE": {
+   "winter": 656.2,
+   "spring": 937.5,
+   "summer": 843.8,
+   "autumn": 843.8
+  },
+  "KINO": {
+   "winter": 0.0,
+   "spring": 0.0,
+   "summer": 0.0,
+   "autumn": 0.0
+  },
+  "FECK": {
+   "winter": 3843.8,
+   "spring": 4968.8,
+   "summer": 5062.5,
+   "autumn": 4968.8
+  },
+  "DRAK": {
+   "winter": 6000.0,
+   "spring": 6000.0,
+   "summer": 6000.0,
+   "autumn": 6000.0
+  },
+  "SHUR": {
+   "winter": 4593.8,
+   "spring": 4218.8,
+   "summer": 3750.0,
+   "autumn": 4218.8
+  },
+  "SIZE": {
+   "winter": 93.8,
+   "spring": 93.8,
+   "summer": 93.8,
+   "autumn": 93.8
+  },
+  "DAIN": {
+   "winter": 5343.8,
+   "spring": 5625.0,
+   "summer": 5625.0,
+   "autumn": 4781.2
+  },
+  "WALP": {
+   "winter": 93.8,
+   "spring": 5343.8,
+   "summer": 3937.5,
+   "autumn": 3656.2
+  },
+  "EGGB": {
+   "winter": 562.5,
+   "spring": 468.8,
+   "summer": 1500.0,
+   "autumn": 1031.2
+  },
+  "CILF": {
+   "winter": 2718.8,
+   "spring": 3281.2,
+   "summer": 3375.0,
+   "autumn": 3281.2
+  },
+  "NURS": {
+   "winter": 93.8,
+   "spring": 1875.0,
+   "summer": 1781.2,
+   "autumn": 1781.2
+  },
+  "THOM": {
+   "winter": 843.8,
+   "spring": 750.0,
+   "summer": 1968.8,
+   "autumn": 1218.8
+  },
+  "PEWO": {
+   "winter": 1875.0,
+   "spring": 1687.5,
+   "summer": 1687.5,
+   "autumn": 1593.8
+  },
+  "TEAL": {
+   "winter": 843.8,
+   "spring": 1406.2,
+   "summer": 1312.5,
+   "autumn": 937.5
+  },
+  "MONF": {
+   "winter": 3656.2,
+   "spring": 3562.5,
+   "summer": 3468.8,
+   "autumn": 3562.5
+  },
+  "ALYT": {
+   "winter": 843.8,
+   "spring": 1500.0,
+   "summer": 1500.0,
+   "autumn": 937.5
+  },
+  "WYMO": {
+   "winter": 2625.0,
+   "spring": 2718.8,
+   "summer": 2531.2,
+   "autumn": 2718.8
+  },
+  "NEDE": {
+   "winter": 0.0,
+   "spring": 93.8,
+   "summer": 93.8,
+   "autumn": 93.8
+  },
+  "NORT": {
+   "winter": 2250.0,
+   "spring": 93.8,
+   "summer": 93.8,
+   "autumn": 2062.5
+  },
+  "THTO": {
+   "winter": 1031.2,
+   "spring": 93.8,
+   "summer": 93.8,
+   "autumn": 2718.8
+  },
+  "MELK": {
+   "winter": 6000.0,
+   "spring": 5906.2,
+   "summer": 5062.5,
+   "autumn": 5906.2
+  },
+  "CARR": {
+   "winter": 1781.2,
+   "spring": 1312.5,
+   "summer": 1406.2,
+   "autumn": 1312.5
+  },
+  "KINT": {
+   "winter": 0.0,
+   "spring": 93.8,
+   "summer": 93.8,
+   "autumn": 93.8
+  },
+  "WILL": {
+   "winter": 656.2,
+   "spring": 656.2,
+   "summer": 656.2,
+   "autumn": 656.2
+  },
+  "BRIN": {
+   "winter": 0.0,
+   "spring": 0.0,
+   "summer": 93.8,
+   "autumn": 0.0
+  },
+  "COTT": {
+   "winter": 93.8,
+   "spring": 0.0,
+   "summer": 187.5,
+   "autumn": 1781.2
+  },
+  "ENDE": {
+   "winter": 2062.5,
+   "spring": 3468.8,
+   "summer": 2812.5,
+   "autumn": 1781.2
+  },
+  "HARK": {
+   "winter": 1031.2,
+   "spring": 1218.8,
+   "summer": 1312.5,
+   "autumn": 843.8
+  }
+ }
+}
